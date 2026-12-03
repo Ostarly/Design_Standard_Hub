@@ -4,6 +4,8 @@
 
 技术：VitePress / Vue 3 / TypeScript；GitHub 私有仓库；Cloudflare Workers Static Assets Free + Access Free。**首版六个 Variant 都是非敏感 draft 示例，不是设计师已批准规范。**
 
+请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。
+
 ## 直接运行
 
 Node.js 22.12+，本地安装项目依赖：
@@ -61,4 +63,4 @@ npm run preview
 
 本地 8 项测试、类型检查、生产构建和四宽度浏览器验证通过；官方 GitHub MCP 已按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码。具体结果见 [验证记录](docs/guides/test-results.md)。
 
-Cloudflare 已授权并上传非敏感样例，**生产和预览路由均关闭**。实际 Zero Trust Free 开通页要求支付资料及超额计费授权，用户已决定暂不开通；Access 尚未配置或线上验证。没有 App 截图与目标 Figma 文件，不声称设计执行已完成。
+当前生产地址承载公开样例，预览路由关闭。Access 尚未开通或线上验证，正式素材留在私有环境。Figma 端到端验证仍待目标客户端及测试文件。 [公开样例](https://design-standard-hub.standard-demo.workers.dev/)

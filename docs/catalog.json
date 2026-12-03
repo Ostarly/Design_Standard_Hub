@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "libraryVersion": "0.1.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "00a6ae291f4dd3326071cb3da8ade2405ca574ffcf6d5416f581e6294256cc10",
+  "contentRevision": "ec7335e82d4d7c22c0a765f440e7c8cac702f2c5c6fd675ee28dfc1384de79ac",
   "modules": [
     {
       "id": "chat",

@@ -4,6 +4,7 @@ import VariantGallery from './components/VariantGallery.vue';
 import ReferenceViewer from './components/ReferenceViewer.vue';
 import VariantMeta from './components/VariantMeta.vue';
 import Dashboard from './components/Dashboard.vue';
+import ImportInstructionsShare from './components/ImportInstructionsShare.vue';
 import './style.css';
 
 export default {
@@ -13,5 +14,6 @@ export default {
     app.component('ReferenceViewer', ReferenceViewer);
     app.component('VariantMeta', VariantMeta);
     app.component('Dashboard', Dashboard);
+    app.component('ImportInstructionsShare', ImportInstructionsShare);
   }
 } satisfies Theme;

@@ -12,7 +12,7 @@ import release from '../../release.json';
     </section>
     <div class="draft-notice"><strong>示例库，等待设计师定义。</strong><span>首批 {{ catalog.modules.length }} 个模块 / {{ catalog.variants.length }} 个 Variant 均为 draft，用于验证结构与工作流。</span><a href="/guides/contribution">如何贡献正式规范</a></div>
     <VariantGallery />
-    <section class="resource-strip" aria-label="规范工具"><a href="/templates/variant-template"><b>Variant Template</b><span>用同一结构描述设计知识</span></a><a href="/guides/extractor"><b>System Extractor</b><span>从设计师参考图提取草稿</span></a><a href="/guides/mcp-setup"><b>Agent 接入</b><span>GitHub 只读规范 + Figma 执行</span></a></section>
+    <section class="resource-strip" aria-label="规范工具"><a href="/templates/variant-template"><b>Variant Template</b><span>用同一结构描述设计知识</span></a><a href="/guides/extractor"><b>System Extractor</b><span>从设计师参考图提取草稿</span></a><a href="/guides/import-instructions"><b>规范导入 Instructions</b><span>让 Agent 整理和导入设计规范</span></a></section>
     <footer class="hub-footer"><span>CONTENT {{ catalog.contentRevision.slice(0, 12) }}</span><a v-if="release.commit && !release.dirty" :href="`${catalog.repository}/tree/${release.commit}`" target="_blank" rel="noopener noreferrer">Git {{ release.commit.slice(0, 12) }}</a><a href="/release.json">版本清单</a><a :href="catalog.repository" target="_blank" rel="noopener noreferrer">在 GitHub 查看源文件</a></footer>
   </main>
 </template>
