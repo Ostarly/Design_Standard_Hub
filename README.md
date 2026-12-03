@@ -59,4 +59,6 @@ npm run preview
 
 ## 当前交付与验证
 
-具体结果和未完成项见 [验证记录](docs/guides/test-results.md)。Cloudflare 账号未授权时不会假装部署成功；没有 App 截图与目标 Figma 文件，不声称设计执行已完成。
+本地 8 项测试、类型检查、生产构建和四宽度浏览器验证通过；官方 GitHub MCP 已按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码。具体结果见 [验证记录](docs/guides/test-results.md)。
+
+Cloudflare 已授权并上传非敏感样例，**生产和预览路由均关闭**。实际 Zero Trust Free 开通页要求支付资料及超额计费授权，用户已决定暂不开通；Access 尚未配置或线上验证。没有 App 截图与目标 Figma 文件，不声称设计执行已完成。

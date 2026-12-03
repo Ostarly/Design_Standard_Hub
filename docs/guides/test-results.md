@@ -26,7 +26,9 @@
 - 目标仓库 `Ostarly/Design_Standard_Hub` 已回读确认 private，初始为空。
 - 已连接官方远程 `https://api.githubcopilot.com/mcp/` 并完成 initialize 和 tools/list；只读设置下提供 13 个工具，未宣告写入工具，包含 get_file_contents。
 - 本次验证使用当前已有会话凭证且仅在进程内传递；没有把它配置到 Dashboard。日常使用仍应配置仅该仓库 Contents Read-only 的独立凭证。
-- 私有库文件与图片的同 SHA 读取将在初次 push 后验证；实际目标 UI Agent 客户端的多模态解码尚待验证。
+- 私有仓库同一完整 commit SHA 下，官方 MCP 返回 catalog 文本和 150 字节 PNG embedded resource。已对比该 commit 的完整 catalog 以及图片二进制，两者完全一致，resource URI 也含指定 SHA，没有使用浮动 main。
+- PNG SHA256 为 `a173d7f4230e2280ec1d7667b1c4044f6ed89712d966aed81aa4d8af6231b2a1`。已从官方 MCP 返回的 blob 解码并用本地图像工具打开，确认 64×64 非敏感图案可显示。实际目标 UI Agent 的 embedded resource 自动多模态解码仍需单独验证；这次本地解码不冒充该客户端已兼容。
+- 匿名 raw 图片直链返回 404；匿名 GitHub API 探测返回 403，可能含限流因素，不能单独作为权限隔离通过的证据。仓库 private 状态已通过已鉴权 API 回读。
 
 ## Cloudflare 与 Access
 
@@ -39,4 +41,4 @@
 
 ## Figma 端到端
 
-未收到 App 实际截图和目标 Figma 文件，未执行设计写入及可编辑稿验收。此项不属于“本地网站构建成功”的证明范围。
+工具清单中可发现官方 Figma 写入工具，但账号连接探测未确认成功。未收到 App 实际截图和目标 Figma 文件，未执行设计写入及可编辑稿验收。此项不属于“本地网站构建成功”的证明范围。
