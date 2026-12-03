@@ -3,7 +3,7 @@ import hub from '../../hub.config.json';
 
 export default defineConfig({
   lang: 'zh-CN', title: 'Design Standard Hub', description: '统一设计结构，保留产品身份。',
-  cleanUrls: true, lastUpdated: true,
+  cleanUrls: true, lastUpdated: true, srcExclude: ['public/**'],
   head: [['meta', { name: 'robots', content: 'noindex,nofollow' }]],
   themeConfig: {
     siteTitle: 'Standard Hub', outline: { label: '本页内容', level: [2, 3] },

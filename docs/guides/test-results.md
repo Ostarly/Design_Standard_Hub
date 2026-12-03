@@ -4,7 +4,7 @@
 
 ## 本地结构、类型和构建
 
-- `npm test`：7 项通过，覆盖索引确定性、版本指纹、缺图/不安全引用、审批约束、目录/属性模式/小节约束、Access 登录响应识别及必须有授权会话的验收门槛。
+- `npm test`：8 项通过，覆盖索引确定性、版本指纹、缺图/不安全引用、审批约束、目录/属性模式/小节约束、Access 登录响应识别、必须有授权会话的验收门槛和授权重定向不会向其他域传送 Cookie。
 - `npm run typecheck`：通过。
 - `npm run build`：通过，六个 Variant 页面、参考图 SHA256、catalog 与 release 指纹一致。构建同时检查 Workers Free 文件数量/大小及禁止 source map。
 - `wrangler deploy --dry-run`：通过，纯静态资产可打包。此项不是线上部署或鉴权测试。
@@ -17,6 +17,7 @@
 - Markdown 详情、图片放大、弹窗焦点、Escape 关闭、GitHub 编辑入口：通过。
 - VitePress 全文搜索实际返回 Markdown 命中；Skill 正文从唯一源文件渲染：通过。
 - 运行时异常：0。截图已实际查看，包括 375px 和 1440px。
+- PNG canary 在浏览器实际解码为 64×64；后台标签页测试显式解码图片，并让原生弹窗键盘测试取得焦点，避免浏览器后台限制造成误报。
 - 重现方式：启动 `npm run preview -- --port 4173`，在已有本地 Chrome 调试会话运行 `npm run test:browser`。默认调试端口 9222，可用 `CHROME_DEBUG_ORIGIN` 或 `CHROME_DEBUG_WS` 指定；不会安装或启动浏览器。证据写入忽略目录 `work/qa/`。
 
 ## GitHub 与官方 MCP
@@ -30,8 +31,10 @@
 ## Cloudflare 与 Access
 
 - Wrangler 4.170.0 本地可运行。
-- `wrangler whoami` 返回未登录。
-- 没有已部署 URL；Access 的生产、预览、版本、图片、索引及身份矩阵均未线上验证。
+- Wrangler OAuth 已授权，凭证由系统钥匙串加密保护；仅申请账号读取和 Worker 脚本/路由所需范围，没有申请计费或数据库权限。
+- 已上传首版非敏感样例；Wrangler 返回 `No targets deployed`，没有开放生产或预览 URL。
+- Zero Trust Free 结账页实际要求支付资料及超额计费授权；用户明确选择暂不开通，因此停止开户和 Access 配置，路由保持关闭。
+- Access 的生产、预览、版本、图片、索引及身份矩阵均未线上验证，不能声称已经实现云端私有访问验收。
 - 当前仅包含非敏感 draft，禁止在访问控制通过前发布真实资产。
 
 ## Figma 端到端

@@ -13,7 +13,11 @@ const pending = new Map(), errors = [], results = [];
 socket.onmessage = event => {
   const msg = JSON.parse(event.data);
   if (msg.id) { const waiter = pending.get(msg.id); pending.delete(msg.id); msg.error ? waiter?.reject(Error(msg.error.message)) : waiter?.resolve(msg.result); }
-  if (msg.method === 'Runtime.exceptionThrown') errors.push(msg.params.exceptionDetails.text);
+  if (msg.method === 'Runtime.exceptionThrown') {
+    const detail = msg.params.exceptionDetails;
+    const message = detail.exception?.description || detail.text;
+    errors.push(message); console.error(message);
+  }
 };
 function call(method, params = {}) {
   const id = ++sequence;
@@ -42,16 +46,15 @@ const { targetId } = await call('Target.createTarget', { url: 'about:blank', bac
 ({ sessionId } = await call('Target.attachToTarget', { targetId, flatten: true }));
 mkdirSync('work/qa', { recursive: true });
 try {
-  await call('Page.enable'); await call('Runtime.enable');
+  await call('Page.enable'); await call('Runtime.enable'); await call('Network.enable');
+  await call('Network.setCacheDisabled', { cacheDisabled: true });
+  await call('Page.bringToFront'); // Native Escape handling requires the test tab to own keyboard focus.
   for (const width of [375, 768, 1024, 1440]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 600 });
     await navigate('/');
     await wait('document.querySelectorAll(".variant-card").length === 6');
-    // Scroll through lazy previews before checking image decoding.
-    for (let i = 0; i < 6; i++) {
-      await evaluate(`document.querySelectorAll('.variant-card img')[${i}].scrollIntoView({block:'center'})`);
-      await wait(`(()=>{const i=document.querySelectorAll('.variant-card img')[${i}];return i.complete&&i.naturalWidth>0})()`);
-    }
+    // Background tabs can defer lazy images indefinitely; explicit decode tests the actual image bytes.
+    await evaluate(`Promise.all([...document.querySelectorAll('.variant-card img')].map(async image=>{image.loading='eager';await image.decode()}))`);
     await wait('[...document.querySelectorAll(".variant-card img")].every(i=>i.complete&&i.naturalWidth>0)');
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `Overflow at ${width}`);
     await evaluate('window.scrollTo(0,0)');
@@ -84,6 +87,8 @@ try {
   await input('.VPLocalSearchBox input', 'Business Preservation');
   await wait('document.querySelectorAll(".VPLocalSearchBox .result").length > 0');
   results.push({ search: 'full-text local search returned Markdown results', skill: 'canonical Skill rendered' });
+  assert.equal(await evaluate(`(async()=>{const image=new Image();image.src='/references/access-canary.png';await image.decode();return image.naturalWidth===64&&image.naturalHeight===64})()`), true);
+  results.push({ canary: 'private-image transfer canary decodes as a 64x64 PNG' });
   const release = await (await fetch(`${site}/release.json`)).json();
   const catalog = await (await fetch(`${site}/catalog.json`)).json();
   assert.equal(release.contentRevision, catalog.contentRevision);

@@ -4,7 +4,7 @@ import { mkdtempSync, cpSync, readFileSync, writeFileSync, mkdirSync, rmSync } f
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { buildCatalog, serialize, root } from '../scripts/catalog.mjs';
-import { isAccessChallenge, probe } from '../scripts/probe-access.mjs';
+import { isAccessChallenge, fetchAuthorized, probe } from '../scripts/probe-access.mjs';
 
 function fixture(t) {
   const dir = mkdtempSync(resolve(tmpdir(), 'design-hub-test-'));
@@ -69,4 +69,16 @@ test('only a real Access-team login redirect counts as protection', () => {
 });
 test('access gate cannot pass without an authorized session', async () => {
   await assert.rejects(() => probe(['https://example.workers.dev'], 'team', ''), /anonymous-only test cannot pass/);
+});
+test('authorized canonical redirects work without forwarding cookies to other origins', async t => {
+  const original = globalThis.fetch, visited = [];
+  t.after(() => { globalThis.fetch = original; });
+  globalThis.fetch = async url => {
+    visited.push(String(url));
+    return String(url).endsWith('.html') ? new Response(null, { status: 308, headers: { location: '/guide' } }) : new Response('expected content');
+  };
+  assert.equal(await (await fetchAuthorized('https://example.workers.dev/guide.html', 'canary')).text(), 'expected content');
+  assert.equal(visited.length, 2);
+  globalThis.fetch = async () => new Response(null, { status: 302, headers: { location: 'https://other.example/' } });
+  await assert.rejects(() => fetchAuthorized('https://example.workers.dev/guide', 'canary'), /different origin/);
 });

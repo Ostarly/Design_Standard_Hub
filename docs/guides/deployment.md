@@ -4,7 +4,7 @@
 
 ## 账号准备
 
-1. 登录 Cloudflare，确认 Workers Free；进入 Zero Trust 创建组织，选择 Free，核对 50 席位上限和当前账单。支付资料若被要求，由账号持有人完成。
+1. 登录 Cloudflare，确认 Workers Free；进入 Zero Trust 创建组织，选择 Free，核对 50 席位上限和当前账单。支付资料若被要求，由账号持有人完成。本次实际开通页除了 $0 基础费，还包含超出免费额度可扣费的授权；因此不能承诺“绑卡后任何操作都不会收费”。账号持有人未同意时停止，不提交开通。
 2. 记录 Zero Trust team name，确定允许访问的本人/同事邮箱或已有身份组。不要使用 Everyone、Bypass 或允许整个不受控域。只有登录入口，没有允许名单，不构成访问保护。
 3. 在本地运行 `npx wrangler login` 完成浏览器授权，再 `npx wrangler whoami` 回读账号。不要把 Token 写入仓库或前端。
 
