@@ -1,0 +1,17 @@
+import DefaultTheme from 'vitepress/theme';
+import type { Theme } from 'vitepress';
+import VariantGallery from './components/VariantGallery.vue';
+import ReferenceViewer from './components/ReferenceViewer.vue';
+import VariantMeta from './components/VariantMeta.vue';
+import Dashboard from './components/Dashboard.vue';
+import './style.css';
+
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) {
+    app.component('VariantGallery', VariantGallery);
+    app.component('ReferenceViewer', ReferenceViewer);
+    app.component('VariantMeta', VariantMeta);
+    app.component('Dashboard', Dashboard);
+  }
+} satisfies Theme;

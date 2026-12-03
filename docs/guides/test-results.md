@@ -1,0 +1,39 @@
+# 验证记录
+
+本页记录首版实施的验证范围；本地构建不等于云端访问控制或完整 Figma 工作流通过。
+
+## 本地结构、类型和构建
+
+- `npm test`：7 项通过，覆盖索引确定性、版本指纹、缺图/不安全引用、审批约束、目录/属性模式/小节约束、Access 登录响应识别及必须有授权会话的验收门槛。
+- `npm run typecheck`：通过。
+- `npm run build`：通过，六个 Variant 页面、参考图 SHA256、catalog 与 release 指纹一致。构建同时检查 Workers Free 文件数量/大小及禁止 source map。
+- `wrangler deploy --dry-run`：通过，纯静态资产可打包。此项不是线上部署或鉴权测试。
+- Extractor Skill 格式校验通过，并同步副本到用户指定的 Agent-Skills 目录。
+
+## 浏览器交互
+
+- 375 / 768 / 1024 / 1440px 四个宽度：没有横向溢出，六张预览均实际解码。
+- 模块筛选、Tag 搜索、无结果、清空筛选、published 空列表：通过。
+- Markdown 详情、图片放大、弹窗焦点、Escape 关闭、GitHub 编辑入口：通过。
+- VitePress 全文搜索实际返回 Markdown 命中；Skill 正文从唯一源文件渲染：通过。
+- 运行时异常：0。截图已实际查看，包括 375px 和 1440px。
+- 重现方式：启动 `npm run preview -- --port 4173`，在已有本地 Chrome 调试会话运行 `npm run test:browser`。默认调试端口 9222，可用 `CHROME_DEBUG_ORIGIN` 或 `CHROME_DEBUG_WS` 指定；不会安装或启动浏览器。证据写入忽略目录 `work/qa/`。
+
+## GitHub 与官方 MCP
+
+- GitHub CLI 和已连接 GitHub 插件可识别当前账号。
+- 目标仓库 `Ostarly/Design_Standard_Hub` 已回读确认 private，初始为空。
+- 已连接官方远程 `https://api.githubcopilot.com/mcp/` 并完成 initialize 和 tools/list；只读设置下提供 13 个工具，未宣告写入工具，包含 get_file_contents。
+- 本次验证使用当前已有会话凭证且仅在进程内传递；没有把它配置到 Dashboard。日常使用仍应配置仅该仓库 Contents Read-only 的独立凭证。
+- 私有库文件与图片的同 SHA 读取将在初次 push 后验证；实际目标 UI Agent 客户端的多模态解码尚待验证。
+
+## Cloudflare 与 Access
+
+- Wrangler 4.170.0 本地可运行。
+- `wrangler whoami` 返回未登录。
+- 没有已部署 URL；Access 的生产、预览、版本、图片、索引及身份矩阵均未线上验证。
+- 当前仅包含非敏感 draft，禁止在访问控制通过前发布真实资产。
+
+## Figma 端到端
+
+未收到 App 实际截图和目标 Figma 文件，未执行设计写入及可编辑稿验收。此项不属于“本地网站构建成功”的证明范围。

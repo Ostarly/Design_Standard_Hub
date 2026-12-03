@@ -1,0 +1,11 @@
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+docs/.vitepress/release.json
+docs/public/catalog.json
+docs/public/release.json
+docs/public/extractor.md
+.wrangler/
+.env*
+work/
+.DS_Store

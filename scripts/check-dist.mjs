@@ -1,0 +1,20 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { root, files, hash } from './catalog.mjs';
+
+const dist = `${root}/docs/.vitepress/dist`;
+const catalog = JSON.parse(readFileSync(`${dist}/catalog.json`, 'utf8'));
+assert.equal(readFileSync(`${dist}/catalog.json`, 'utf8'), readFileSync(`${root}/docs/catalog.json`, 'utf8'));
+assert.equal(JSON.parse(readFileSync(`${dist}/release.json`)).contentRevision, catalog.contentRevision);
+for (const v of catalog.variants) {
+  assert.equal(hash(readFileSync(`${dist}${v.preview.url}`)), v.preview.sha256);
+  const html = readFileSync(`${dist}${v.url}index.html`, 'utf8');
+  assert.ok(html.includes(v.id) && html.includes(`Variant ${v.variant}`), `Missing rendered variant: ${v.id}`);
+}
+const assets = files(dist);
+assert.ok(assets.length <= 20000, 'Workers Free asset count exceeded');
+for (const asset of assets) {
+  assert.ok(readFileSync(asset).length <= 25 * 1024 * 1024, `Workers file limit: ${asset}`);
+  assert.ok(!asset.endsWith('.map'), 'Do not publish source maps');
+}
+console.log(`Built ${catalog.variants.length} variants / ${assets.length} assets; catalog, pages, image hashes and release agree.`);

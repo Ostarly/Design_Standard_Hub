@@ -1,0 +1,21 @@
+{
+  "name": "design-standard-hub",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "node scripts/catalog.mjs && node scripts/prepare.mjs && vitepress dev docs --host 127.0.0.1",
+    "catalog": "node scripts/catalog.mjs",
+    "validate": "node scripts/catalog.mjs --check",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser-smoke.mjs",
+    "typecheck": "node scripts/prepare.mjs && vue-tsc --noEmit",
+    "build": "npm run validate && node scripts/prepare.mjs && vitepress build docs && node scripts/check-dist.mjs",
+    "preview": "vitepress preview docs --host 127.0.0.1",
+    "deploy": "node scripts/release.mjs",
+    "probe:access": "node scripts/probe-access.mjs"
+  },
+  "dependencies": { "vitepress": "1.6.4", "vue": "^3.5.0" },
+  "devDependencies": { "gray-matter": "^4.0.3", "typescript": "^5.9.0", "vue-tsc": "^3.1.0", "wrangler": "4.170.0", "@types/node": "^22.0.0" }
+}

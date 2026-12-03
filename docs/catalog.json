@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "libraryVersion": "0.1.0",
+  "repository": "https://github.com/Ostarly/Design_Standard_Hub",
+  "contentRevision": "8281de02d414d7e4a9f9f908197b2f9a2a0439a9085d6a059d57e127ed9b76cb",
+  "modules": [
+    {
+      "id": "chat",
+      "name": "Chat",
+      "summary": "保留会话业务能力，统一消息层级、内容比例与输入区域。",
+      "path": "docs/modules/chat/index.md",
+      "url": "/modules/chat/"
+    },
+    {
+      "id": "onboarding",
+      "name": "Onboarding",
+      "summary": "帮助用户理解价值、完成必要准备并进入核心体验。",
+      "path": "docs/modules/onboarding/index.md",
+      "url": "/modules/onboarding/"
+    }
+  ],
+  "variants": [
+    {
+      "id": "chat-variant-a",
+      "module": "chat",
+      "variant": "A",
+      "name": "Chat A · 经典气泡",
+      "summary": "常规一对一消息列表的非敏感结构示意，仅验证规范库流程。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": true,
+      "tags": [
+        "bubble",
+        "one-to-one"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/chat/variant-a/index.md",
+      "url": "/modules/chat/variant-a/",
+      "preview": {
+        "path": "docs/public/references/chat-variant-a/preview.svg",
+        "url": "/references/chat-variant-a/preview.svg",
+        "sha256": "de26de03f7cc5147c86401667c662c8f2fc322ccf48a8d11476fba722d3298bd"
+      }
+    },
+    {
+      "id": "chat-variant-b",
+      "module": "chat",
+      "variant": "B",
+      "name": "Chat B · 紧凑对话",
+      "summary": "长对话与较高信息密度的非敏感结构示意，仅验证规范库流程。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": true,
+      "tags": [
+        "compact",
+        "long-message"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/chat/variant-b/index.md",
+      "url": "/modules/chat/variant-b/",
+      "preview": {
+        "path": "docs/public/references/chat-variant-b/preview.svg",
+        "url": "/references/chat-variant-b/preview.svg",
+        "sha256": "b138cb565cb9cce52e7efaa20f050dd6a263515a709d8648b33d6605c45af0bd"
+      }
+    },
+    {
+      "id": "chat-variant-c",
+      "module": "chat",
+      "variant": "C",
+      "name": "Chat C · 内容优先",
+      "summary": "现有富文本或 AI 内容较多的会话的非敏感结构示意，仅验证规范库流程。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": true,
+      "tags": [
+        "content-first",
+        "ai-chat"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/chat/variant-c/index.md",
+      "url": "/modules/chat/variant-c/",
+      "preview": {
+        "path": "docs/public/references/chat-variant-c/preview.svg",
+        "url": "/references/chat-variant-c/preview.svg",
+        "sha256": "bddb1b41da5e16eeeaef4bbd7a56aba969fc881a8ac9536af63fa2009c1d7c32"
+      }
+    },
+    {
+      "id": "onboarding-variant-a",
+      "module": "onboarding",
+      "variant": "A",
+      "name": "Onboarding A · 聚焦单页",
+      "summary": "单个价值说明与主操作的非敏感结构示意，仅验证规范库流程。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": true,
+      "tags": [
+        "single-page",
+        "primary-action"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/onboarding/variant-a/index.md",
+      "url": "/modules/onboarding/variant-a/",
+      "preview": {
+        "path": "docs/public/references/onboarding-variant-a/preview.svg",
+        "url": "/references/onboarding-variant-a/preview.svg",
+        "sha256": "4af7199002cac7878e846de2ba16c21df25afdbf192641d2ba337d60401a362f"
+      }
+    },
+    {
+      "id": "onboarding-variant-b",
+      "module": "onboarding",
+      "variant": "B",
+      "name": "Onboarding B · 渐进引导",
+      "summary": "多步说明并保留进度与已有跳过入口的非敏感结构示意，仅验证规范库流程。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": true,
+      "tags": [
+        "multi-step",
+        "progress"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/onboarding/variant-b/index.md",
+      "url": "/modules/onboarding/variant-b/",
+      "preview": {
+        "path": "docs/public/references/onboarding-variant-b/preview.svg",
+        "url": "/references/onboarding-variant-b/preview.svg",
+        "sha256": "f95b53275147ef81b3b80692180a82b9998c70769130577f5291435b2239be12"
+      }
+    },
+    {
+      "id": "onboarding-variant-c",
+      "module": "onboarding",
+      "variant": "C",
+      "name": "Onboarding C · 偏好选择",
+      "summary": "已有兴趣或目标选择流程的非敏感结构示意，仅验证规范库流程。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": true,
+      "tags": [
+        "preferences",
+        "selection"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/onboarding/variant-c/index.md",
+      "url": "/modules/onboarding/variant-c/",
+      "preview": {
+        "path": "docs/public/references/onboarding-variant-c/preview.svg",
+        "url": "/references/onboarding-variant-c/preview.svg",
+        "sha256": "702505de14eb2e39aa8b604711f7c0adf02d8317c8b6a2b8606611069b1fc60a"
+      }
+    }
+  ]
+}
