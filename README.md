@@ -53,6 +53,10 @@ npm run preview
 
 ## 免费部署与 MCP
 
+本分支 `demo` 用于公开演示。Cloudflare Workers Builds 收到推送后运行测试、类型检查与部署。发布后打开 [线上版本清单](https://design-standard-hub.standard-demo.workers.dev/release.json)，核对 `commit` 与本次推送一致。
+
+从 `main` 同步页面功能或说明时，只带入确认可以公开的变更。真实规范与业务截图留在私有工作分支，`demo` 只包含可公开的演示内容。
+
 详见 [部署与 Access](docs/guides/deployment.md)、[服务额度和条款核实](docs/guides/service-verification.md)、[MCP 配置与私有图片传输](docs/guides/mcp-setup.md)。
 
 默认关闭生产和预览外部路由；先用非敏感样例实测整个 hostname 的 Access，再发布真实资产。免费不等于无需账号，Zero Trust Free 开通可能要求支付资料。官方可保护生产/预览/版本域名，不代表本账号已经配置。
