@@ -1,5 +1,10 @@
 # 更新记录
 
+## 0.2.0
+
+- PoC 保留 Onboarding 和 Chat 的 A/B/C 展示。Onboarding 包含登录、姓名填写和照片上传，三个子模块均跟随顶级方案的字母，共有九个子模块 Variant 草稿。
+- 索引记录顶级与子模块 Variant 的对应关系，并检查同字母配套是否齐全。页面保留版本查看和 Instructions 分享。
+
 ## 0.1.0 · 2026-12-03
 
 - 初始跨 App Design Standard 框架，等待设计师审阅。

@@ -4,7 +4,7 @@ id: onboarding-variant-b
 module: onboarding
 variant: B
 name: "Onboarding B · 渐进引导"
-summary: 多步说明并保留进度与已有跳过入口的非敏感结构示意，仅验证规范库流程。
+summary: 在多步骤中保持进度和继续入口的一致性。
 version: 0.1.0
 status: draft
 example: true
@@ -16,7 +16,7 @@ preview: /references/onboarding-variant-b/preview.svg
 # Onboarding — Variant B · 渐进引导
 
 ::: warning Draft 示例 · 未批准
-多步说明并保留进度与已有跳过入口的非敏感结构示意，仅验证规范库流程。 参考图为人工绘制的中性线框示意，不是设计师标准图；所有尺寸、比例、配色和字体都不能作为已批准规范。
+本组 PoC 包含登录 B、姓名 B 和照片 B。下方总览图示意进度入口，具体页面使用对应的子模块参考图。
 :::
 
 <VariantMeta />

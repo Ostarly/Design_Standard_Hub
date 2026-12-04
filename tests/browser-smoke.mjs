@@ -77,9 +77,30 @@ try {
   await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await wait('!document.querySelector("dialog[open]")');
-  assert.ok(await evaluate('document.querySelector(".edit-link-button").href.includes("/edit/main/docs/modules/chat/variant-a/index.md")'));
+  assert.equal(await evaluate('!!document.querySelector(".edit-link-button")'), false);
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Business Preservation")'));
-  results.push({ detail: 'Markdown, image modal, focus, Escape and GitHub edit passed' });
+  results.push({ detail: 'Markdown, image modal, focus and Escape passed' });
+  await navigate('/');
+  await wait('document.querySelector(".dashboard-heading")?.textContent.includes("PoC")');
+  assert.equal(await evaluate('[...document.links].some(link => /(^|\\.)github\\.com$/.test(link.hostname))'), false);
+  await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 850, deviceScaleFactor: 1, mobile: true });
+  for (const letter of ['a', 'b', 'c']) {
+    const parent = `/modules/onboarding/variant-${letter}/`;
+    await navigate(parent);
+    await wait('document.querySelectorAll(".variant-family a").length === 3');
+    const children = ['login', 'name', 'photo'].map(step => `/modules/onboarding/${step}/variant-${letter}/`);
+    assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-family a")].map(a => a.pathname)'), children);
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    if (letter === 'a') await screenshot('work/qa/onboarding-variant-a-375.png');
+    for (const child of children) {
+      await navigate(child);
+      await wait('!!document.querySelector(".variant-meta")');
+      assert.ok(await evaluate(`[...document.querySelectorAll(".vp-doc a")].some(a=>a.pathname===${JSON.stringify(parent)})`));
+      assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth>0})()`));
+    }
+  }
+  results.push({ onboarding: 'A/B/C each resolve login, name and photo with same letter, images load, and child links return to matching parent' });
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate('/guides/extractor');
   await wait('document.querySelector(".vp-doc")?.textContent.includes("提取与入库")');
   await evaluate('document.querySelector(".VPNavBarSearch button").click()');

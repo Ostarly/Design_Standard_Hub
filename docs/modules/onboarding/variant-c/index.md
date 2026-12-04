@@ -3,8 +3,8 @@ kind: variant
 id: onboarding-variant-c
 module: onboarding
 variant: C
-name: "Onboarding C · 偏好选择"
-summary: 已有兴趣或目标选择流程的非敏感结构示意，仅验证规范库流程。
+name: "Onboarding C · 说明优先"
+summary: 先说明当前步骤的用途或选项，再呈现原有操作。
 version: 0.1.0
 status: draft
 example: true
@@ -13,10 +13,10 @@ modes: [Enforce, Inherit, Adaptive]
 preview: /references/onboarding-variant-c/preview.svg
 ---
 
-# Onboarding — Variant C · 偏好选择
+# Onboarding — Variant C · 说明优先
 
 ::: warning Draft 示例 · 未批准
-已有兴趣或目标选择流程的非敏感结构示意，仅验证规范库流程。 参考图为人工绘制的中性线框示意，不是设计师标准图；所有尺寸、比例、配色和字体都不能作为已批准规范。
+本组 PoC 包含登录 C、姓名 C 和照片 C。下方总览图示意说明与选项的关系，具体页面使用对应的子模块参考图。
 :::
 
 <VariantMeta />
@@ -24,10 +24,10 @@ preview: /references/onboarding-variant-c/preview.svg
 <ReferenceViewer src="/references/onboarding-variant-c/preview.svg" alt="Onboarding C draft 布局示意图" />
 
 ## Applicable Scenarios
-已有兴趣或目标选择流程。是否适用于当前业务需要根据输入 App 截图与功能清单确认。
+适合用户需要先理解登录、姓名或照片的用途再继续的流程。对照原有业务确认必须呈现的说明与入口。
 
 ## Page Structure
-价值说明 → 内容/选择区 → 现有主操作与辅助入口。展示现有可选偏好和继续动作。
+当前步骤标题 → 用途或注意事项 → 现有操作与选项。保留原有流程顺序。
 
 ## Enforce
 以下为待审阅的结构建议，不构成正式标准：关联内容共同对齐；主操作可定位；安全区域不遮挡内容；头像与图片不拉伸。具体尺寸与比例待设计师确认。

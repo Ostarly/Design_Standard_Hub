@@ -3,8 +3,8 @@ kind: variant
 id: onboarding-variant-a
 module: onboarding
 variant: A
-name: "Onboarding A · 聚焦单页"
-summary: 单个价值说明与主操作的非敏感结构示意，仅验证规范库流程。
+name: "Onboarding A · 直接推进"
+summary: 每一步直接呈现主要操作，辅助信息就近放置。
 version: 0.1.0
 status: draft
 example: true
@@ -13,10 +13,10 @@ modes: [Enforce, Inherit, Adaptive]
 preview: /references/onboarding-variant-a/preview.svg
 ---
 
-# Onboarding — Variant A · 聚焦单页
+# Onboarding — Variant A · 直接推进
 
 ::: warning Draft 示例 · 未批准
-单个价值说明与主操作的非敏感结构示意，仅验证规范库流程。 参考图为人工绘制的中性线框示意，不是设计师标准图；所有尺寸、比例、配色和字体都不能作为已批准规范。
+本组 PoC 包含登录 A、姓名 A 和照片 A。下方总览图示意直接推进的入口布局，具体页面使用对应的子模块参考图。
 :::
 
 <VariantMeta />
@@ -24,10 +24,10 @@ preview: /references/onboarding-variant-a/preview.svg
 <ReferenceViewer src="/references/onboarding-variant-a/preview.svg" alt="Onboarding A draft 布局示意图" />
 
 ## Applicable Scenarios
-单个价值说明与主操作。是否适用于当前业务需要根据输入 App 截图与功能清单确认。
+适合每一步目标清晰、用户可直接操作的流程。对照输入 App 截图和功能清单确认适用范围。
 
 ## Page Structure
-价值说明 → 内容/选择区 → 现有主操作与辅助入口。单屏突出核心价值。
+保留原有流程步骤与顺序。每一步依次呈现标题、主要操作和关联的辅助信息。
 
 ## Enforce
 以下为待审阅的结构建议，不构成正式标准：关联内容共同对齐；主操作可定位；安全区域不遮挡内容；头像与图片不拉伸。具体尺寸与比例待设计师确认。

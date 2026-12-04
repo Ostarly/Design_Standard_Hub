@@ -559,6 +559,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {
   .module-count {
     margin-left:auto;
     font-size:11px;
+    white-space:normal;
+    text-align:right;
   }
   .gallery-heading {
     align-items:flex-start;

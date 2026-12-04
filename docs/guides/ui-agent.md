@@ -13,7 +13,9 @@
 
 记录输入截图的画布、可见功能、状态、内容、配色和字体线索。不能从静态图推出未展示的交互、精确字体或 pt 数值，标为待确认。
 
-先读顶层 Design Standard，再按 catalog 识别 Module。优先用户指定的完整 Variant；否则推荐业务结构最接近的已批准 Variant，并说明原因。draft、deprecated 不能默认为正式标准；没有 published 时报告缺口，用户明确允许后可做 draft 探索。不要任意混搭 A/B/C。
+先读顶层 Design Standard，再按 catalog 识别模块。优先使用用户指定的完整 Variant，否则推荐业务结构最接近的已批准方案并说明原因。没有适用的 published 规范时报告缺口，经用户明确允许可做 draft 探索。
+
+有子模块时，先确定顶级 Variant，再按该条目的 `childVariants` 读取同字母条目。仅收到一个子页面时，先按 `parentVariant` 核对所属方案。只处理原 App 中实际存在的步骤。若适用子模块缺少匹配项，或该项尚未批准，报告缺口并停在该步骤的规范应用前。
 
 ## 应用约束
 
@@ -33,7 +35,7 @@
 
 ## 交付验收
 
-- 交付 Figma 链接/节点 ID、Module、Variant ID 与版本、commit SHA、contentRevision、输入与输出对照。
+- 交付 Figma 链接或节点 ID、顶级及本次用到的子模块 Variant ID 与版本、commit SHA、contentRevision、输入与输出对照。
 - 主体是可编辑节点，关键容器使用 Auto Layout，字体和文本可编辑；参考图仅作为参考层。
 - 核对功能保留清单、继承属性和近似值，说明所有偏离、未知项与未验证状态。
 - 人工编辑文本、调整宽度，检查长内容、空/加载/错误、键盘与安全区域等适用状态。没有实际操作的验收标为未验证。

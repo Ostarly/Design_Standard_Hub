@@ -13,7 +13,7 @@
 | Workers Builds Free | 每月 3,000 构建分钟、1 个并发、每次 20 分钟 | 私有 GitHub 接入后使用原生 Git 构建，无 GitHub Actions 配置 |
 | Zero Trust / Access Free | 官方价格页显示 50 用户上限，日志最长 24 小时 | 小团队按允许身份访问，开通时回读实际套餐和可用席位 |
 
-来源：[GitHub Free](https://docs.github.com/en/get-started/learning-about-github/githubs-plans)、[静态资产计费](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)、[Workers 价格与 Access 用户上限](https://www.cloudflare.com/plans/)、[平台资产限制](https://developers.cloudflare.com/workers/platform/limits/)、[Builds 额度](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/)。
+参考 GitHub Docs 的《GitHub's plans》，以及 Cloudflare 的[静态资产计费](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/)、[Workers 价格与 Access 用户上限](https://www.cloudflare.com/plans/)、[平台资产限制](https://developers.cloudflare.com/workers/platform/limits/)和 [Builds 额度](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/)。
 
 ## 条款与适用边界
 

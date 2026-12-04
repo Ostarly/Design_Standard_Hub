@@ -62,6 +62,27 @@ test('directory, mode and required-section drift fails validation', t => {
   edit(dir, variant, '## Business Preservation', '## Missing section');
   assert.throws(() => buildCatalog(dir), /Missing section/);
 });
+test('Onboarding A/B/C only resolve same-letter login, name and photo variants', () => {
+  const { variants } = buildCatalog();
+  for (const letter of ['a', 'b', 'c']) {
+    const parent = variants.find(v => v.id === `onboarding-variant-${letter}`);
+    assert.deepEqual(parent.childVariants, ['login', 'name', 'photo'].map(step => `onboarding-${step}-variant-${letter}`));
+    for (const id of parent.childVariants) {
+      assert.equal(variants.find(v => v.id === id).parentVariant, parent.id);
+    }
+  }
+});
+test('a missing same-letter submodule fails validation instead of substituting another variant', t => {
+  const dir = fixture(t);
+  rmSync(resolve(dir, 'docs/modules/onboarding/photo/variant-b/index.md'));
+  assert.throws(() => buildCatalog(dir), /Missing child variant onboarding-photo-variant-b/);
+});
+test('a flow cannot be published while a linked submodule is still draft', t => {
+  const dir = fixture(t);
+  const path = 'docs/modules/onboarding/variant-a/index.md';
+  edit(dir, path, 'status: draft\nexample: true', 'status: published\nexample: false\nreview:\n  by: Test reviewer\n  date: "2026-12-04"\n  evidence: Test fixture');
+  assert.throws(() => buildCatalog(dir), /Published parent onboarding-variant-a requires published child/);
+});
 test('only a real Access-team login redirect counts as protection', () => {
   const response = (status, location) => new Response(null, { status, headers: location ? { location } : {} });
   assert.equal(isAccessChallenge(response(302, 'https://team.cloudflareaccess.com/cdn-cgi/access/login/site'), 'team'), true);

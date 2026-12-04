@@ -4,7 +4,7 @@
 
 Markdown 和 `docs/public/references/` 是规范资产的唯一来源。`docs/catalog.json` 自动生成并提交；Dashboard 构建直接消费该文件，部署时复制为 `/catalog.json`，不在客户端请求 GitHub 私有 API。
 
-新建 Variant 时复制模板，添加参考图；修改已发布语义需更新 Variant 的语义版本与更新记录。修改顶层规范或库结构时同时更新 `hub.config.json` 的库版本。当前六个示例全部 draft。
+新建 Variant 时复制模板，添加参考图。顶级方案和子页面使用相同字母，校验会检查配套 Variant 是否齐全。修改已发布语义时更新 Variant 版本与更新记录。修改顶层规范或库结构时同步更新 `hub.config.json`。
 
 ```sh
 npm ci
@@ -22,7 +22,7 @@ git diff -- docs/catalog.json docs/modules docs/standard
 
 catalog 的 `contentRevision` 是规范、模板、指引、Skill 和参考图的内容指纹，不在被提交的 catalog 中存当前 commit，避免提交号自引用。构建额外生成忽略文件 `/release.json`，带完整 commit、dirty 状态及同一内容指纹。
 
-发布前提交全部来源和 catalog；`npm run deploy` 拒绝未提交工作区。GitHub MCP 用 release commit 固定读取，Dashboard 的 GitHub 查看链接固定到同一 commit。**编辑入口指向 main，用于创建下一版本**；编辑保存不代表网站已更新。
+发布前提交全部来源和 catalog。`npm run deploy` 要求工作区干净。Dashboard 显示版本号，并在 `/release.json` 提供完整提交号，Agent 用同一提交读取。规范编辑在授权的工作区进行。
 
 一次部署后回读 `/release.json`、`/catalog.json` 和目标 commit 中的 catalog，核对指纹；图片核对 sha256。若页面是旧缓存、部署落后或读取 fallback，停止把两端视为一致。发布头使用 `private, no-store` 降低缓存残留，已下载的旧页面仍需刷新重新核对。
 

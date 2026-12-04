@@ -2,7 +2,7 @@
 
 跨 App 的设计规范中心：统一布局、对齐、比例与层级，默认继承原 App 配色和字体，保留业务功能。输入已开发 App 截图，经只读 GitHub MCP 获取规范，由现有 Figma MCP 输出可编辑设计稿；不修改 App 代码。
 
-技术：VitePress / Vue 3 / TypeScript；GitHub 私有仓库；Cloudflare Workers Static Assets Free + Access Free。**首版六个 Variant 都是非敏感 draft 示例，不是设计师已批准规范。**
+技术：VitePress / Vue 3 / TypeScript；GitHub 私有仓库；Cloudflare Workers Static Assets Free + Access Free。**当前是 PoC，包含两个顶级模块、三个 Onboarding 子模块及十五个非敏感 Variant 草稿。**
 
 请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。
 
@@ -31,7 +31,7 @@ npm run preview
 | 路径 | 用途 |
 | --- | --- |
 | `docs/standard/` | 顶层 Design Standard：布局、间距、对齐、比例、文字、反例、Figma 交付 |
-| `docs/modules/{onboarding,chat}/variant-{a,b,c}/` | 六个完整布局示例及 Markdown 规范 |
+| `docs/modules/` | 顶级方案、子模块及其 Markdown 规范，子模块跟随顶级 Variant 的字母 |
 | `docs/public/references/` | 同源参考图、非敏感 PNG canary |
 | `docs/templates/variant-template.md` | 新 Variant 模板与发布字段 |
 | `skills/design-system-extractor/SKILL.md` | 设计师标准图提取为规范草稿 |
@@ -49,7 +49,7 @@ npm run preview
 
 ## 版本一致
 
-提交的 catalog 带确定性 `contentRevision`；构建生成 `/release.json`，带完整 Git commit 和 dirty 状态。Dashboard 展示两者，GitHub MCP 必须读取同 commit。`npm run deploy` 拒绝脏工作区；GitHub 编辑入口指向 main，用于下一版，与当前已部署版区分。
+提交的 catalog 带确定性 `contentRevision`；构建生成 `/release.json`，带完整 Git commit 和 dirty 状态。Dashboard 展示版本信息，GitHub MCP 必须读取同一 commit。`npm run deploy` 要求工作区干净。
 
 ## 免费部署与 MCP
 
@@ -67,4 +67,4 @@ npm run preview
 
 本地 8 项测试、类型检查、生产构建和四宽度浏览器验证通过；官方 GitHub MCP 已按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码。具体结果见 [验证记录](docs/guides/test-results.md)。
 
-当前生产地址承载公开样例，预览路由关闭。Access 尚未开通或线上验证，正式素材留在私有环境。Figma 端到端验证仍待目标客户端及测试文件。 [公开样例](https://design-standard-hub.standard-demo.workers.dev/)
+公开地址用于 PoC 演示，预览路由关闭。Access 尚未开通或线上验证，正式素材留在私有环境。Figma 端到端验证仍待目标客户端及测试文件。 [公开 PoC](https://design-standard-hub.standard-demo.workers.dev/)

@@ -1,5 +1,4 @@
 import { defineConfig } from 'vitepress';
-import hub from '../../hub.config.json';
 
 export default defineConfig({
   lang: 'zh-CN', title: 'Design Standard Hub', description: '统一设计结构，保留产品身份。',
@@ -23,7 +22,6 @@ export default defineConfig({
       ] }
     ],
     search: { provider: 'local', options: { locales: { root: { translations: { button: { buttonText: '搜索规范', buttonAriaLabel: '搜索规范' }, modal: { noResultsText: '没有匹配的规范', resetButtonTitle: '清空搜索', footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' } } } } } } },
-    editLink: { pattern: `${hub.repository}/edit/${hub.branch}/docs/:path`, text: '在 GitHub 编辑（创建下一版）' },
     lastUpdated: { text: '最后修改' }, docFooter: { prev: '上一页', next: '下一页' }
   },
   vite: { build: { sourcemap: false, assetsInlineLimit: 0 } }

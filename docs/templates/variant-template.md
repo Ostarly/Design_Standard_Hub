@@ -2,6 +2,8 @@
 
 复制下列内容到 `docs/modules/<module>/variant-a/index.md`，替换占位值并保持 draft；参考图放到 `docs/public/references/<id>/`。B/C 使用对应字母。模块首页必须有 `kind: module`、`id`、`name`、`summary`。
 
+子模块位于 `docs/modules/<parent>/<child>/`，首页另填 `parent: <parent>`，`id` 为 `<parent>-<child>`。例如登录 A 的 `module` 是 `onboarding-login`，`id` 是 `onboarding-login-variant-a`。每个子模块须覆盖顶级模块已有的同字母 Variant。索引会生成 `parentVariant` 和 `childVariants`，正文按对应的组写规则。
+
 ```yaml
 ---
 kind: variant

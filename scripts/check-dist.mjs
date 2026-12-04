@@ -14,7 +14,11 @@ for (const v of catalog.variants) {
 const assets = files(dist);
 assert.ok(assets.length <= 20000, 'Workers Free asset count exceeded');
 for (const asset of assets) {
-  assert.ok(readFileSync(asset).length <= 25 * 1024 * 1024, `Workers file limit: ${asset}`);
+  const bytes = readFileSync(asset);
+  assert.ok(bytes.length <= 25 * 1024 * 1024, `Workers file limit: ${asset}`);
   assert.ok(!asset.endsWith('.map'), 'Do not publish source maps');
+  if (asset.endsWith('.html')) {
+    assert.doesNotMatch(bytes.toString(), /<a\b[^>]*\bhref\s*=\s*["'](?:https?:)?\/\/(?:[\w-]+\.)*(?:github\.com|githubusercontent\.com)(?=[/:?#"'])/i, `GitHub navigation on ${asset}`);
+  }
 }
 console.log(`Built ${catalog.variants.length} variants / ${assets.length} assets; catalog, pages, image hashes and release agree.`);
