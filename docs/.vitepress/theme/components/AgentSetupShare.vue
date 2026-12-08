@@ -5,7 +5,7 @@ import config from '../../../../hub.config.json';
 const url = new URL('/agent-setup.md', config.publicOrigin).href;
 const status = ref('');
 const fallback = ref(false);
-const instruction = computed(() => `请阅读 ${url}，按照指引帮我在本地接入 Design Standard Hub，并验证 O1-A 的规范正文和参考图是否可读。`);
+const instruction = computed(() => `请阅读 ${url}，按照指引帮我在本地接入 Design Standard Hub`);
 async function copy() {
   try {
     await navigator.clipboard.writeText(instruction.value);
