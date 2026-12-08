@@ -37,7 +37,7 @@ async function wait(expression) {
 async function input(selector, value) {
   await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});el.value=${JSON.stringify(value)};el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));})()`);
 }
-async function navigate(path) { await call('Page.navigate', { url: new URL(path, site).href }); await wait('document.readyState === "complete"'); }
+async function navigate(path) { await call('Page.navigate', { url: new URL(path, site).href }); await wait('document.readyState === "complete" && !!document.querySelector("#app")?.__vue_app__'); }
 async function screenshot(file) {
   const { cssContentSize } = await call('Page.getLayoutMetrics');
   const image = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: cssContentSize.width, height: cssContentSize.height, scale: 1 } });
