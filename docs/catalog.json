@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "libraryVersion": "0.3.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "647a062c37a6ecf4654ac3dd52bfcfbe2287a31933c11338006389803cc2373e",
+  "contentRevision": "ea2e90a4d972ce4d8183394238773470e6c86cd2c987a985f95f292b3c40de90",
   "modules": [
     {
       "id": "onboarding",
@@ -43,8 +43,8 @@
       "module": "onboarding-login",
       "variant": "A",
       "name": "登录页 A · 欢迎与认证",
-      "summary": "安全区域随设备调整；按钮与协议整体靠下，组顶部以可用高度约 80% 为试排起点，组内固定间隔 18。",
-      "version": "0.3.1",
+      "summary": "品牌信息区上下保留较大弹性留白，下方留白优先于上方；认证组整体靠下，安全区及留白随屏幕调整。",
+      "version": "0.3.2",
       "status": "draft",
       "example": false,
       "tags": [

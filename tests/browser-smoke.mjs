@@ -81,7 +81,7 @@ try {
   results.push({ filters: 'module + tag + no-results + clear + published-empty passed' });
   await navigate('/modules/onboarding/login/variant-a/');
   await wait('!!document.querySelector(".reference-open")');
-  assert.ok(await evaluate('document.querySelector(".variant-meta").textContent.includes("0.3.1")'));
+  assert.ok(await evaluate('document.querySelector(".variant-meta").textContent.includes("0.3.2")'));
   assert.equal(await evaluate('document.getElementById("安全区域")?.previousElementSibling?.id'), '随屏幕调整');
   assert.equal(await evaluate('!!document.getElementById("安全区域的截图观察")?.closest("details")'), true);
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("topInset + min(0.80 × H, H − G)")'));
@@ -123,7 +123,7 @@ try {
   await navigate('/standard/common-rules');
   await wait('document.querySelector(".rule-ledger-summary strong")?.textContent.includes("5 条候选")');
   assert.equal(await evaluate('document.querySelectorAll(".rule-status").length'), 5);
-  assert.ok(await evaluate('document.querySelector(".rule-ledger-summary").textContent.includes("登录页 A v0.3.1")'));
+  assert.ok(await evaluate('document.querySelector(".rule-ledger-summary").textContent.includes("登录页 A v0.3.2")'));
   const ruleSources = await evaluate('[...document.querySelectorAll(".vp-doc a")].filter(link=>link.pathname==="/modules/onboarding/login/variant-a/").map(link=>link.hash)');
   assert.equal(ruleSources.length, 5);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Common rule ledger overflows at 375px');
