@@ -21,7 +21,7 @@ async function copyLink() {
 
 <template>
   <div class="import-instructions-share">
-    <button type="button" @click="copyLink">复制 Instructions 链接</button>
+    <button type="button" @click="copyLink">复制规范导入链接</button>
     <span role="status">{{ status }}</span>
     <a v-if="fallback" :href="fallback">{{ fallback }}</a>
   </div>

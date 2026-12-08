@@ -34,13 +34,18 @@ export function buildCatalog(base = root) {
     for (const key of ['name', 'summary']) requireThat(typeof d[key] === 'string' && d[key].trim(), `Missing ${key}: ${repoPath}`);
     const url = '/' + repoPath.replace(/^docs\//, '').replace(/index\.md$/, '');
     if (d.kind === 'module') {
-      requireThat(repoPath === `docs/modules/${d.id}/index.md`, `Module path mismatch: ${repoPath}`);
-      modules.push({ id: d.id, name: d.name, summary: d.summary, path: repoPath, url });
+      const parent = d.parent ?? null;
+      const directory = posix.dirname(repoPath);
+      const leaf = posix.basename(directory);
+      const expectedId = parent === null ? leaf : `${parent}-${leaf}`;
+      const expectedDirectory = parent === null ? `docs/modules/${leaf}` : `docs/modules/${parent}/${leaf}`;
+      requireThat(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(leaf) && d.id === expectedId && repoPath === `${expectedDirectory}/index.md`, `Module path mismatch: ${repoPath}`);
+      modules.push({ id: d.id, parent, name: d.name, summary: d.summary, path: repoPath, url });
       continue;
     }
     requireThat(d.kind === 'variant', `Unknown kind: ${repoPath}`);
     requireThat(['A', 'B', 'C'].includes(d.variant), `Invalid variant: ${repoPath}`);
-    requireThat(repoPath === `docs/modules/${d.module}/variant-${d.variant.toLowerCase()}/index.md` && d.id === `${d.module}-variant-${d.variant.toLowerCase()}`, `Variant path mismatch: ${repoPath}`);
+    requireThat(d.id === `${d.module}-variant-${d.variant.toLowerCase()}`, `Variant path mismatch: ${repoPath}`);
     requireThat(/^\d+\.\d+\.\d+$/.test(d.version), `Invalid version: ${repoPath}`);
     requireThat(['draft', 'published', 'deprecated'].includes(d.status), `Invalid status: ${repoPath}`);
     requireThat(typeof d.example === 'boolean', `example must be boolean: ${repoPath}`);
@@ -50,9 +55,10 @@ export function buildCatalog(base = root) {
       requireThat(!d.example && d.review?.by && /^\d{4}-\d{2}-\d{2}$/.test(d.review?.date) && d.review?.evidence, `Published requires real designer approval: ${repoPath}`);
     }
     for (const section of ['Applicable Scenarios', 'Page Structure', 'Enforce', 'Inherit', 'Adaptive', 'Business Preservation', 'Exceptions', 'References', 'Open Questions']) {
-      requireThat(content.includes(`## ${section}\n`), `Missing section ${section}: ${repoPath}`);
+      const translated = { Enforce: '固定规则', Inherit: '沿用原 App', Adaptive: '随屏幕调整' }[section];
+      requireThat(content.includes(`## ${section}\n`) || (translated && content.includes(`## ${translated}\n`)), `Missing section ${section}: ${repoPath}`);
     }
-    requireThat(typeof d.preview === 'string' && /^\/references\/[a-z0-9/-]+\.(png|webp|svg)$/.test(d.preview), `Preview must be a local reference: ${repoPath}`);
+    requireThat(typeof d.preview === 'string' && /^\/references\/[a-z0-9/-]+\.(png|webp|jpe?g|svg)$/.test(d.preview), `Preview must be a local reference: ${repoPath}`);
     const imagePath = 'docs/public' + d.preview, absoluteImage = resolve(base, imagePath);
     requireThat(existsSync(absoluteImage) && !lstatSync(absoluteImage).isSymbolicLink(), `Missing/unsafe preview: ${imagePath}`);
     const bytes = readFileSync(absoluteImage);
@@ -60,7 +66,26 @@ export function buildCatalog(base = root) {
     if (d.preview.endsWith('.svg')) requireThat(!/<(?:script|foreignObject)|\bon\w+\s*=|(?:href|src)\s*=|url\s*\(/i.test(bytes.toString()), `Active or remote SVG rejected: ${imagePath}`);
     variants.push({ id: d.id, module: d.module, variant: d.variant, name: d.name, summary: d.summary, version: d.version, status: d.status, example: d.example, tags: d.tags, modes: d.modes, path: repoPath, url, preview: { path: imagePath, url: d.preview, sha256: hash(bytes) } });
   }
-  for (const v of variants) requireThat(modules.some(m => m.id === v.module), `Unknown module: ${v.id}`);
+  const moduleById = new Map(modules.map(m => [m.id, m]));
+  for (const m of modules) {
+    if (m.parent === null) continue;
+    requireThat(moduleById.get(m.parent)?.parent === null, `Submodule requires a top-level parent: ${m.id}`);
+  }
+  const variantById = new Map(variants.map(v => [v.id, v]));
+  for (const v of variants) {
+    const module = moduleById.get(v.module);
+    requireThat(module, `Unknown module: ${v.id}`);
+    const suffix = `variant-${v.variant.toLowerCase()}`;
+    requireThat(v.path === `${posix.dirname(module.path)}/${suffix}/index.md`, `Variant path mismatch: ${v.path}`);
+    const parentId = `${module.parent}-${suffix}`;
+    v.parentVariant = variantById.has(parentId) ? parentId : null;
+    v.childVariants = modules.filter(m => m.parent === v.module).map(m => {
+      const child = variantById.get(`${m.id}-${suffix}`);
+      requireThat(child, `Missing child variant ${m.id}-${suffix} for ${v.id}`);
+      if (v.status === 'published') requireThat(child.status === 'published', `Published parent ${v.id} requires published child ${child.id}`);
+      return child.id;
+    });
+  }
   const digest = createHash('sha256');
   for (const path of paths) digest.update(relative(base, path)).update('\0').update(readFileSync(path)).update('\0');
   return { schemaVersion: 1, libraryVersion: config.libraryVersion, repository: config.repository, contentRevision: digest.digest('hex'), modules, variants };

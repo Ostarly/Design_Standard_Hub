@@ -15,7 +15,7 @@ function fixture(t) {
   }
   return dir;
 }
-const variant = 'docs/modules/chat/variant-a/index.md';
+const variant = 'docs/modules/onboarding/login/variant-a/index.md';
 function edit(dir, path, from, to) {
   const target = resolve(dir, path); writeFileSync(target, readFileSync(target, 'utf8').replace(from, to));
 }
@@ -29,38 +29,88 @@ test('catalog is deterministic, committed representation matches, images have ha
 });
 test('source edits change content revision and generated index', t => {
   const dir = fixture(t), before = buildCatalog(dir);
-  edit(dir, variant, '经典气泡', '气泡结构候选');
+  edit(dir, variant, '欢迎与认证', '欢迎与认证候选');
   const after = buildCatalog(dir);
   assert.notEqual(before.contentRevision, after.contentRevision);
   assert.notEqual(serialize(before), serialize(after));
 });
 test('missing images, external paths and active SVG are rejected', t => {
   const dir = fixture(t);
-  edit(dir, variant, 'preview: /references/chat-variant-a/preview.svg', 'preview: /references/chat-variant-a/missing.png');
+  edit(dir, variant, 'preview: /references/onboarding-login-variant-a/reference.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe preview/);
-  edit(dir, variant, 'preview: /references/chat-variant-a/missing.png', 'preview: https://public.example/private.png');
+  edit(dir, variant, 'preview: /references/missing.png', 'preview: https://public.example/private.png');
   assert.throws(() => buildCatalog(dir), /local reference/);
-  edit(dir, variant, 'preview: https://public.example/private.png', 'preview: /references/chat-variant-a/preview.svg');
-  edit(dir, 'docs/public/references/chat-variant-a/preview.svg', '</svg>', '<script>alert(1)</script></svg>');
+  edit(dir, variant, 'preview: https://public.example/private.png', 'preview: /references/test.svg');
+  writeFileSync(resolve(dir, 'docs/public/references/test.svg'), '<svg><script>alert(1)</script></svg>');
   assert.throws(() => buildCatalog(dir), /Active or remote SVG/);
 });
 test('draft cannot become published without real review fields and non-example status', t => {
   const dir = fixture(t);
   edit(dir, variant, 'status: draft', 'status: published');
   assert.throws(() => buildCatalog(dir), /real designer approval/);
-  edit(dir, variant, 'example: true', 'example: false');
+  edit(dir, variant, 'example: false', 'example: true');
   assert.throws(() => buildCatalog(dir), /real designer approval/);
 });
 test('directory, mode and required-section drift fails validation', t => {
   const dir = fixture(t);
-  edit(dir, variant, 'module: chat', 'module: other');
+  edit(dir, variant, 'module: onboarding-login', 'module: other');
   assert.throws(() => buildCatalog(dir), /path mismatch/);
-  edit(dir, variant, 'module: other', 'module: chat');
+  edit(dir, variant, 'module: other', 'module: onboarding-login');
   edit(dir, variant, '[Enforce, Inherit, Adaptive]', '[Enforce, Inherit]');
   assert.throws(() => buildCatalog(dir), /Enforce\/Inherit\/Adaptive/);
   edit(dir, variant, '[Enforce, Inherit]', '[Enforce, Inherit, Adaptive]');
   edit(dir, variant, '## Business Preservation', '## Missing section');
   assert.throws(() => buildCatalog(dir), /Missing section/);
+});
+test('Chinese section names and existing English section names are both supported', t => {
+  const dir = fixture(t);
+  assert.doesNotThrow(() => buildCatalog(dir));
+  for (const [chinese, english] of [['固定规则', 'Enforce'], ['沿用原 App', 'Inherit'], ['随屏幕调整', 'Adaptive']]) {
+    edit(dir, variant, `## ${chinese}\n`, `## ${english}\n`);
+  }
+  assert.doesNotThrow(() => buildCatalog(dir));
+  edit(dir, variant, '## Enforce\n', '## Missing rules\n');
+  assert.throws(() => buildCatalog(dir), /Missing section Enforce/);
+});
+test('three imported onboarding references are catalogued without a fabricated parent flow', () => {
+  const { variants } = buildCatalog();
+  assert.deepEqual(variants.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
+  assert.ok(variants.every(item => !item.example && item.status === 'draft' && item.parentVariant === null));
+});
+test('JPEG photo reference keeps original bytes and other preview paths remain restricted', t => {
+  const { variants } = buildCatalog();
+  const photo = variants.find(item => item.id === 'onboarding-photo-variant-a');
+  const bytes = readFileSync(resolve(root, photo.preview.path));
+  assert.equal(bytes.readUInt16BE(0), 0xffd8);
+  assert.equal(bytes.length, 92067);
+  const dir = fixture(t);
+  edit(dir, 'docs/modules/onboarding/photo/variant-a/index.md', 'reference.jpg', 'reference.html');
+  assert.throws(() => buildCatalog(dir), /Preview must be a local reference/);
+});
+function addParent(dir, letter) {
+  const path = resolve(dir, `docs/modules/onboarding/variant-${letter.toLowerCase()}/index.md`);
+  mkdirSync(resolve(path, '..'), { recursive: true });
+  const content = readFileSync(resolve(dir, variant), 'utf8')
+    .replace('id: onboarding-login-variant-a', `id: onboarding-variant-${letter.toLowerCase()}`)
+    .replace('module: onboarding-login', 'module: onboarding')
+    .replace('variant: A', `variant: ${letter}`);
+  writeFileSync(path, content);
+  return path;
+}
+test('a parent flow only resolves same-letter children and rejects missing matches', t => {
+  const dir = fixture(t);
+  addParent(dir, 'A');
+  const { variants } = buildCatalog(dir);
+  assert.deepEqual(variants.find(item => item.id === 'onboarding-variant-a').childVariants, ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
+  for (const id of ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']) assert.equal(variants.find(item => item.id === id).parentVariant, 'onboarding-variant-a');
+  addParent(dir, 'B');
+  assert.throws(() => buildCatalog(dir), /Missing child variant onboarding-login-variant-b/);
+});
+test('a flow cannot be published while a linked submodule is still draft', t => {
+  const dir = fixture(t);
+  const path = addParent(dir, 'A');
+  edit(dir, path, 'status: draft\nexample: false', 'status: published\nexample: false\nreview:\n  by: Test reviewer\n  date: "2026-12-04"\n  evidence: Test fixture');
+  assert.throws(() => buildCatalog(dir), /Published parent onboarding-variant-a requires published child/);
 });
 test('only a real Access-team login redirect counts as protection', () => {
   const response = (status, location) => new Response(null, { status, headers: location ? { location } : {} });

@@ -1,140 +1,84 @@
 {
   "schemaVersion": 1,
-  "libraryVersion": "0.1.0",
+  "libraryVersion": "0.3.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "ec7335e82d4d7c22c0a765f440e7c8cac702f2c5c6fd675ee28dfc1384de79ac",
+  "contentRevision": "f178fda06a0145c4763385d65576e621c878d3318ab62d624b9298eb4da6f0ec",
   "modules": [
     {
-      "id": "chat",
-      "name": "Chat",
-      "summary": "保留会话业务能力，统一消息层级、内容比例与输入区域。",
-      "path": "docs/modules/chat/index.md",
-      "url": "/modules/chat/"
-    },
-    {
       "id": "onboarding",
+      "parent": null,
       "name": "Onboarding",
       "summary": "帮助用户理解价值、完成必要准备并进入核心体验。",
       "path": "docs/modules/onboarding/index.md",
       "url": "/modules/onboarding/"
+    },
+    {
+      "id": "onboarding-login",
+      "parent": "onboarding",
+      "name": "登录页",
+      "summary": "登录欢迎页的布局、认证入口和协议层级。",
+      "path": "docs/modules/onboarding/login/index.md",
+      "url": "/modules/onboarding/login/"
+    },
+    {
+      "id": "onboarding-name",
+      "parent": "onboarding",
+      "name": "名称页",
+      "summary": "名称步骤的进度、欢迎说明、继续操作及输入方式待确认。",
+      "path": "docs/modules/onboarding/name/index.md",
+      "url": "/modules/onboarding/name/"
+    },
+    {
+      "id": "onboarding-photo",
+      "parent": "onboarding",
+      "name": "照片页",
+      "summary": "可选照片说明、方形添加区域与继续操作；照片选择、上传及步骤计数待确认。",
+      "path": "docs/modules/onboarding/photo/index.md",
+      "url": "/modules/onboarding/photo/"
     }
   ],
   "variants": [
     {
-      "id": "chat-variant-a",
-      "module": "chat",
+      "id": "onboarding-login-variant-a",
+      "module": "onboarding-login",
       "variant": "A",
-      "name": "Chat A · 经典气泡",
-      "summary": "常规一对一消息列表的非敏感结构示意，仅验证规范库流程。",
-      "version": "0.1.0",
+      "name": "登录页 A · 欢迎与认证",
+      "summary": "安全区域随设备调整；按钮与协议整体靠下，组顶部以可用高度约 80% 为试排起点，组内固定间隔 18。",
+      "version": "0.3.1",
       "status": "draft",
-      "example": true,
+      "example": false,
       "tags": [
-        "bubble",
-        "one-to-one"
+        "onboarding",
+        "login"
       ],
       "modes": [
         "Enforce",
         "Inherit",
         "Adaptive"
       ],
-      "path": "docs/modules/chat/variant-a/index.md",
-      "url": "/modules/chat/variant-a/",
+      "path": "docs/modules/onboarding/login/variant-a/index.md",
+      "url": "/modules/onboarding/login/variant-a/",
       "preview": {
-        "path": "docs/public/references/chat-variant-a/preview.svg",
-        "url": "/references/chat-variant-a/preview.svg",
-        "sha256": "de26de03f7cc5147c86401667c662c8f2fc322ccf48a8d11476fba722d3298bd"
-      }
+        "path": "docs/public/references/onboarding-login-variant-a/reference.png",
+        "url": "/references/onboarding-login-variant-a/reference.png",
+        "sha256": "36b111f4175d855f316c689e069fab3b5d145794d3815eed8418e0228709a19e"
+      },
+      "parentVariant": null,
+      "childVariants": []
     },
     {
-      "id": "chat-variant-b",
-      "module": "chat",
-      "variant": "B",
-      "name": "Chat B · 紧凑对话",
-      "summary": "长对话与较高信息密度的非敏感结构示意，仅验证规范库流程。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "compact",
-        "long-message"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/chat/variant-b/index.md",
-      "url": "/modules/chat/variant-b/",
-      "preview": {
-        "path": "docs/public/references/chat-variant-b/preview.svg",
-        "url": "/references/chat-variant-b/preview.svg",
-        "sha256": "b138cb565cb9cce52e7efaa20f050dd6a263515a709d8648b33d6605c45af0bd"
-      }
-    },
-    {
-      "id": "chat-variant-c",
-      "module": "chat",
-      "variant": "C",
-      "name": "Chat C · 内容优先",
-      "summary": "现有富文本或 AI 内容较多的会话的非敏感结构示意，仅验证规范库流程。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "content-first",
-        "ai-chat"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/chat/variant-c/index.md",
-      "url": "/modules/chat/variant-c/",
-      "preview": {
-        "path": "docs/public/references/chat-variant-c/preview.svg",
-        "url": "/references/chat-variant-c/preview.svg",
-        "sha256": "bddb1b41da5e16eeeaef4bbd7a56aba969fc881a8ac9536af63fa2009c1d7c32"
-      }
-    },
-    {
-      "id": "onboarding-variant-a",
-      "module": "onboarding",
+      "id": "onboarding-name-variant-a",
+      "module": "onboarding-name",
       "variant": "A",
-      "name": "Onboarding A · 聚焦单页",
-      "summary": "单个价值说明与主操作的非敏感结构示意，仅验证规范库流程。",
+      "name": "名称页 A · 进度与欢迎说明",
+      "summary": "步骤、标题与说明共用起始边，按钮填满两侧 24 设计单位之间的内容宽度，顶部留白随安全区可用高度调整；输入方式待确认。",
       "version": "0.1.0",
       "status": "draft",
-      "example": true,
+      "example": false,
       "tags": [
-        "single-page",
-        "primary-action"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/variant-a/index.md",
-      "url": "/modules/onboarding/variant-a/",
-      "preview": {
-        "path": "docs/public/references/onboarding-variant-a/preview.svg",
-        "url": "/references/onboarding-variant-a/preview.svg",
-        "sha256": "4af7199002cac7878e846de2ba16c21df25afdbf192641d2ba337d60401a362f"
-      }
-    },
-    {
-      "id": "onboarding-variant-b",
-      "module": "onboarding",
-      "variant": "B",
-      "name": "Onboarding B · 渐进引导",
-      "summary": "多步说明并保留进度与已有跳过入口的非敏感结构示意，仅验证规范库流程。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "multi-step",
+        "onboarding",
+        "name",
+        "profile",
         "progress"
       ],
       "modes": [
@@ -142,39 +86,45 @@
         "Inherit",
         "Adaptive"
       ],
-      "path": "docs/modules/onboarding/variant-b/index.md",
-      "url": "/modules/onboarding/variant-b/",
+      "path": "docs/modules/onboarding/name/variant-a/index.md",
+      "url": "/modules/onboarding/name/variant-a/",
       "preview": {
-        "path": "docs/public/references/onboarding-variant-b/preview.svg",
-        "url": "/references/onboarding-variant-b/preview.svg",
-        "sha256": "f95b53275147ef81b3b80692180a82b9998c70769130577f5291435b2239be12"
-      }
+        "path": "docs/public/references/onboarding-name-variant-a/reference.png",
+        "url": "/references/onboarding-name-variant-a/reference.png",
+        "sha256": "5d4212bce730608f683183619efb557fdb34c782859175c69fc52edf22fc20a9"
+      },
+      "parentVariant": null,
+      "childVariants": []
     },
     {
-      "id": "onboarding-variant-c",
-      "module": "onboarding",
-      "variant": "C",
-      "name": "Onboarding C · 偏好选择",
-      "summary": "已有兴趣或目标选择流程的非敏感结构示意，仅验证规范库流程。",
+      "id": "onboarding-photo-variant-a",
+      "module": "onboarding-photo",
+      "variant": "A",
+      "name": "照片页 A · 可选照片与添加区域",
+      "summary": "标题与说明起始对齐，方形照片区居中并随可用宽度调整，继续按钮跟随内容；步骤文案及选图上传行为待确认。",
       "version": "0.1.0",
       "status": "draft",
-      "example": true,
+      "example": false,
       "tags": [
-        "preferences",
-        "selection"
+        "onboarding",
+        "photo",
+        "profile",
+        "upload"
       ],
       "modes": [
         "Enforce",
         "Inherit",
         "Adaptive"
       ],
-      "path": "docs/modules/onboarding/variant-c/index.md",
-      "url": "/modules/onboarding/variant-c/",
+      "path": "docs/modules/onboarding/photo/variant-a/index.md",
+      "url": "/modules/onboarding/photo/variant-a/",
       "preview": {
-        "path": "docs/public/references/onboarding-variant-c/preview.svg",
-        "url": "/references/onboarding-variant-c/preview.svg",
-        "sha256": "702505de14eb2e39aa8b604711f7c0adf02d8317c8b6a2b8606611069b1fc60a"
-      }
+        "path": "docs/public/references/onboarding-photo-variant-a/reference.jpg",
+        "url": "/references/onboarding-photo-variant-a/reference.jpg",
+        "sha256": "21611eaa0b21653410f62f7015d901e5006826def48d2cd7610fb42dafa8c1b1"
+      },
+      "parentVariant": null,
+      "childVariants": []
     }
   ]
 }

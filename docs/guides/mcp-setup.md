@@ -2,7 +2,7 @@
 
 ## 官方只读 GitHub MCP
 
-使用 [GitHub 官方 MCP Server](https://github.com/github/github-mcp-server)。远程地址为 `https://api.githubcopilot.com/mcp/`；不要把已有 GitHub 连接、GitHub CLI 登录和新 MCP 客户端鉴权视为同一件事。
+使用 GitHub 官方 MCP Server（`github/github-mcp-server`）。远程地址为 `https://api.githubcopilot.com/mcp/`。GitHub 网页连接、CLI 登录和 MCP 客户端分别管理鉴权。
 
 优先为日常 UI Agent 创建仅选中 `Ostarly/Design_Standard_Hub` 的 fine-grained PAT：**Contents: Read-only**（Metadata 按 GitHub 要求提供）。组织可能要求管理员批准或 SSO；凭证必须在密钥管理/客户端安全输入中提供，不写入仓库、浏览器、截图或 URL。`X-MCP-Readonly` 只收窄工具，无法替代凭证权限。
 
@@ -53,7 +53,7 @@ catalog 的 `variants[].path`、`preview.path` 均为仓库路径。每次调用
 
 1. 在目标 Agent 客户端读取同 commit 的 PNG，确认它收到 `resource.blob` / 可解析图片资源，MIME 正确且能实际显示给视觉模型。只返回文字路径、链接或 base64 文本不算通过。
 2. 验证匿名不能读取私有 GitHub API 和 raw 路径。临时签名下载 URL 可能在短时间内具有持有即访问的能力，不能分享、记录在公开日志或作为永久索引。
-3. 若宿主不支持 embedded image，使用已有本地鉴权 clone，在相同 commit 建立独立 checkout，使用本地图像读取工具打开 PNG/WebP；核对 catalog 图片 hash。不得为兼容而公开私有库或搭建自定义 MCP。
+3. 若宿主不支持 embedded image，使用已有本地鉴权 clone，在相同 commit 建立独立 checkout，使用本地图像读取工具打开 PNG/WebP/JPEG；核对 catalog 图片 hash。不得为兼容而公开私有库或搭建自定义 MCP。
 4. 真实图片的来源授权、GitHub 仓库权限和 Agent 模型服务的数据政策都需满足组织要求。Access 保护 Dashboard 不会自动改变 GitHub 或 Figma 权限。
 
 本项目未将任何 Token 注入前端；Dashboard 图片全部同源。
@@ -64,4 +64,4 @@ catalog 的 `variants[].path`、`preview.path` 均为仓库路径。每次调用
 
 本次仓库建设没有收到 App 截图和目标 Figma 文件，因此不虚构 Figma 设计产物或整条链路已通过。具体本次验证结果见[验证记录](/guides/test-results)。
 
-依据：[官方配置](https://github.com/github/github-mcp-server/blob/main/docs/server-configuration.md)、[鉴权与安装](https://github.com/github/github-mcp-server#remote-github-mcp-server)、[文件读取实现](https://github.com/github/github-mcp-server/blob/main/pkg/github/repositories.go)。核对日期：2026-12-03。
+查阅依据为官方仓库 `github/github-mcp-server` 的 README、`docs/server-configuration.md` 和 `pkg/github/repositories.go`。核对日期为 2026-12-03。
