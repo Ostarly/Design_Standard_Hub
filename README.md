@@ -71,6 +71,6 @@ npm run preview
 
 ## 当前交付与验证
 
-本地 v0.4.0：15 项测试、索引校验、类型检查和生产构建通过，新增编号搜索及显示的四宽度浏览器回归通过；该版本按本次授权进入提交与部署流程，最终上线状态以线上 release.json 及发布验收为准。历史 v0.3.0：2026-12-08 本地及公开 PoC 的 375 / 768 / 1024 / 1440px 浏览器套件通过，覆盖三个 Variant、搜索筛选、原图解码、详情和图片放大，页面运行错误为 0。线上 release、catalog、参考图指纹及 Skill 下载与仓库一致。首版官方 GitHub MCP 曾按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码；本次未复测该连接。具体结果见 [验证记录](docs/guides/test-results.md)。
+本地 v0.4.0：16 项测试、索引校验、类型检查和生产构建通过，新增编号搜索及显示的四宽度浏览器回归通过；该版本按本次授权进入提交与部署流程，最终上线状态以线上 release.json 及发布验收为准。历史 v0.3.0：2026-12-08 本地及公开 PoC 的 375 / 768 / 1024 / 1440px 浏览器套件通过，覆盖三个 Variant、搜索筛选、原图解码、详情和图片放大，页面运行错误为 0。线上 release、catalog、参考图指纹及 Skill 下载与仓库一致。首版官方 GitHub MCP 曾按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码；本次未复测该连接。具体结果见 [验证记录](docs/guides/test-results.md)。
 
 公开地址用于 PoC 演示，预览路由关闭。Access 尚未开通或线上验证，正式素材留在私有环境。Figma 端到端验证仍待目标客户端及测试文件。 [公开 PoC](https://design-standard-hub.standard-demo.workers.dev/)

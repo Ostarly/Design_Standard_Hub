@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { withBase } from 'vitepress';
+import config from '../../../../hub.config.json';
 
-const path = withBase('/guides/import-instructions');
+const url = new URL('/guides/import-instructions', config.publicOrigin).href;
 const status = ref('');
 const fallback = ref('');
 
 async function copyLink() {
-  const url = new URL(path, window.location.origin).href;
   try {
     await navigator.clipboard.writeText(url);
     fallback.value = '';

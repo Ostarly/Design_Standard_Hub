@@ -27,6 +27,16 @@ test('catalog is deterministic, committed representation matches, images have ha
   assert.ok(a.modules.length > 0 && a.variants.length > 0);
   assert.ok(a.variants.every(v => v.preview.sha256.length === 64 && a.modules.some(m => m.id === v.module)));
 });
+test('share origin rejects local, non-HTTPS and non-origin addresses', t => {
+  for (const value of ['http://example.com', 'https://localhost', 'https://127.0.0.1', 'https://example.com/path', 'https://example.com/']) {
+    const dir = fixture(t);
+    const path = resolve(dir, 'hub.config.json');
+    const config = JSON.parse(readFileSync(path, 'utf8'));
+    config.publicOrigin = value;
+    writeFileSync(path, JSON.stringify(config));
+    assert.throws(() => buildCatalog(dir), /publicOrigin/);
+  }
+});
 test('source edits change content revision and generated index', t => {
   const dir = fixture(t), before = buildCatalog(dir);
   edit(dir, variant, '欢迎与认证', '欢迎与认证候选');
