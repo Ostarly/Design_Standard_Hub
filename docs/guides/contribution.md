@@ -18,6 +18,22 @@ git diff -- docs/catalog.json docs/modules docs/standard
 
 `npm run build` 不默默更新过期索引，而是失败提示先生成和审阅。相同输入得到完全相同的 catalog，没有每次变化的时间戳。结构校验检查字段、目录、唯一 ID、引用图片、审批字段及必需小节，不评价 App UI。
 
+## 规范编号
+
+编号格式为「模块缩写 + 页面序号 - Variant 字母」。Module 首页 frontmatter 的 `code` 是唯一维护来源，catalog 自动为每个 Variant 生成 `code`，如 `O1` + `A` → `O1-A`。编号与现有机器 `id`、路径并存，不更改旧链接。
+
+| 编号 | 规范名称 |
+| --- | --- |
+| O1-A | Onboarding 登录页 Variant A |
+| O2-A | Onboarding 名称页 Variant A |
+| O3-A | Onboarding 照片页 Variant A |
+
+`O` 表示 Onboarding，顶级整组方案未来可用 `O-A`；目前尚未收录整组方案，不能由编号推定它已存在。子模块从 1 开始编号，同一页面的 B/C 分别为 `O1-B` / `O1-C`，只有 catalog 收录后才能使用。
+
+顶级模块使用 1–4 个大写英文字母，优先选常见英文名称的首字母；冲突时用更明确的缩写，例如 Chat 用 `C`、Checkout 用 `CO`。子模块使用父模块缩写 + 不含前导零的正整数，新页面取该模块历史上未使用的下一序号。编号按入库分配，不代表流程顺序或排序；改名、调序、修订规范版本都不改号，也不得把已使用编号分配给另一语义。停用条目保留 `deprecated` 记录以占用编号，不删除后回收。
+
+新模块先选未占用 code；新 Variant 复用所属模块 code，标题写出完整编号以支持全文搜索。结构校验拒绝缺失、格式不合法、重复或与父模块前缀不匹配的 code。编号稳定性依靠保留记录及审阅历史，结构校验不读取 Git 历史。编号只负责定位，不表示已批准；实际版本仍由 Variant version 和固定 commit 决定。
+
 ## 同一版本的含义
 
 catalog 的 `contentRevision` 是规范、模板、指引、Skill 和参考图的内容指纹，不在被提交的 catalog 中存当前 commit，避免提交号自引用。构建额外生成忽略文件 `/release.json`，带完整 commit、dirty 状态及同一内容指纹。

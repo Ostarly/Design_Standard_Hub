@@ -13,7 +13,7 @@ modes: [Enforce, Inherit, Adaptive]
 preview: /references/onboarding-login-variant-a/reference.png
 ---
 
-# 登录页 · Variant A
+# O1-A · 登录页 · Variant A
 
 Onboarding A 的登录欢迎页。以本次提供的 Nina 截图为参考，当前为待审阅草稿。
 

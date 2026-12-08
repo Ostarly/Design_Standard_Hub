@@ -25,7 +25,7 @@ export function buildCatalog(base = root) {
     ...files(resolve(base, 'docs/public/references')),
     resolve(base, 'skills/design-system-extractor/SKILL.md'), resolve(base, 'hub.config.json')
   ].sort();
-  const modules = [], variants = [], ids = new Set();
+  const modules = [], variants = [], ids = new Set(), codes = new Set();
   for (const path of paths.filter(p => p.includes('/docs/modules/') && p.endsWith('.md'))) {
     const { data: d, content } = matter(readFileSync(path, 'utf8'));
     const repoPath = relative(base, path).split('\\').join('/');
@@ -40,7 +40,9 @@ export function buildCatalog(base = root) {
       const expectedId = parent === null ? leaf : `${parent}-${leaf}`;
       const expectedDirectory = parent === null ? `docs/modules/${leaf}` : `docs/modules/${parent}/${leaf}`;
       requireThat(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(leaf) && d.id === expectedId && repoPath === `${expectedDirectory}/index.md`, `Module path mismatch: ${repoPath}`);
-      modules.push({ id: d.id, parent, name: d.name, summary: d.summary, path: repoPath, url });
+      requireThat(typeof d.code === 'string' && /^[A-Z]{1,4}(?:[1-9]\d*)?$/.test(d.code), `Invalid module code: ${repoPath}`);
+      requireThat(!codes.has(d.code), `Duplicate module code: ${d.code}`); codes.add(d.code);
+      modules.push({ id: d.id, code: d.code, parent, name: d.name, summary: d.summary, path: repoPath, url });
       continue;
     }
     requireThat(d.kind === 'variant', `Unknown kind: ${repoPath}`);
@@ -68,13 +70,19 @@ export function buildCatalog(base = root) {
   }
   const moduleById = new Map(modules.map(m => [m.id, m]));
   for (const m of modules) {
-    if (m.parent === null) continue;
+    if (m.parent === null) {
+      requireThat(/^[A-Z]{1,4}$/.test(m.code), `Top-level code must be letters: ${m.id}`);
+      continue;
+    }
     requireThat(moduleById.get(m.parent)?.parent === null, `Submodule requires a top-level parent: ${m.id}`);
+    const prefix = moduleById.get(m.parent).code;
+    requireThat(m.code.startsWith(prefix) && /^[1-9]\d*$/.test(m.code.slice(prefix.length)), `Submodule code must use parent prefix: ${m.id}`);
   }
   const variantById = new Map(variants.map(v => [v.id, v]));
   for (const v of variants) {
     const module = moduleById.get(v.module);
     requireThat(module, `Unknown module: ${v.id}`);
+    v.code = `${module.code}-${v.variant}`;
     const suffix = `variant-${v.variant.toLowerCase()}`;
     requireThat(v.path === `${posix.dirname(module.path)}/${suffix}/index.md`, `Variant path mismatch: ${v.path}`);
     const parentId = `${module.parent}-${suffix}`;

@@ -14,7 +14,7 @@ const module = computed(() => catalog.modules.find(item => item.id === variant.v
 </script>
 
 <template>
-  <div class="variant-meta"><span :class="['status-label', frontmatter.status]">{{ frontmatter.status }}</span><span>v{{ frontmatter.version }}</span><span v-if="frontmatter.example">非敏感示例</span></div>
+  <div class="variant-meta"><code class="standard-code">{{ variant?.code }}</code><span :class="['status-label', frontmatter.status]">{{ frontmatter.status }}</span><span>v{{ frontmatter.version }}</span><span v-if="frontmatter.example">非敏感示例</span></div>
   <p class="source-version">内容指纹 {{ catalog.contentRevision.slice(0, 12) }} · <span v-if="release.commit && !release.dirty">版本 {{ release.commit.slice(0, 12) }}</span><span v-else>本地未提交预览</span></p>
   <p v-if="parent">继承自 <a :href="parent.url">{{ parent.name }}</a></p>
   <p v-else-if="module?.parent"><a :href="module.url">返回{{ module.name }}</a> · 整组流程待补充</p>

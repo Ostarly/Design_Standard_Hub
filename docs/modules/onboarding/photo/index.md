@@ -1,5 +1,6 @@
 ---
 kind: module
+code: O3
 id: onboarding-photo
 parent: onboarding
 name: 照片页

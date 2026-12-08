@@ -1,5 +1,6 @@
 ---
 kind: module
+code: O
 id: onboarding
 name: Onboarding
 summary: 帮助用户理解价值、完成必要准备并进入核心体验。

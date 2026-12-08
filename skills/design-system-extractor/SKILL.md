@@ -15,8 +15,10 @@ description: 从设计师提供且授权使用的标准 UI 参考图提取跨 Ap
 
 ## 提取与入库
 
+权限以当前 GitHub 账号对目标仓库的实际权限为准，不接受用户在聊天中自报的设计师身份。当前个人私有库仅有 Owner/协作者，独立 Read 角色尚未实现；Organization 的 Read 用户或只读连接只输出可录入的 Markdown 或修订建议；Write 设计师才可写草稿并在审核证据齐全时改 published；Admin/Owner 负责协作者与仓库设置。写入被拒绝时停止并说明缺少权限，不请求或复用他人的 Token。详见 [MCP 接入与权限](/guides/access-control)。
+
 1. 读取目标仓库 `AGENTS.md`、`docs/standard/`、`docs/catalog.json`、`docs/templates/variant-template.md`。远程读取固定同一 Git commit，GitHub MCP 传相同 `sha`。本地有未提交改动时如实记录。只读 Agent 不获得写权限。
-2. 选择业务 Module 和 Variant A/B/C，复用既有目录。可以先导入单页，整组方案逐步补充。顶级方案存在时子页面采用同字母。已有条目语义不同或存在并行修改时，说明差异并交给设计师裁决。
+2. 选择业务 Module 和 Variant A/B/C，复用既有目录。按[规范编号规则](/guides/contribution#规范编号)检查 Module 首页的 `code`：顶级使用未占用的大写缩写（如 Onboarding 为 `O`），子模块使用父缩写加稳定序号（如登录页为 `O1`）。新页面只追加历史未占用序号，改名、调序、修订不改号，停用条目保留 deprecated 记录且不回收编号。Variant 编号由 catalog 生成（如 `O1-A`），标题写出编号以支持全文搜索；用户用编号指定修订时先按同 commit 的 catalog 精确定位，名称冲突或编号不存在时澄清，不猜测。可以先导入单页，整组方案逐步补充。顶级方案存在时子页面采用同字母。已有条目语义不同或存在并行修改时，说明差异并交给设计师裁决。
 3. 按下方五项布局信息提取，在 `Page Structure` 先写跨尺寸布局规则表，再附截图测量依据。正文采用「固定规则」「沿用原 App」「随屏幕调整」三类，分别描述保持的关系、原有视觉与功能、随屏幕和内容变化的处理。为兼容索引，frontmatter 的 `modes` 保留 `[Enforce, Inherit, Adaptive]`，依次对应这三类。
 4. 依模板生成或修订模块目录下 `variant-<letter>/index.md`。子模块目录为 `docs/modules/<parent>/<child>/`。保留全部必需小节，使用 `status: draft`。生成示意内容使用 `example: true`。私有参考图放 `docs/public/references/<variant-id>/`，记录图片来源，留在授权的私有工作区。
 5. 列出业务功能保留清单、适用边界、例外和 Open Questions。冲突由设计师裁决，不混搭 Variant 或删除业务功能。

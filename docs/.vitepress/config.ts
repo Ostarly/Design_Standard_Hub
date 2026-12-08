@@ -15,14 +15,13 @@ export default defineConfig({
         { text: '常见问题', link: '/standard/anti-patterns' }, { text: 'Figma 交付', link: '/standard/figma-delivery' }
       ] },
       { text: 'MODULE LIBRARY', items: catalog.modules.filter(module => module.parent === null).map(module => ({
-        text: module.name, link: module.url,
-        items: catalog.modules.filter(child => child.parent === module.id).map(child => ({ text: child.name, link: child.url }))
+        text: `${module.code} · ${module.name}`, link: module.url,
+        items: catalog.modules.filter(child => child.parent === module.id).map(child => ({ text: `${child.code} · ${child.name}`, link: child.url }))
       })) },
       { text: 'RESOURCES', items: [
         { text: 'Variant Template', link: '/templates/variant-template' },
-        { text: '规范导入 / Skill', link: '/guides/import-instructions' }, { text: 'UI Agent Instructions', link: '/guides/ui-agent' }, { text: 'GitHub MCP 配置', link: '/guides/mcp-setup' },
-        { text: '贡献与版本', link: '/guides/contribution' }, { text: '免费部署与 Access', link: '/guides/deployment' },
-        { text: '服务核实记录', link: '/guides/service-verification' }, { text: '验证记录', link: '/guides/test-results' }, { text: '更新记录', link: '/changelog' }
+        { text: '规范导入 / Skill', link: '/guides/import-instructions' }, { text: 'UI Agent Instructions', link: '/guides/ui-agent' }, { text: 'MCP 接入与权限', link: '/guides/access-control' },
+        { text: '验证记录', link: '/guides/test-results' }, { text: '更新记录', link: '/changelog' }
       ] }
     ],
     search: { provider: 'local', options: { locales: { root: { translations: { button: { buttonText: '搜索规范', buttonAriaLabel: '搜索规范' }, modal: { noResultsText: '没有匹配的规范', resetButtonTitle: '清空搜索', footer: { selectText: '选择', navigateText: '切换', closeText: '关闭' } } } } } } },

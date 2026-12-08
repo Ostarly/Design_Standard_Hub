@@ -1,8 +1,10 @@
 # Variant Template
 
-复制下列内容到 `docs/modules/<module>/variant-a/index.md`，替换占位值并保持 draft；参考图放到 `docs/public/references/<id>/`。B/C 使用对应字母。模块首页必须有 `kind: module`、`id`、`name`、`summary`。
+复制下列内容到 `docs/modules/<module>/variant-a/index.md`，替换占位值并保持 draft；参考图放到 `docs/public/references/<id>/`。B/C 使用对应字母。模块首页必须有 `kind: module`、`id`、`code`、`name`、`summary`。
 
 子模块位于 `docs/modules/<parent>/<child>/`，首页另填 `parent: <parent>`，`id` 为 `<parent>-<child>`。例如登录 A 的 `module` 是 `onboarding-login`，`id` 是 `onboarding-login-variant-a`。可以先导入单页，尚未建立整组方案时 `parentVariant` 为 null。建立顶级 Variant 时，每个已收录子模块须具有同字母条目；索引生成 `parentVariant` 和 `childVariants`，缺少匹配项会报错。
+
+Module `code` 按[规范编号规则](/guides/contribution#规范编号)分配并保持稳定，如 Onboarding 为 `O`、登录页为 `O1`。Variant 的 `code` 由 catalog 自动生成，不在 Variant frontmatter 重复维护；标题写完整编号（如 `O1-A`），与名称并列。
 
 `Page Structure` 按[规范导入 Instructions](/guides/import-instructions#每份-variant-必须交代的五项布局信息)逐项填写。缺少证据时保留条目，并标明待确认。
 
@@ -26,7 +28,7 @@ preview: /references/chat-variant-a/preview.png
 ```
 
 ```markdown
-# Module — Variant A
+# C-A · Module — Variant A
 
 ## Applicable Scenarios
 适用业务场景、排除场景、来源截图及其授权范围。

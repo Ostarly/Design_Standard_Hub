@@ -13,7 +13,7 @@ modes: [Enforce, Inherit, Adaptive]
 preview: /references/onboarding-photo-variant-a/reference.jpg
 ---
 
-# 照片页 · Variant A
+# O3-A · 照片页 · Variant A
 
 作者指定本图为 Onboarding 照片页 Variant A，当前为提取及试排草稿。截图宽 **360**、高 **776 图像像素**，含一圈细边，不能由此认定实际设备逻辑尺寸或系统安全区。
 

@@ -13,7 +13,7 @@ const topLevelCount = catalog.modules.filter(module => module.parent === null).l
     </section>
     <div class="draft-notice"><strong>PoC 规范库</strong><span>{{ topLevelCount }} 个顶级模块 · {{ catalog.modules.length - topLevelCount }} 个子模块 · {{ catalog.variants.length }} 个 Variant。当前条目均为待审阅草稿。</span><a href="/guides/contribution">如何贡献正式规范</a></div>
     <VariantGallery />
-    <section class="resource-strip" aria-label="规范工具"><a href="/templates/variant-template"><b>Variant Template</b><span>用同一结构描述设计知识</span></a><a href="/guides/import-instructions"><b>规范导入 / Skill</b><span>从参考图提取规则并导入草稿</span></a><a href="/guides/ui-agent"><b>应用规范</b><span>把已有规范用于可编辑 Figma 设计</span></a></section>
+    <section class="resource-strip" aria-label="规范工具"><a href="/templates/variant-template"><b>Variant Template</b><span>用同一结构描述设计知识</span></a><a href="/guides/import-instructions"><b>规范导入 / Skill</b><span>从参考图提取规则并导入草稿</span></a><a href="/guides/ui-agent"><b>应用规范</b><span>把已有规范用于可编辑 Figma 设计</span></a><a href="/guides/access-control"><b>MCP 接入与权限</b><span>连接官方 MCP，了解读取与写入边界</span></a></section>
     <footer class="hub-footer"><span>CONTENT {{ catalog.contentRevision.slice(0, 12) }}</span><span v-if="release.commit && !release.dirty">版本 {{ release.commit.slice(0, 12) }}</span><a href="/release.json">版本清单</a></footer>
   </main>
 </template>

@@ -77,6 +77,31 @@ test('three imported onboarding references are catalogued without a fabricated p
   assert.deepEqual(variants.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
   assert.ok(variants.every(item => !item.example && item.status === 'draft' && item.parentVariant === null));
 });
+test('standard codes resolve uniquely and stay stable across names, versions and new variants', t => {
+  const { variants } = buildCatalog();
+  assert.deepEqual(variants.map(v => [v.code, v.id]), [
+    ['O1-A', 'onboarding-login-variant-a'], ['O2-A', 'onboarding-name-variant-a'], ['O3-A', 'onboarding-photo-variant-a']
+  ]);
+  const dir = fixture(t);
+  edit(dir, variant, '欢迎与认证', '新版欢迎');
+  edit(dir, variant, 'version: 0.3.2', 'version: 0.3.3');
+  const b = resolve(dir, 'docs/modules/onboarding/login/variant-b/index.md');
+  mkdirSync(resolve(b, '..'), { recursive: true });
+  writeFileSync(b, readFileSync(resolve(dir, variant), 'utf8').replace('id: onboarding-login-variant-a', 'id: onboarding-login-variant-b').replace('variant: A', 'variant: B'));
+  const updated = buildCatalog(dir).variants;
+  assert.equal(updated.find(v => v.id === 'onboarding-login-variant-a').code, 'O1-A');
+  assert.equal(updated.find(v => v.id === 'onboarding-login-variant-b').code, 'O1-B');
+});
+test('missing, malformed, duplicate and wrong-parent module codes are rejected', t => {
+  for (const [replacement, error] of [
+    ['', /Invalid module code/], ['code: O01\n', /Invalid module code/],
+    ['code: O2\n', /Duplicate module code/], ['code: C1\n', /parent prefix/]
+  ]) {
+    const dir = fixture(t);
+    edit(dir, 'docs/modules/onboarding/login/index.md', 'code: O1\n', replacement);
+    assert.throws(() => buildCatalog(dir), error);
+  }
+});
 test('JPEG photo reference keeps original bytes and other preview paths remain restricted', t => {
   const { variants } = buildCatalog();
   const photo = variants.find(item => item.id === 'onboarding-photo-variant-a');
