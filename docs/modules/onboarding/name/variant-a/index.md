@@ -13,7 +13,7 @@ modes: [Enforce, Inherit, Adaptive]
 preview: /references/onboarding-name-variant-a/reference.png
 ---
 
-# 名称页 · Variant A
+# O2-A · 名称页 · Variant A
 
 作者指定此图为 Onboarding 名称页 Variant A。以下为截图提取及跨尺寸试排草稿，尚无正式审核记录。此页与登录页 A 同属 A，但顶级流程尚未建立，不据此推断两页实际跳转或统一视觉。
 

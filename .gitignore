@@ -9,3 +9,4 @@ docs/public/extractor.md
 .env*
 work/
 .DS_Store
+docs/public/agent-setup.md

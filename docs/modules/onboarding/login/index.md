@@ -1,5 +1,6 @@
 ---
 kind: module
+code: O1
 id: onboarding-login
 parent: onboarding
 name: 登录页

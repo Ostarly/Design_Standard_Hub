@@ -77,11 +77,20 @@ try {
   await wait('document.querySelectorAll(".variant-card").length === 1');
   assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), '/modules/onboarding/photo/variant-a/');
   await input('.gallery-search input', '');
+  for (const [code, page] of [[' o1-a ', 'login'], ['O2-A', 'name'], ['O3-A', 'photo']]) {
+    await input('.gallery-search input', code);
+    await wait('document.querySelectorAll(".variant-card").length === 1');
+    assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `/modules/onboarding/${page}/variant-a/`);
+    assert.equal(await evaluate('document.querySelector(".variant-letter").textContent'), code.trim().toUpperCase());
+  }
+  await input('.gallery-search input', 'O1-B'); await wait('!!document.querySelector(".empty-state")');
+  await input('.gallery-search input', '');
   await input('.search-controls select', 'published'); await wait('!!document.querySelector(".empty-state")');
-  results.push({ filters: 'module + tag + no-results + clear + published-empty passed' });
+  results.push({ filters: 'module + tag + names + standard codes (case/whitespace) + unknown code + no-results + clear + published-empty passed' });
   await navigate('/modules/onboarding/login/variant-a/');
   await wait('!!document.querySelector(".reference-open")');
   assert.ok(await evaluate('document.querySelector(".variant-meta").textContent.includes("0.3.2")'));
+  assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), 'O1-A');
   assert.equal(await evaluate('document.getElementById("安全区域")?.previousElementSibling?.id'), '随屏幕调整');
   assert.equal(await evaluate('!!document.getElementById("安全区域的截图观察")?.closest("details")'), true);
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("topInset + min(0.80 × H, H − G)")'));
@@ -97,6 +106,10 @@ try {
   await navigate('/');
   await wait('document.querySelector(".dashboard-heading")?.textContent.includes("PoC")');
   assert.equal(await evaluate('[...document.links].some(link => /(^|\\.)github\\.com$/.test(link.hostname))'), false);
+  await navigate('/guides/ui-agent');
+  await wait('!!document.querySelector(".VPSidebar")');
+  assert.equal(await evaluate('[...document.querySelectorAll(".VPSidebar a")].some(link => ["/guides/mcp-setup", "/guides/contribution", "/guides/deployment", "/guides/service-verification"].includes(link.pathname))'), false);
+  assert.ok(await evaluate('!!document.querySelector(".VPSidebar a[href=\\"/guides/access-control\\"]")'));
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 850, deviceScaleFactor: 1, mobile: true });
   for (const [page, count] of [['/modules/onboarding/', 3], ['/modules/onboarding/login/', 1], ['/modules/onboarding/name/', 1], ['/modules/onboarding/photo/', 1]]) {
     await navigate(page);
@@ -131,11 +144,34 @@ try {
   await navigate('/standard/proportion');
   await wait('[...document.querySelectorAll(".vp-doc a")].some(link=>link.getAttribute("href")==="/standard/common-rules#cr-002-比例必须相对可用宽度计算")');
   results.push({ commonRules: '5 sourced candidates render, proportion guidance links back, and the ledger fits 375px' });
+  await navigate('/guides/access-control');
+  await wait('!!document.querySelector(".agent-setup-share button")');
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'MCP access guide overflows at 375px');
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("普通用户") && document.querySelector(".vp-doc").textContent.includes("设计师") && document.querySelector(".vp-doc").textContent.includes("管理员")'));
+  assert.equal(await evaluate('document.querySelector(".agent-setup-share .setup-url").href'), new URL('/agent-setup.md', site).href);
+  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__setupCopied=text}}})');
+  await evaluate('document.querySelector(".agent-setup-share button").click()');
+  await wait('!!window.__setupCopied');
+  assert.ok(await evaluate('window.__setupCopied.includes(location.origin+"/agent-setup.md") && window.__setupCopied.includes("O1-A")'));
+  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("Clipboard denied")}}})');
+  await evaluate('document.querySelector(".agent-setup-share button").click()');
+  await wait('!!document.querySelector(".agent-setup-share textarea")');
+  assert.equal(await evaluate('document.querySelector(".agent-setup-share textarea").value'), await evaluate('window.__setupCopied'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  await screenshot('work/qa/access-control-375.png');
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("不能单独分配 Read")'));
+  results.push({ access: 'One-link setup copy + clipboard fallback + permission limits + 375px layout passed' });
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await navigate('/guides/access-control');
+  await wait('!!document.querySelector(".agent-setup-share")');
+  await screenshot('work/qa/access-control-1440.png');
   await navigate('/standard/common-rules');
   await wait('document.querySelectorAll(".rule-status").length === 5');
   await screenshot('work/qa/common-rules-1440.png');
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
+  await navigate('/');
+  await wait('document.querySelectorAll(".resource-strip a").length === 4');
+  assert.ok(await evaluate('!!document.querySelector(".resource-strip a[href=\\"/guides/access-control\\"]")'));
   await navigate('/guides/import-instructions');
   await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则")');
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Import guide overflows at 375px');
@@ -161,6 +197,9 @@ try {
   }
   await evaluate('document.querySelector(".VPNavBarSearch button").click()');
   await wait('!!document.querySelector(".VPLocalSearchBox input")');
+  await input('.VPLocalSearchBox input', 'O1-A');
+  await wait('document.querySelectorAll(".VPLocalSearchBox .result").length > 0');
+  assert.ok(await evaluate('[...document.querySelectorAll(".VPLocalSearchBox a.result")].some(a=>a.pathname==="/modules/onboarding/login/variant-a/")'));
   await input('.VPLocalSearchBox input', 'Business Preservation');
   await wait('document.querySelectorAll(".VPLocalSearchBox .result").length > 0');
   results.push({ search: 'full-text local search returned Markdown results', skill: 'Import Instructions and Skill render the same sections, layout anchor and download' });

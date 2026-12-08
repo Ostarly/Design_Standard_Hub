@@ -1,5 +1,6 @@
 ---
 kind: module
+code: O2
 id: onboarding-name
 parent: onboarding
 name: 名称页

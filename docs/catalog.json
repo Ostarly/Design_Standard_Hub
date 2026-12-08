@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "libraryVersion": "0.3.0",
+  "libraryVersion": "0.4.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "ea2e90a4d972ce4d8183394238773470e6c86cd2c987a985f95f292b3c40de90",
+  "contentRevision": "54023bd1d981e7c8f845fc69e6f1421072469106ce20b4fa6eba4e8844d1b34b",
   "modules": [
     {
       "id": "onboarding",
+      "code": "O",
       "parent": null,
       "name": "Onboarding",
       "summary": "帮助用户理解价值、完成必要准备并进入核心体验。",
@@ -14,6 +15,7 @@
     },
     {
       "id": "onboarding-login",
+      "code": "O1",
       "parent": "onboarding",
       "name": "登录页",
       "summary": "登录欢迎页的布局、认证入口和协议层级。",
@@ -22,6 +24,7 @@
     },
     {
       "id": "onboarding-name",
+      "code": "O2",
       "parent": "onboarding",
       "name": "名称页",
       "summary": "名称步骤的进度、欢迎说明、继续操作及输入方式待确认。",
@@ -30,6 +33,7 @@
     },
     {
       "id": "onboarding-photo",
+      "code": "O3",
       "parent": "onboarding",
       "name": "照片页",
       "summary": "可选照片说明、方形添加区域与继续操作；照片选择、上传及步骤计数待确认。",
@@ -63,6 +67,7 @@
         "url": "/references/onboarding-login-variant-a/reference.png",
         "sha256": "36b111f4175d855f316c689e069fab3b5d145794d3815eed8418e0228709a19e"
       },
+      "code": "O1-A",
       "parentVariant": null,
       "childVariants": []
     },
@@ -93,6 +98,7 @@
         "url": "/references/onboarding-name-variant-a/reference.png",
         "sha256": "5d4212bce730608f683183619efb557fdb34c782859175c69fc52edf22fc20a9"
       },
+      "code": "O2-A",
       "parentVariant": null,
       "childVariants": []
     },
@@ -123,6 +129,7 @@
         "url": "/references/onboarding-photo-variant-a/reference.jpg",
         "sha256": "21611eaa0b21653410f62f7015d901e5006826def48d2cd7610fb42dafa8c1b1"
       },
+      "code": "O3-A",
       "parentVariant": null,
       "childVariants": []
     }

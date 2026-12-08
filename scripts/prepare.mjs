@@ -10,4 +10,5 @@ const release = { commit, dirty, contentRevision: catalog.contentRevision, libra
 for (const target of ['docs/.vitepress/release.json', 'docs/public/release.json']) writeFileSync(`${root}/${target}`, JSON.stringify(release, null, 2) + '\n');
 copyFileSync(`${root}/docs/catalog.json`, `${root}/docs/public/catalog.json`);
 copyFileSync(`${root}/skills/design-system-extractor/SKILL.md`, `${root}/docs/public/extractor.md`);
+copyFileSync(`${root}/docs/guides/agent-setup.md`, `${root}/docs/public/agent-setup.md`);
 console.log(`Prepared ${dirty ? 'local, uncommitted preview' : commit}.`);
