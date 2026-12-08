@@ -17,6 +17,8 @@ function requireThat(value, message) { if (!value) throw Error(message); }
 export function buildCatalog(base = root) {
   const config = JSON.parse(readFileSync(resolve(base, 'hub.config.json'), 'utf8'));
   requireThat(/^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/.test(config.repository), 'Invalid GitHub repository');
+  const publicOrigin = new URL(config.publicOrigin);
+  requireThat(publicOrigin.protocol === 'https:' && publicOrigin.origin === config.publicOrigin && !['localhost', '::1', '[::1]'].includes(publicOrigin.hostname) && !/^(?:\d{1,3}\.){3}\d{1,3}$/.test(publicOrigin.hostname) && !publicOrigin.hostname.endsWith('.localhost'), 'publicOrigin must be a public HTTPS origin');
   const paths = [
     ...files(resolve(base, 'docs/standard')),
     ...files(resolve(base, 'docs/modules')),

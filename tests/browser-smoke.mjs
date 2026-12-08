@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+const publicOrigin = JSON.parse(readFileSync(new URL('../hub.config.json', import.meta.url), 'utf8')).publicOrigin;
 
 // Uses an existing local Chrome debugging session; never installs or launches a browser.
 const debug = process.env.CHROME_DEBUG_ORIGIN || 'http://127.0.0.1:9222';
@@ -148,11 +149,13 @@ try {
   await wait('!!document.querySelector(".agent-setup-share button")');
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'MCP access guide overflows at 375px');
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("普通用户") && document.querySelector(".vp-doc").textContent.includes("设计师") && document.querySelector(".vp-doc").textContent.includes("管理员")'));
-  assert.equal(await evaluate('document.querySelector(".agent-setup-share .setup-url").href'), new URL('/agent-setup.md', site).href);
+  assert.equal(await evaluate('document.querySelector(".agent-setup-share .setup-url").href'), new URL('/agent-setup.md', publicOrigin).href);
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__setupCopied=text}}})');
   await evaluate('document.querySelector(".agent-setup-share button").click()');
   await wait('!!window.__setupCopied');
-  assert.ok(await evaluate('window.__setupCopied.includes(location.origin+"/agent-setup.md") && window.__setupCopied.includes("O1-A")'));
+  assert.ok((await evaluate('window.__setupCopied')).includes(new URL('/agent-setup.md', publicOrigin).href));
+  assert.ok(await evaluate('window.__setupCopied.includes("O1-A")'));
+  assert.doesNotMatch(await evaluate('window.__setupCopied'), /127\.0\.0\.1|localhost/);
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("Clipboard denied")}}})');
   await evaluate('document.querySelector(".agent-setup-share button").click()');
   await wait('!!document.querySelector(".agent-setup-share textarea")');
@@ -192,7 +195,7 @@ try {
       await call('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...point });
       await call('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...point });
       await wait('!!document.querySelector(".import-instructions-share [role=status]")?.textContent');
-      assert.equal(await evaluate('document.querySelector(".import-instructions-share a")?.href'), new URL('/guides/import-instructions', site).href);
+      assert.equal(await evaluate('document.querySelector(".import-instructions-share a")?.href'), new URL('/guides/import-instructions', publicOrigin).href);
     }
   }
   await evaluate('document.querySelector(".VPNavBarSearch button").click()');

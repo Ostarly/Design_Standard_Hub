@@ -1,5 +1,6 @@
 {
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
   "branch": "main",
+  "publicOrigin": "https://design-standard-hub.standard-demo.workers.dev",
   "libraryVersion": "0.4.0"
 }
