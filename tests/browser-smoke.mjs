@@ -9,14 +9,15 @@ const endpoint = process.env.CHROME_DEBUG_WS || (discovery.ok ? (await discovery
 const socket = new WebSocket(endpoint);
 await new Promise((ok, fail) => { socket.onopen = ok; socket.onerror = fail; });
 let sequence = 0, sessionId;
-const pending = new Map(), errors = [], results = [];
+const pending = new Map(), errors = [], extensionErrors = [], results = [];
 socket.onmessage = event => {
   const msg = JSON.parse(event.data);
   if (msg.id) { const waiter = pending.get(msg.id); pending.delete(msg.id); msg.error ? waiter?.reject(Error(msg.error.message)) : waiter?.resolve(msg.result); }
   if (msg.method === 'Runtime.exceptionThrown') {
     const detail = msg.params.exceptionDetails;
     const message = detail.exception?.description || detail.text;
-    errors.push(message); console.error(message);
+    if (detail.url?.startsWith('chrome-extension://')) extensionErrors.push({ message, url: detail.url });
+    else { errors.push(message); console.error(JSON.stringify(detail, null, 2)); }
   }
 };
 function call(method, params = {}) {
@@ -52,28 +53,41 @@ try {
   for (const width of [375, 768, 1024, 1440]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 600 });
     await navigate('/');
-    await wait('document.querySelectorAll(".variant-card").length === 6');
+    await wait('document.querySelectorAll(".variant-card").length === 3');
     // Background tabs can defer lazy images indefinitely; explicit decode tests the actual image bytes.
     await evaluate(`Promise.all([...document.querySelectorAll('.variant-card img')].map(async image=>{image.loading='eager';await image.decode()}))`);
     await wait('[...document.querySelectorAll(".variant-card img")].every(i=>i.complete&&i.naturalWidth>0)');
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `Overflow at ${width}`);
     await evaluate('window.scrollTo(0,0)');
     if (width === 375 || width === 1440) await screenshot(`work/qa/dashboard-${width}.png`);
-    results.push({ width, overflow: false, cards: 6, imagesDecoded: true });
+    results.push({ width, overflow: false, cards: 3, imagesDecoded: true });
   }
-  await evaluate('[...document.querySelectorAll(".filter-tabs button")].find(b=>b.textContent==="Chat").click()');
-  await wait('document.querySelectorAll(".variant-card").length === 3');
-  await input('.gallery-search input', 'compact');
+  assert.equal(await evaluate('document.querySelectorAll(".module-card").length'), 1);
+  await evaluate('[...document.querySelectorAll(".filter-tabs button")].find(b=>b.textContent==="Onboarding").click()');
+  await input('.gallery-search input', '认证');
   await wait('document.querySelectorAll(".variant-card").length === 1');
-  assert.ok(await evaluate('document.querySelector(".variant-card").textContent.includes("Chat B")'));
+  assert.ok(await evaluate('document.querySelector(".variant-card").textContent.includes("登录页 A")'));
   await input('.gallery-search input', '不存在的规范'); await wait('!!document.querySelector(".empty-state")');
-  await evaluate('document.querySelector(".empty-state button").click()'); await wait('document.querySelectorAll(".variant-card").length === 6');
+  await evaluate('document.querySelector(".empty-state button").click()'); await wait('document.querySelectorAll(".variant-card").length === 3');
+  await input('.gallery-search input', '名称页');
+  await wait('document.querySelectorAll(".variant-card").length === 1');
+  assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), '/modules/onboarding/name/variant-a/');
+  await input('.gallery-search input', '');
+  await input('.gallery-search input', '照片页');
+  await wait('document.querySelectorAll(".variant-card").length === 1');
+  assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), '/modules/onboarding/photo/variant-a/');
+  await input('.gallery-search input', '');
   await input('.search-controls select', 'published'); await wait('!!document.querySelector(".empty-state")');
   results.push({ filters: 'module + tag + no-results + clear + published-empty passed' });
-  await navigate('/modules/chat/variant-a/');
+  await navigate('/modules/onboarding/login/variant-a/');
   await wait('!!document.querySelector(".reference-open")');
+  assert.ok(await evaluate('document.querySelector(".variant-meta").textContent.includes("0.3.1")'));
+  assert.equal(await evaluate('document.getElementById("安全区域")?.previousElementSibling?.id'), '随屏幕调整');
+  assert.equal(await evaluate('!!document.getElementById("安全区域的截图观察")?.closest("details")'), true);
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("topInset + min(0.80 × H, H − G)")'));
   await evaluate('document.querySelector(".reference-open").click()'); await wait('!!document.querySelector("dialog[open]")');
   assert.ok(await evaluate('document.querySelector("dialog[open]").contains(document.activeElement)'));
+  await call('Page.bringToFront');
   await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await wait('!document.querySelector("dialog[open]")');
@@ -84,36 +98,78 @@ try {
   await wait('document.querySelector(".dashboard-heading")?.textContent.includes("PoC")');
   assert.equal(await evaluate('[...document.links].some(link => /(^|\\.)github\\.com$/.test(link.hostname))'), false);
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 850, deviceScaleFactor: 1, mobile: true });
-  for (const letter of ['a', 'b', 'c']) {
-    const parent = `/modules/onboarding/variant-${letter}/`;
-    await navigate(parent);
-    await wait('document.querySelectorAll(".variant-family a").length === 3');
-    const children = ['login', 'name', 'photo'].map(step => `/modules/onboarding/${step}/variant-${letter}/`);
-    assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-family a")].map(a => a.pathname)'), children);
+  for (const [page, count] of [['/modules/onboarding/', 3], ['/modules/onboarding/login/', 1], ['/modules/onboarding/name/', 1], ['/modules/onboarding/photo/', 1]]) {
+    await navigate(page);
+    await wait(`document.querySelectorAll(".variant-card").length === ${count}`);
+    if (count === 1) assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `${page}variant-a/`);
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-    if (letter === 'a') await screenshot('work/qa/onboarding-variant-a-375.png');
-    for (const child of children) {
-      await navigate(child);
-      await wait('!!document.querySelector(".variant-meta")');
-      assert.ok(await evaluate(`[...document.querySelectorAll(".vp-doc a")].some(a=>a.pathname===${JSON.stringify(parent)})`));
-      assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth>0})()`));
+  }
+  await navigate('/modules/onboarding/login/variant-a/');
+  await wait('!!document.querySelector(".variant-meta")');
+  assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===850&&img.naturalHeight===1850})()`));
+  assert.equal(await evaluate('document.querySelector(".vp-doc").textContent.includes("继承自")'), false);
+  await navigate('/modules/onboarding/name/variant-a/');
+  await wait('!!document.querySelector(".variant-meta")');
+  assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===390&&img.naturalHeight===844})()`));
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("姓名在哪里输入")'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  await navigate('/modules/onboarding/photo/variant-a/');
+  await wait('!!document.querySelector(".variant-meta")');
+  assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===360&&img.naturalHeight===776})()`));
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("两段进度均为强调色")'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  results.push({ onboarding: 'Three real references render; parent flow, name entry and photo step inconsistencies remain explicit' });
+  await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
+  await navigate('/standard/common-rules');
+  await wait('document.querySelector(".rule-ledger-summary strong")?.textContent.includes("5 条候选")');
+  assert.equal(await evaluate('document.querySelectorAll(".rule-status").length'), 5);
+  assert.ok(await evaluate('document.querySelector(".rule-ledger-summary").textContent.includes("登录页 A v0.3.1")'));
+  const ruleSources = await evaluate('[...document.querySelectorAll(".vp-doc a")].filter(link=>link.pathname==="/modules/onboarding/login/variant-a/").map(link=>link.hash)');
+  assert.equal(ruleSources.length, 5);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Common rule ledger overflows at 375px');
+  await screenshot('work/qa/common-rules-375.png');
+  await navigate('/standard/proportion');
+  await wait('[...document.querySelectorAll(".vp-doc a")].some(link=>link.getAttribute("href")==="/standard/common-rules#cr-002-比例必须相对可用宽度计算")');
+  results.push({ commonRules: '5 sourced candidates render, proportion guidance links back, and the ledger fits 375px' });
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+  await navigate('/standard/common-rules');
+  await wait('document.querySelectorAll(".rule-status").length === 5');
+  await screenshot('work/qa/common-rules-1440.png');
+  await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
+  await navigate('/guides/import-instructions');
+  await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则")');
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Import guide overflows at 375px');
+  await screenshot('work/qa/import-instructions-375.png');
+  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+  let skillSections;
+  for (const path of ['/guides/import-instructions', '/guides/extractor']) {
+    await navigate(path);
+    await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则")');
+    const headings = await evaluate('[...document.querySelectorAll(".vp-doc h2")].map(heading=>heading.textContent)');
+    if (skillSections) assert.deepEqual(headings, skillSections, 'Import Instructions and Skill must render the same execution sections');
+    skillSections = headings;
+    assert.equal(await evaluate('document.querySelector(".vp-doc a[download]")?.pathname'), '/extractor.md');
+    if (path === '/guides/import-instructions') {
+      await screenshot('work/qa/import-instructions-1440.png');
+      await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("Clipboard unavailable in browser test")}}})');
+      const point = await evaluate('(()=>{const button=document.querySelector(".import-instructions-share button");button.scrollIntoView({block:"center"});const r=button.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
+      await call('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...point });
+      await call('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...point });
+      await wait('!!document.querySelector(".import-instructions-share [role=status]")?.textContent');
+      assert.equal(await evaluate('document.querySelector(".import-instructions-share a")?.href'), new URL('/guides/import-instructions', site).href);
     }
   }
-  results.push({ onboarding: 'A/B/C each resolve login, name and photo with same letter, images load, and child links return to matching parent' });
-  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
-  await navigate('/guides/extractor');
-  await wait('document.querySelector(".vp-doc")?.textContent.includes("提取与入库")');
   await evaluate('document.querySelector(".VPNavBarSearch button").click()');
   await wait('!!document.querySelector(".VPLocalSearchBox input")');
   await input('.VPLocalSearchBox input', 'Business Preservation');
   await wait('document.querySelectorAll(".VPLocalSearchBox .result").length > 0');
-  results.push({ search: 'full-text local search returned Markdown results', skill: 'canonical Skill rendered' });
+  results.push({ search: 'full-text local search returned Markdown results', skill: 'Import Instructions and Skill render the same sections, layout anchor and download' });
   assert.equal(await evaluate(`(async()=>{const image=new Image();image.src='/references/access-canary.png';await image.decode();return image.naturalWidth===64&&image.naturalHeight===64})()`), true);
   results.push({ canary: 'private-image transfer canary decodes as a 64x64 PNG' });
   const release = await (await fetch(`${site}/release.json`)).json();
   const catalog = await (await fetch(`${site}/catalog.json`)).json();
   assert.equal(release.contentRevision, catalog.contentRevision);
   assert.deepEqual(errors, []);
-  writeFileSync('work/qa/browser-results.json', JSON.stringify({ results, runtimeErrors: errors, release }, null, 2));
-  console.log(JSON.stringify({ results, runtimeErrors: errors }, null, 2));
+  writeFileSync('work/qa/browser-results.json', JSON.stringify({ results, runtimeErrors: errors, extensionErrors, release }, null, 2));
+  console.log(JSON.stringify({ results, runtimeErrors: errors, extensionErrors }, null, 2));
 } finally { await call('Target.closeTarget', { targetId }); socket.close(); }

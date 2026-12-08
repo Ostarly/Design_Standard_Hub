@@ -55,9 +55,10 @@ export function buildCatalog(base = root) {
       requireThat(!d.example && d.review?.by && /^\d{4}-\d{2}-\d{2}$/.test(d.review?.date) && d.review?.evidence, `Published requires real designer approval: ${repoPath}`);
     }
     for (const section of ['Applicable Scenarios', 'Page Structure', 'Enforce', 'Inherit', 'Adaptive', 'Business Preservation', 'Exceptions', 'References', 'Open Questions']) {
-      requireThat(content.includes(`## ${section}\n`), `Missing section ${section}: ${repoPath}`);
+      const translated = { Enforce: '固定规则', Inherit: '沿用原 App', Adaptive: '随屏幕调整' }[section];
+      requireThat(content.includes(`## ${section}\n`) || (translated && content.includes(`## ${translated}\n`)), `Missing section ${section}: ${repoPath}`);
     }
-    requireThat(typeof d.preview === 'string' && /^\/references\/[a-z0-9/-]+\.(png|webp|svg)$/.test(d.preview), `Preview must be a local reference: ${repoPath}`);
+    requireThat(typeof d.preview === 'string' && /^\/references\/[a-z0-9/-]+\.(png|webp|jpe?g|svg)$/.test(d.preview), `Preview must be a local reference: ${repoPath}`);
     const imagePath = 'docs/public' + d.preview, absoluteImage = resolve(base, imagePath);
     requireThat(existsSync(absoluteImage) && !lstatSync(absoluteImage).isSymbolicLink(), `Missing/unsafe preview: ${imagePath}`);
     const bytes = readFileSync(absoluteImage);
@@ -69,7 +70,6 @@ export function buildCatalog(base = root) {
   for (const m of modules) {
     if (m.parent === null) continue;
     requireThat(moduleById.get(m.parent)?.parent === null, `Submodule requires a top-level parent: ${m.id}`);
-    requireThat(variants.some(v => v.module === m.parent), `Submodule requires parent variants: ${m.id}`);
   }
   const variantById = new Map(variants.map(v => [v.id, v]));
   for (const v of variants) {
@@ -77,8 +77,8 @@ export function buildCatalog(base = root) {
     requireThat(module, `Unknown module: ${v.id}`);
     const suffix = `variant-${v.variant.toLowerCase()}`;
     requireThat(v.path === `${posix.dirname(module.path)}/${suffix}/index.md`, `Variant path mismatch: ${v.path}`);
-    v.parentVariant = module.parent === null ? null : `${module.parent}-${suffix}`;
-    if (v.parentVariant) requireThat(variantById.has(v.parentVariant), `Missing parent variant ${v.parentVariant} for ${v.id}`);
+    const parentId = `${module.parent}-${suffix}`;
+    v.parentVariant = variantById.has(parentId) ? parentId : null;
     v.childVariants = modules.filter(m => m.parent === v.module).map(m => {
       const child = variantById.get(`${m.id}-${suffix}`);
       requireThat(child, `Missing child variant ${m.id}-${suffix} for ${v.id}`);

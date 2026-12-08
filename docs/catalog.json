@@ -1,17 +1,9 @@
 {
   "schemaVersion": 1,
-  "libraryVersion": "0.2.0",
+  "libraryVersion": "0.3.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "3014d22d3a3c58159a4a7e5d98e12260a53325b5f7ae97f0fabe361fcbac9162",
+  "contentRevision": "f178fda06a0145c4763385d65576e621c878d3318ab62d624b9298eb4da6f0ec",
   "modules": [
-    {
-      "id": "chat",
-      "parent": null,
-      "name": "Chat",
-      "summary": "保留会话业务能力，统一消息层级、内容比例与输入区域。",
-      "path": "docs/modules/chat/index.md",
-      "url": "/modules/chat/"
-    },
     {
       "id": "onboarding",
       "parent": null,
@@ -24,121 +16,37 @@
       "id": "onboarding-login",
       "parent": "onboarding",
       "name": "登录页",
-      "summary": "验证登录入口、加载、错误和辅助操作的层级。",
+      "summary": "登录欢迎页的布局、认证入口和协议层级。",
       "path": "docs/modules/onboarding/login/index.md",
       "url": "/modules/onboarding/login/"
     },
     {
       "id": "onboarding-name",
       "parent": "onboarding",
-      "name": "姓名填写",
-      "summary": "验证填写、长姓名、校验失败和继续入口。",
+      "name": "名称页",
+      "summary": "名称步骤的进度、欢迎说明、继续操作及输入方式待确认。",
       "path": "docs/modules/onboarding/name/index.md",
       "url": "/modules/onboarding/name/"
     },
     {
       "id": "onboarding-photo",
       "parent": "onboarding",
-      "name": "照片上传",
-      "summary": "验证选图、上传进度、失败重试及授权状态。",
+      "name": "照片页",
+      "summary": "可选照片说明、方形添加区域与继续操作；照片选择、上传及步骤计数待确认。",
       "path": "docs/modules/onboarding/photo/index.md",
       "url": "/modules/onboarding/photo/"
     }
   ],
   "variants": [
     {
-      "id": "chat-variant-a",
-      "module": "chat",
-      "variant": "A",
-      "name": "Chat A · 经典气泡",
-      "summary": "常规一对一消息列表的非敏感结构示意，仅验证规范库流程。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "bubble",
-        "one-to-one"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/chat/variant-a/index.md",
-      "url": "/modules/chat/variant-a/",
-      "preview": {
-        "path": "docs/public/references/chat-variant-a/preview.svg",
-        "url": "/references/chat-variant-a/preview.svg",
-        "sha256": "de26de03f7cc5147c86401667c662c8f2fc322ccf48a8d11476fba722d3298bd"
-      },
-      "parentVariant": null,
-      "childVariants": []
-    },
-    {
-      "id": "chat-variant-b",
-      "module": "chat",
-      "variant": "B",
-      "name": "Chat B · 紧凑对话",
-      "summary": "长对话与较高信息密度的非敏感结构示意，仅验证规范库流程。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "compact",
-        "long-message"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/chat/variant-b/index.md",
-      "url": "/modules/chat/variant-b/",
-      "preview": {
-        "path": "docs/public/references/chat-variant-b/preview.svg",
-        "url": "/references/chat-variant-b/preview.svg",
-        "sha256": "b138cb565cb9cce52e7efaa20f050dd6a263515a709d8648b33d6605c45af0bd"
-      },
-      "parentVariant": null,
-      "childVariants": []
-    },
-    {
-      "id": "chat-variant-c",
-      "module": "chat",
-      "variant": "C",
-      "name": "Chat C · 内容优先",
-      "summary": "现有富文本或 AI 内容较多的会话的非敏感结构示意，仅验证规范库流程。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "content-first",
-        "ai-chat"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/chat/variant-c/index.md",
-      "url": "/modules/chat/variant-c/",
-      "preview": {
-        "path": "docs/public/references/chat-variant-c/preview.svg",
-        "url": "/references/chat-variant-c/preview.svg",
-        "sha256": "bddb1b41da5e16eeeaef4bbd7a56aba969fc881a8ac9536af63fa2009c1d7c32"
-      },
-      "parentVariant": null,
-      "childVariants": []
-    },
-    {
       "id": "onboarding-login-variant-a",
       "module": "onboarding-login",
       "variant": "A",
-      "name": "登录页 A · 直接推进",
-      "summary": "验证登录入口、加载、错误和辅助操作的层级。",
-      "version": "0.1.0",
+      "name": "登录页 A · 欢迎与认证",
+      "summary": "安全区域随设备调整；按钮与协议整体靠下，组顶部以可用高度约 80% 为试排起点，组内固定间隔 18。",
+      "version": "0.3.1",
       "status": "draft",
-      "example": true,
+      "example": false,
       "tags": [
         "onboarding",
         "login"
@@ -151,81 +59,27 @@
       "path": "docs/modules/onboarding/login/variant-a/index.md",
       "url": "/modules/onboarding/login/variant-a/",
       "preview": {
-        "path": "docs/public/references/onboarding-login-variant-a/preview.png",
-        "url": "/references/onboarding-login-variant-a/preview.png",
-        "sha256": "770f035bd81e681077fd9e1b1a706e58776d016e22767f3cbec61cde95d7c522"
+        "path": "docs/public/references/onboarding-login-variant-a/reference.png",
+        "url": "/references/onboarding-login-variant-a/reference.png",
+        "sha256": "36b111f4175d855f316c689e069fab3b5d145794d3815eed8418e0228709a19e"
       },
-      "parentVariant": "onboarding-variant-a",
-      "childVariants": []
-    },
-    {
-      "id": "onboarding-login-variant-b",
-      "module": "onboarding-login",
-      "variant": "B",
-      "name": "登录页 B · 渐进引导",
-      "summary": "验证登录入口、加载、错误和辅助操作的层级。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "onboarding",
-        "login"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/login/variant-b/index.md",
-      "url": "/modules/onboarding/login/variant-b/",
-      "preview": {
-        "path": "docs/public/references/onboarding-login-variant-b/preview.png",
-        "url": "/references/onboarding-login-variant-b/preview.png",
-        "sha256": "eceebce2ebc9097683ea723813d64b12e4af2a694825a05252caff96b271e24e"
-      },
-      "parentVariant": "onboarding-variant-b",
-      "childVariants": []
-    },
-    {
-      "id": "onboarding-login-variant-c",
-      "module": "onboarding-login",
-      "variant": "C",
-      "name": "登录页 C · 说明优先",
-      "summary": "验证登录入口、加载、错误和辅助操作的层级。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "onboarding",
-        "login"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/login/variant-c/index.md",
-      "url": "/modules/onboarding/login/variant-c/",
-      "preview": {
-        "path": "docs/public/references/onboarding-login-variant-c/preview.png",
-        "url": "/references/onboarding-login-variant-c/preview.png",
-        "sha256": "23a3393211d5a0394b91f8143e91fb581c9c21134d4b1da871bad69133ce4cf7"
-      },
-      "parentVariant": "onboarding-variant-c",
+      "parentVariant": null,
       "childVariants": []
     },
     {
       "id": "onboarding-name-variant-a",
       "module": "onboarding-name",
       "variant": "A",
-      "name": "姓名填写 A · 直接推进",
-      "summary": "验证填写、长姓名、校验失败和继续入口。",
+      "name": "名称页 A · 进度与欢迎说明",
+      "summary": "步骤、标题与说明共用起始边，按钮填满两侧 24 设计单位之间的内容宽度，顶部留白随安全区可用高度调整；输入方式待确认。",
       "version": "0.1.0",
       "status": "draft",
-      "example": true,
+      "example": false,
       "tags": [
         "onboarding",
-        "name"
+        "name",
+        "profile",
+        "progress"
       ],
       "modes": [
         "Enforce",
@@ -235,81 +89,27 @@
       "path": "docs/modules/onboarding/name/variant-a/index.md",
       "url": "/modules/onboarding/name/variant-a/",
       "preview": {
-        "path": "docs/public/references/onboarding-name-variant-a/preview.png",
-        "url": "/references/onboarding-name-variant-a/preview.png",
-        "sha256": "ac972bc6d55585843b6a5c3f2139b64b97c5a51474fa0e4af31e9e083dc6bffb"
+        "path": "docs/public/references/onboarding-name-variant-a/reference.png",
+        "url": "/references/onboarding-name-variant-a/reference.png",
+        "sha256": "5d4212bce730608f683183619efb557fdb34c782859175c69fc52edf22fc20a9"
       },
-      "parentVariant": "onboarding-variant-a",
-      "childVariants": []
-    },
-    {
-      "id": "onboarding-name-variant-b",
-      "module": "onboarding-name",
-      "variant": "B",
-      "name": "姓名填写 B · 渐进引导",
-      "summary": "验证填写、长姓名、校验失败和继续入口。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "onboarding",
-        "name"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/name/variant-b/index.md",
-      "url": "/modules/onboarding/name/variant-b/",
-      "preview": {
-        "path": "docs/public/references/onboarding-name-variant-b/preview.png",
-        "url": "/references/onboarding-name-variant-b/preview.png",
-        "sha256": "608930d7d660780ee7184c0e4fdc56898d62252caa7ad1755e2d23e95893df21"
-      },
-      "parentVariant": "onboarding-variant-b",
-      "childVariants": []
-    },
-    {
-      "id": "onboarding-name-variant-c",
-      "module": "onboarding-name",
-      "variant": "C",
-      "name": "姓名填写 C · 说明优先",
-      "summary": "验证填写、长姓名、校验失败和继续入口。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "onboarding",
-        "name"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/name/variant-c/index.md",
-      "url": "/modules/onboarding/name/variant-c/",
-      "preview": {
-        "path": "docs/public/references/onboarding-name-variant-c/preview.png",
-        "url": "/references/onboarding-name-variant-c/preview.png",
-        "sha256": "4d473709c53c82bf9cc7975649946c42f2ff5bd27ad45cd40bab7d371af9d9ba"
-      },
-      "parentVariant": "onboarding-variant-c",
+      "parentVariant": null,
       "childVariants": []
     },
     {
       "id": "onboarding-photo-variant-a",
       "module": "onboarding-photo",
       "variant": "A",
-      "name": "照片上传 A · 直接推进",
-      "summary": "验证选图、上传进度、失败重试及授权状态。",
+      "name": "照片页 A · 可选照片与添加区域",
+      "summary": "标题与说明起始对齐，方形照片区居中并随可用宽度调整，继续按钮跟随内容；步骤文案及选图上传行为待确认。",
       "version": "0.1.0",
       "status": "draft",
-      "example": true,
+      "example": false,
       "tags": [
         "onboarding",
-        "photo"
+        "photo",
+        "profile",
+        "upload"
       ],
       "modes": [
         "Enforce",
@@ -319,164 +119,12 @@
       "path": "docs/modules/onboarding/photo/variant-a/index.md",
       "url": "/modules/onboarding/photo/variant-a/",
       "preview": {
-        "path": "docs/public/references/onboarding-photo-variant-a/preview.png",
-        "url": "/references/onboarding-photo-variant-a/preview.png",
-        "sha256": "7557688c172eded74ed767666d27a81caa44fd8b547f1aea7a57114af89ad300"
-      },
-      "parentVariant": "onboarding-variant-a",
-      "childVariants": []
-    },
-    {
-      "id": "onboarding-photo-variant-b",
-      "module": "onboarding-photo",
-      "variant": "B",
-      "name": "照片上传 B · 渐进引导",
-      "summary": "验证选图、上传进度、失败重试及授权状态。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "onboarding",
-        "photo"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/photo/variant-b/index.md",
-      "url": "/modules/onboarding/photo/variant-b/",
-      "preview": {
-        "path": "docs/public/references/onboarding-photo-variant-b/preview.png",
-        "url": "/references/onboarding-photo-variant-b/preview.png",
-        "sha256": "9b9575dfcb5d47d5059ec13aeeef58cc28ce9e256d081323c6b8a0c1ca700377"
-      },
-      "parentVariant": "onboarding-variant-b",
-      "childVariants": []
-    },
-    {
-      "id": "onboarding-photo-variant-c",
-      "module": "onboarding-photo",
-      "variant": "C",
-      "name": "照片上传 C · 说明优先",
-      "summary": "验证选图、上传进度、失败重试及授权状态。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "onboarding",
-        "photo"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/photo/variant-c/index.md",
-      "url": "/modules/onboarding/photo/variant-c/",
-      "preview": {
-        "path": "docs/public/references/onboarding-photo-variant-c/preview.png",
-        "url": "/references/onboarding-photo-variant-c/preview.png",
-        "sha256": "cb7d6ac84cf1f5d215dac737a18a4bfcf7b4750665460d432f93a7509c71676e"
-      },
-      "parentVariant": "onboarding-variant-c",
-      "childVariants": []
-    },
-    {
-      "id": "onboarding-variant-a",
-      "module": "onboarding",
-      "variant": "A",
-      "name": "Onboarding A · 直接推进",
-      "summary": "每一步直接呈现主要操作，辅助信息就近放置。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "single-page",
-        "primary-action"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/variant-a/index.md",
-      "url": "/modules/onboarding/variant-a/",
-      "preview": {
-        "path": "docs/public/references/onboarding-variant-a/preview.svg",
-        "url": "/references/onboarding-variant-a/preview.svg",
-        "sha256": "4af7199002cac7878e846de2ba16c21df25afdbf192641d2ba337d60401a362f"
+        "path": "docs/public/references/onboarding-photo-variant-a/reference.jpg",
+        "url": "/references/onboarding-photo-variant-a/reference.jpg",
+        "sha256": "21611eaa0b21653410f62f7015d901e5006826def48d2cd7610fb42dafa8c1b1"
       },
       "parentVariant": null,
-      "childVariants": [
-        "onboarding-login-variant-a",
-        "onboarding-name-variant-a",
-        "onboarding-photo-variant-a"
-      ]
-    },
-    {
-      "id": "onboarding-variant-b",
-      "module": "onboarding",
-      "variant": "B",
-      "name": "Onboarding B · 渐进引导",
-      "summary": "在多步骤中保持进度和继续入口的一致性。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "multi-step",
-        "progress"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/variant-b/index.md",
-      "url": "/modules/onboarding/variant-b/",
-      "preview": {
-        "path": "docs/public/references/onboarding-variant-b/preview.svg",
-        "url": "/references/onboarding-variant-b/preview.svg",
-        "sha256": "f95b53275147ef81b3b80692180a82b9998c70769130577f5291435b2239be12"
-      },
-      "parentVariant": null,
-      "childVariants": [
-        "onboarding-login-variant-b",
-        "onboarding-name-variant-b",
-        "onboarding-photo-variant-b"
-      ]
-    },
-    {
-      "id": "onboarding-variant-c",
-      "module": "onboarding",
-      "variant": "C",
-      "name": "Onboarding C · 说明优先",
-      "summary": "先说明当前步骤的用途或选项，再呈现原有操作。",
-      "version": "0.1.0",
-      "status": "draft",
-      "example": true,
-      "tags": [
-        "preferences",
-        "selection"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/onboarding/variant-c/index.md",
-      "url": "/modules/onboarding/variant-c/",
-      "preview": {
-        "path": "docs/public/references/onboarding-variant-c/preview.svg",
-        "url": "/references/onboarding-variant-c/preview.svg",
-        "sha256": "702505de14eb2e39aa8b604711f7c0adf02d8317c8b6a2b8606611069b1fc60a"
-      },
-      "parentVariant": null,
-      "childVariants": [
-        "onboarding-login-variant-c",
-        "onboarding-name-variant-c",
-        "onboarding-photo-variant-c"
-      ]
+      "childVariants": []
     }
   ]
 }

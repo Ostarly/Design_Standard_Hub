@@ -6,6 +6,11 @@ const dist = `${root}/docs/.vitepress/dist`;
 const catalog = JSON.parse(readFileSync(`${dist}/catalog.json`, 'utf8'));
 assert.equal(readFileSync(`${dist}/catalog.json`, 'utf8'), readFileSync(`${root}/docs/catalog.json`, 'utf8'));
 assert.equal(JSON.parse(readFileSync(`${dist}/release.json`)).contentRevision, catalog.contentRevision);
+assert.equal(readFileSync(`${dist}/extractor.md`, 'utf8'), readFileSync(`${root}/skills/design-system-extractor/SKILL.md`, 'utf8'), 'Downloaded Skill differs from the maintained source');
+const commonRules = readFileSync(`${dist}/standard/common-rules.html`, 'utf8');
+const candidateCount = [...commonRules.matchAll(/<h2 id="cr-\d{3}-/g)].length;
+assert.ok(candidateCount > 0 && commonRules.includes(`${candidateCount} 条候选`), 'Common-rule summary count is stale');
+assert.equal((commonRules.match(/class="rule-status"/g) || []).length, candidateCount, 'Every common-rule candidate needs a status');
 for (const v of catalog.variants) {
   assert.equal(hash(readFileSync(`${dist}${v.preview.url}`)), v.preview.sha256);
   const html = readFileSync(`${dist}${v.url}index.html`, 'utf8');

@@ -1,6 +1,16 @@
 # 免费部署与私有访问
 
-方案：GitHub 私有仓库 + Workers Static Assets Free + Zero Trust Access Free。当前路由配置 `workers_dev: false`、`preview_urls: false`，不会因为一次上传就主动开放默认地址。未配置自定义域名、未使用数据库、没有自建 MCP 或自写鉴权 Worker。
+当前采用 GitHub 私有仓库 + Workers Static Assets Free 的公开 PoC。`main` 保留 `workers_dev: false`、`preview_urls: false`；现有生产分支 `demo` 使用 `workers_dev: true`、`preview_urls: false`。没有数据库、自建 MCP 或自写鉴权 Worker。
+
+## 当前公开 PoC 发布
+
+用户已于 2026-12-08 明确要求提交、推送并部署当前版本，授权范围为登录页 A、名称页 A、照片页 A 的参考图、提取草稿及配套规范库更新。公开站可匿名访问，这次授权不覆盖以后新增的私有素材，也不代表 draft 已成为设计师批准的 published 规范。
+
+1. 在 `main` 运行索引生成、校验、测试、类型检查与构建，审阅后提交并推送。
+2. 将这批授权内容同步到已有 `demo` 分支，移除被替换的生成示例；保留该分支的公开路由配置，运行相同检查后提交并推送。不更改现有 Cloudflare Git 连接。
+3. 等待 Workers Builds 自动部署。回读[线上版本清单](https://design-standard-hub.standard-demo.workers.dev/release.json)，确认 `dirty: false`、`commit` 等于 `demo` 本次提交，`contentRevision` 与同 SHA 的 catalog 一致；再核对页面、图片和搜索。自动部署失败时先查构建记录，必要时在干净的 `demo` 工作区运行 `npm run deploy`。
+
+以下为将来发布私有资产的配置与验收步骤，不是公开 PoC 已完成 Access 的证明。
 
 ## 账号准备
 
@@ -10,7 +20,7 @@
 
 ## 首次只发布非敏感 canary
 
-当前仓库只有公开可接受的合成示例和一个非敏感 PNG canary；没有真实业务截图。首次部署保持这个条件。
+需要私有访问时，先用独立的非敏感 canary 部署验证保护范围。当前 v0.3.0 已含三张授权用于公开 PoC 的参考图，不能将整个仓库误当作纯 canary；未获公开授权的私有资产不得作为首次鉴权测试内容。
 
 ```sh
 npm ci
@@ -54,7 +64,7 @@ npm run probe:access -- https://design-standard-hub.ACCOUNT.workers.dev
 
 ## GitHub 原生自动构建
 
-本地首发和 Access 验证通过后，可在 Cloudflare 连接 GitHub App，仅授权这个私有仓库，生产分支 main：
+现有公开 PoC 已连接私有仓库的 `demo` 分支。未来建立私有部署时，在 Access 验证通过后再连接对应私有发布分支；GitHub App 仅授权本仓库。不要将关闭路由的 `main` 误设为公开 PoC 生产分支：
 
 | 设置 | 值 |
 | --- | --- |

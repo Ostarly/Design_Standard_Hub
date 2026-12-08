@@ -2,10 +2,14 @@
 kind: module
 id: onboarding-photo
 parent: onboarding
-name: 照片上传
-summary: 验证选图、上传进度、失败重试及授权状态。
+name: 照片页
+summary: 可选照片说明、方形添加区域与继续操作；照片选择、上传及步骤计数待确认。
 ---
 
-# 照片上传
+# 照片页
 
-保留现有选图、上传、重试及已有的跳过入口。 从 [Onboarding](/modules/onboarding/) 选择流程 Variant，照片上传会使用对应的同字母 Variant。
+收录作者指定的 Variant A 参考图与布局提取草稿。图中有照片可选说明、方形添加区域和继续按钮；原图步骤标签与计数存在疑点，选图、权限、上传和跳过行为仍待确认。
+
+[返回 Onboarding](/modules/onboarding/)
+
+<VariantGallery module="onboarding-photo" />

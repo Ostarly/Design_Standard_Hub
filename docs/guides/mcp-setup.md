@@ -53,7 +53,7 @@ catalog 的 `variants[].path`、`preview.path` 均为仓库路径。每次调用
 
 1. 在目标 Agent 客户端读取同 commit 的 PNG，确认它收到 `resource.blob` / 可解析图片资源，MIME 正确且能实际显示给视觉模型。只返回文字路径、链接或 base64 文本不算通过。
 2. 验证匿名不能读取私有 GitHub API 和 raw 路径。临时签名下载 URL 可能在短时间内具有持有即访问的能力，不能分享、记录在公开日志或作为永久索引。
-3. 若宿主不支持 embedded image，使用已有本地鉴权 clone，在相同 commit 建立独立 checkout，使用本地图像读取工具打开 PNG/WebP；核对 catalog 图片 hash。不得为兼容而公开私有库或搭建自定义 MCP。
+3. 若宿主不支持 embedded image，使用已有本地鉴权 clone，在相同 commit 建立独立 checkout，使用本地图像读取工具打开 PNG/WebP/JPEG；核对 catalog 图片 hash。不得为兼容而公开私有库或搭建自定义 MCP。
 4. 真实图片的来源授权、GitHub 仓库权限和 Agent 模型服务的数据政策都需满足组织要求。Access 保护 Dashboard 不会自动改变 GitHub 或 Figma 权限。
 
 本项目未将任何 Token 注入前端；Dashboard 图片全部同源。

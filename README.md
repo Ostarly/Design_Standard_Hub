@@ -2,9 +2,9 @@
 
 跨 App 的设计规范中心：统一布局、对齐、比例与层级，默认继承原 App 配色和字体，保留业务功能。输入已开发 App 截图，经只读 GitHub MCP 获取规范，由现有 Figma MCP 输出可编辑设计稿；不修改 App 代码。
 
-技术：VitePress / Vue 3 / TypeScript；GitHub 私有仓库；Cloudflare Workers Static Assets Free + Access Free。**当前是 PoC，包含两个顶级模块、三个 Onboarding 子模块及十五个非敏感 Variant 草稿。**
+技术：VitePress / Vue 3 / TypeScript；GitHub 私有仓库；Cloudflare Workers Static Assets Free。**v0.3.0 收录 Onboarding 登录页 A、名称页 A 和照片页 A 的用户参考图与提取草稿。生成的示例已移除；用户已授权本次将三张参考图和规范部署至公开 PoC，均保持 draft。Access 尚未开通。**
 
-请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。
+请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。网页正文和可下载的 Extractor Skill 共用 `skills/design-system-extractor/SKILL.md`，只维护一套执行规则。
 
 ## 直接运行
 
@@ -30,7 +30,7 @@ npm run preview
 
 | 路径 | 用途 |
 | --- | --- |
-| `docs/standard/` | 顶层 Design Standard：布局、间距、对齐、比例、文字、反例、Figma 交付 |
+| `docs/standard/` | 顶层 Design Standard、从 Module Library 归纳的共性候选，以及布局、间距、对齐、比例、文字和 Figma 交付 |
 | `docs/modules/` | 顶级方案、子模块及其 Markdown 规范，子模块跟随顶级 Variant 的字母 |
 | `docs/public/references/` | 同源参考图、非敏感 PNG canary |
 | `docs/templates/variant-template.md` | 新 Variant 模板与发布字段 |
@@ -53,18 +53,16 @@ npm run preview
 
 ## 免费部署与 MCP
 
-本分支 `demo` 用于公开演示。Cloudflare Workers Builds 收到推送后运行测试、类型检查与部署。发布后打开 [线上版本清单](https://design-standard-hub.standard-demo.workers.dev/release.json)，核对 `commit` 与本次推送一致。
-
-从 `main` 同步页面功能或说明时，只带入确认可以公开的变更。真实规范与业务截图留在私有工作分支，`demo` 只包含可公开的演示内容。
-
 详见 [部署与 Access](docs/guides/deployment.md)、[服务额度和条款核实](docs/guides/service-verification.md)、[MCP 配置与私有图片传输](docs/guides/mcp-setup.md)。
 
-默认关闭生产和预览外部路由；先用非敏感样例实测整个 hostname 的 Access，再发布真实资产。免费不等于无需账号，Zero Trust Free 开通可能要求支付资料。官方可保护生产/预览/版本域名，不代表本账号已经配置。
+`main` 保留关闭外部路由的配置，`demo` 用于已授权内容的公开 PoC，预览路由保持关闭。现有 Cloudflare Workers Builds 连接 `demo` 分支，推送后检查测试与构建结果，并回读 `/release.json`；不要仅凭推送成功判断已上线。需要手动部署时，在干净的 `demo` 工作区运行 `npm run deploy`。
+
+公开演示无需 Access。私有或未获公开授权的资产仍须留在私有环境，待整个 hostname 的 Access 实测通过后再发布。免费不等于无需账号，Zero Trust Free 开通可能要求支付资料。官方可保护生产/预览/版本域名，不代表本账号已经配置。
 
 日常 Agent 使用仅本仓库 Contents Read-only 凭证 + 官方 MCP 只读工具。私有图片不放 Token 到前端，不公开仓库。小图片在官方 MCP 中可能返回 embedded resource，需要目标客户端真实解码验证；否则使用相同 commit 的本地鉴权 checkout + 图像读取。Figma 连接必须有实际节点写入能力。
 
 ## 当前交付与验证
 
-本地 8 项测试、类型检查、生产构建和四宽度浏览器验证通过；官方 GitHub MCP 已按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码。具体结果见 [验证记录](docs/guides/test-results.md)。
+本地 13 项测试、索引校验、类型检查和生产构建通过。本次浏览器定向检查确认首页三个 Variant、照片页搜索、JPEG 原图和详情内容正常；此前的四宽度验证记录保留，本次未重跑完整浏览器套件。规范导入网页和 Skill 下载使用同一来源。首版官方 GitHub MCP 曾按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码；本次未复测该连接。具体结果见 [验证记录](docs/guides/test-results.md)。
 
 公开地址用于 PoC 演示，预览路由关闭。Access 尚未开通或线上验证，正式素材留在私有环境。Figma 端到端验证仍待目标客户端及测试文件。 [公开 PoC](https://design-standard-hub.standard-demo.workers.dev/)
