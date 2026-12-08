@@ -153,8 +153,7 @@ try {
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__setupCopied=text}}})');
   await evaluate('document.querySelector(".agent-setup-share button").click()');
   await wait('!!window.__setupCopied');
-  assert.ok((await evaluate('window.__setupCopied')).includes(new URL('/agent-setup.md', publicOrigin).href));
-  assert.ok(await evaluate('window.__setupCopied.includes("O1-A")'));
+  assert.equal(await evaluate('window.__setupCopied'), `请阅读 ${new URL('/agent-setup.md', publicOrigin).href}，按照指引帮我在本地接入 Design Standard Hub`);
   assert.doesNotMatch(await evaluate('window.__setupCopied'), /127\.0\.0\.1|localhost/);
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("Clipboard denied")}}})');
   await evaluate('document.querySelector(".agent-setup-share button").click()');
