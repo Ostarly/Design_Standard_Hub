@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "libraryVersion": "0.3.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "f178fda06a0145c4763385d65576e621c878d3318ab62d624b9298eb4da6f0ec",
+  "contentRevision": "647a062c37a6ecf4654ac3dd52bfcfbe2287a31933c11338006389803cc2373e",
   "modules": [
     {
       "id": "onboarding",
