@@ -1,11 +1,22 @@
 ---
 name: design-system-extractor
-description: 从授权资料提取可跨包复用的九类设计规范或 Module Variant 草稿，区分视觉语言、页面结构与内容自适应；用于规范入库或修订，不用于 UI 检查或 App 代码修改。
+description: 从授权资料分别提取可跨包复用的设计规范或具体页面模块 Variant 草稿；用于规范入库或修订，不用于 UI 检查或 App 代码修改。
 ---
 
 # Design System Extractor
 
 将标准参考图整理成可审阅的设计知识，默认输出 draft。这份文件同时是网页「规范导入 Instructions」的执行正文和可加载的 Skill，规则只在这里维护。
+
+## 先选择导入类型
+
+本仓库有两种独立资产。开始前先按设计材料回答“要复用的是视觉语言，还是某个具体页面的结构与行为？”，不要把二者混成一份规范：
+
+| 类型 | 收录什么 | 主要输入 | 输出位置 | 页面实际使用方式 |
+| --- | --- | --- | --- | --- |
+| **设计规范（Design Standard）** | 可复用于多个包的视觉主题、颜色角色、排版、组件外观、布局原则、层次、守则、响应式和 Agent 提示 | 一套设计系统、品牌规范、UI kit 或已确认的跨页面视觉语言；完整设计稿优先 | `docs/designs/<id>/index.md`，`kind: design-standard`，九类章节 | 选择一套设计规范，再与页面 Module Variant 组合 |
+| **模块规范（Module Variant）** | 一个模块或子模块在特定 Variant 下的页面结构、元素关系、布局、信息层级和业务交互 | 某个具体页面/流程的设计稿或截图，并附模块名、Variant 字母及已知行为 | `docs/modules/<parent>/<child>/variant-<letter>/index.md`，`kind: variant` | 选择对应 Module Variant；其视觉默认从所选设计规范继承 |
+
+例如，Flicker Design System 属于**设计规范**；Onboarding 登录页 O1-A、名称页 O2-A 和照片页 O3-A 属于**模块规范**。一套设计规范可以服务多个包；模块变体按具体页面与父级 Variant 关系组织。只有页面截图时，只能提取该页面可见的模块信息，不可据此补造完整设计规范。若材料同时包含系统级视觉和具体页面，分别整理成两类资产并互相引用，不重复抄写或让一类代替另一类。
 
 ## 输入与来源
 
@@ -17,12 +28,15 @@ description: 从授权资料提取可跨包复用的九类设计规范或 Module
 
 权限以当前 GitHub 账号对目标仓库的实际权限为准，不接受用户在聊天中自报的设计师身份。当前仓库公开，完成 GitHub MCP 登录后即可读取；只读连接只输出可录入的 Markdown 或修订建议；具有仓库写权限的设计师才可写草稿并在审核证据齐全时改 published；Admin/Owner 负责协作者与仓库设置。写入被拒绝时停止并说明缺少权限，不请求或复用他人的 Token。详见 [MCP 接入与权限](/guides/access-control)。
 
-1. 读取目标仓库 `AGENTS.md`、`docs/designs/`、`docs/catalog.json`、`docs/templates/design-standard-template.md` 和 `docs/templates/variant-template.md`。远程读取固定同一 Git commit，GitHub MCP 传相同 `sha`。本地有未提交改动时如实记录。只读 Agent 不获得写权限。
-2. 先区分导入类型。完整视觉规范按来源包名或指定名称命名，写入 `docs/designs/<id>/index.md`；来源不限制应用目标。按模板保留九类参数及来源与待确认，未知值明确待确认，不从单页截图补造整套系统。参数全部写在正文供网页阅读，Agent 提示指南只归纳已有参数。页面结构导入则选择业务 Module 和 Variant A/B/C，复用既有目录。按[规范编号规则](/guides/contribution#规范编号)检查 Module 首页的 `code`：顶级使用未占用的大写缩写（如 Onboarding 为 `O`），子模块使用父缩写加稳定序号（如登录页为 `O1`）。新页面只追加历史未占用序号，改名、调序、修订不改号，停用条目保留 deprecated 记录且不回收编号。Variant 编号由 catalog 生成（如 `O1-A`），标题写出编号以支持全文搜索；用户用编号指定修订时先按同 commit 的 catalog 精确定位，名称冲突或编号不存在时澄清，不猜测。可以先导入单页，整组方案逐步补充。顶级方案存在时子页面采用同字母。已有条目语义不同或存在并行修改时，说明差异并交给设计师裁决。
-3. 按下方五项布局信息提取，在 `Page Structure` 先写跨尺寸布局规则表，再附截图测量依据。正文采用「固定规则」「视觉与业务来源」「随屏幕调整」三类，分别描述保持的页面关系、选定规范的视觉与目标 App 的业务来源、随屏幕和内容变化的处理。为兼容索引，frontmatter 的 `modes` 保留 `[Enforce, Inherit, Adaptive]`，依次对应这三类。
-4. 设计规范依九类模板生成 `docs/designs/<id>/index.md`，使用 `kind: design-standard`；模块变体生成模块目录下 `variant-<letter>/index.md`，使用 `kind: variant`，子模块目录为 `docs/modules/<parent>/<child>/`。两类均保留各自必需小节、来源及 `status: draft`。生成的变体示例使用 `example: true`。参考图放 `docs/public/references/<id>/`，记录来源与逐项授权；未经公开授权的素材不得进入当前公开仓库。
+1. 读取目标仓库 `AGENTS.md`、`docs/catalog.json`、与导入类型对应的模板（设计规范用 `design-standard-template.md`；模块规范用 `variant-template.md`），以及相关目录中的已有资产。远程读取固定同一 Git commit，GitHub MCP 传相同 `sha`。本地有未提交改动时如实记录。只读 Agent 只交付可录入正文，不声称已写入。
+2. 按导入类型建资产：
+   - **设计规范**：按来源名称或用户指定名称命名，写入 `docs/designs/<id>/index.md`，使用 `kind: design-standard`。来源包不限制应用目标。依九类模板记录实际有证据的视觉语言；未知项写“待确认”，不得从单页截图推演整套系统。Agent 提示只归纳正文已有参数。
+   - **模块规范**：选择业务 Module 和 Variant A/B/C，写入既有模块树，使用 `kind: variant`。按[规范编号规则](/guides/contribution#规范编号)检查 Module 首页 `code`：顶级使用未占用的大写缩写（如 Onboarding 为 `O`），子模块使用父缩写加稳定序号（如登录页 `O1`）。只追加历史未占用序号；改名、调序、修订不改号；deprecated 编号不回收。Variant 编号由 catalog 生成（如 `O1-A`），标题写出编号。用户按编号指定时先以同一 commit 的 catalog 精确定位；编号缺失或名称冲突时先澄清。可以逐页导入；如果有父级流程，其子 Variant 必须匹配父级字母。按下方五项布局信息描述页面结构与随屏幕变化。
+   - **混合材料**：确实同时提供系统级视觉与页面级结构时，分别生成设计规范和模块规范，两者互相引用；没有对应证据的一类先不建。
+3. 模块规范按下方五项布局信息提取，在 `Page Structure` 先写跨尺寸布局规则表，再附截图测量依据。正文采用「固定规则」「视觉与业务来源」「随屏幕调整」三类，分别描述保持的页面关系、选定设计规范的视觉与目标 App 的业务来源、随屏幕和内容变化的处理。为兼容索引，frontmatter 的 `modes` 保留 `[Enforce, Inherit, Adaptive]`，依次对应这三类。设计规范按九类章节组织，不要求套用页面布局表；与模块共用的视觉参数写入设计规范，页面特有例外留在模块变体并注明来源。
+4. 两类资产均保留各自必需章节、来源及 `status: draft`。生成的变体示例使用 `example: true`。参考图放 `docs/public/references/<id>/`，记录来源与逐项授权；未经公开授权的素材不得进入当前公开仓库。
 5. 列出业务功能保留清单、适用边界、例外和 Open Questions。冲突由设计师裁决，不混搭 Variant 或删除业务功能。
-6. 设计规范与模块变体独立维护，不提取全库共性规则。规范负责视觉语言和默认尺度；变体负责页面结构和局部数值。最小组件尺寸、排版或响应式参数冲突时，列出证据交设计师决定，不静默混合。
+6. 设计规范与模块规范独立维护，不提取全库共性规则。设计规范负责可跨包复用的视觉语言和默认尺度；模块变体负责页面结构、业务状态和局部例外。最小组件尺寸、排版或响应式参数冲突时，列出证据交设计师决定，不静默混合。
 7. 在有写权限、本地工作区与依赖时运行 `npm run catalog` 和 `npm run validate`，一起交付 Markdown、参考图、索引 diff。只有读取权限时交付可录入的 Markdown。缺少预览图时先交付 Markdown 草稿，补图后纳入索引。通过结构校验不代表设计正确或已批准。
 
 ## 每份 Variant 必须交代的五项布局信息
