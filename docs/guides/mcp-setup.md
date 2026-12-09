@@ -2,6 +2,12 @@
 
 角色如何映射到 GitHub Read / Write / Owner、首次连接和管理协作者的步骤见[MCP 接入与权限](/guides/access-control)。
 
+## 快速接入先看这里
+
+请从[MCP 接入与权限](/guides/access-control)复制完整指引。首次只验证连接和正文读取；以下为图片、版本与写连接的技术补充。网站不可达不阻塞 MCP 认证验证，后续可使用明确锁定的仓库 SHA 并说明未核对 Dashboard。
+
+Codex 远程配置采用用户自己的 PAT 环境变量，完整 TOML 见[本地接入指引](/guides/agent-setup)。不默认运行 GitHub OAuth，不混用其他客户端的 transport 字段。依据：`github/github-mcp-server/docs/installation-guides/install-codex.md`（2026-12-09 核对）。
+
 ## 官方只读 GitHub MCP
 
 使用 GitHub 官方 MCP Server（`github/github-mcp-server`）。远程地址为 `https://api.githubcopilot.com/mcp/`。GitHub 网页连接、CLI 登录和 MCP 客户端分别管理鉴权。
@@ -17,7 +23,6 @@ Owner 或受支持的 Organization 成员可创建仅选中 `Ostarly/Design_Stan
   "url": "https://api.githubcopilot.com/mcp/",
   "headers": {
     "X-MCP-Readonly": "true",
-    "X-MCP-Toolsets": "repos",
     "X-MCP-Tools": "get_file_contents"
   }
 }

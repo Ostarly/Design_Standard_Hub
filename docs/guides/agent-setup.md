@@ -1,46 +1,71 @@
-# 给 Agent 的本地接入指引
+# Design Standard Hub · 快速接入
 
-这是 Design Standard Hub 的首次接入任务。用户希望通过官方 GitHub MCP 读取规范、按编号应用设计，网页始终保持静态。本指引只授权与接入相关的本地检查和必要配置，不授权修改规范、推送仓库、迁移账号或生成额外设计稿。
+目标：用 GitHub 官方远程 MCP 读到一份规范正文。先完成连接验证，网站版本核对、图片解码和 Figma 应用在后续任务中进行。本任务只允许必要的本地接入检查与配置，不授权修改规范、提交、部署或创建设计稿。
 
-## 先识别客户端
+## 1. 复用现有连接
 
-1. 检查当前 Agent 宿主、现有 MCP 工具和用户级/项目级配置；优先复用已连接的 GitHub MCP，不安装重复服务。不要打印任何现有密钥或整个配置文件。
-2. 使用该宿主的官方文档或内置配置命令确定 HTTP MCP 配置方式，不能把一个客户端的配置直接套到另一个客户端。服务地址为 `https://api.githubcopilot.com/mcp/`。
-3. 如需修改本地配置，先检查已有条目、保留其他服务并采用最小修改。涉及宿主要求的确认、账号授权、全局安装或重启时，按宿主规则处理。无法修改配置时给出该客户端的准确步骤，不能称为安装完成。
+仓库：`Ostarly/Design_Standard_Hub`（公开）。远程 MCP：`https://api.githubcopilot.com/mcp/`。
 
-## 认证与权限
+先查看现有 GitHub MCP 是否已有 `get_file_contents` 并尝试读取 `docs/catalog.json`。成功就复用，不重复安装。只有 GitHub App/connector 时，若其工具支持指定 commit，可先验证规范读取并如实报告通道名称；它不等于已配置独立 GitHub HTTP MCP。用户明确要求 HTTP MCP 时继续下面配置。
 
-- 优先使用客户端支持的 GitHub OAuth；由用户在本地授权界面完成，不向聊天收集 Token。无 OAuth 时按宿主安全输入机制配置用户自己的兼容凭据。没有读取权限时不能借用管理员 Token。
-- `Ostarly/Design_Standard_Hub` 当前为公开仓库。普通用户仍需完成本次 MCP 登录认证，但不需要仓库邀请即可读取；设计师修改需要 Owner 授予仓库写权限。只读连接设置不会把写权限授予任何账号。
-- Owner 可使用限定仓库的 fine-grained PAT；需要写入的协作者必须拥有实际仓库写权限，并验证其客户端认证方式可用。classic PAT 授权范围较大，应让用户在本地明确选择，不能静默使用。
-- 日常应用规范使用只读连接：Header `X-MCP-Readonly: true`；可启用 `X-MCP-Toolsets: repos`。`tools/list` 确认具有 `get_file_contents`，宿主若支持再收窄工具允许列表。这些设置只限制当前连接，不改变用户 GitHub 账号本身的权限。
-- 本次默认不启用写连接。用户明确要导入/修订时才检查实际写权限、写工具和授权范围；升格还需真实审核人、日期、证据，不能用声明的“设计师”身份替代。
-- 完整技术说明在同版本的 `docs/guides/mcp-setup.md`。不要擅自迁移 Organization、邀请用户或购买服务。
+只检查相关服务和安全字段，不输出完整配置、密钥或 Token。不把 GitHub 网页登录、`gh` 登录、App 连接当作 MCP 已认证。
 
-## 锁定版本并验证读取
+## 2. 没有连接时，按宿主配置
 
-生产站固定为 `https://design-standard-hub.standard-demo.workers.dev`。以下步骤不依赖本轮对话或本文件从哪里打开。
+### Codex
 
-1. 读取生产站的 `/release.json`。生产版本要求 `dirty: false`、40 位 commit SHA；再用 GitHub MCP 在相同 SHA 读取 `docs/catalog.json`，比对 `libraryVersion` 和 `contentRevision`。
-2. 网站与 GitHub 必须锁定同一 SHA；服务器提示回退默认分支时报告失败，不使用浮动 main 冒充一致版本。本地预览若 `dirty: true`，只用于本地验收；可另选一个已提交 SHA 验证连接，但须说明该提交可能尚无编号，不能称为线上一致。
-3. 用 `variants[].code` 精确定位 O1-A（忽略首尾空格、英文字母大小写），读取条目 `path` 指向的完整 Markdown、相关标准和 `preview.path` 指向的图片。O2-A 为名称页、O3-A 为照片页；未收录的编号不能猜测。名称和机器 id 也可查找，名称歧义或编号与名称冲突时澄清。
-4. 先用同 SHA 的 `docs/public/references/access-canary.png` 检查图片能力。只返回 URL 或 base64 文本不等于视觉模型看到了图片；客户端不支持 embedded resource 时，可以在已授权、同 commit 的本地 checkout 用图像工具读取并核对 catalog hash。不要为兼容而公开私有文件或分享临时签名链接。
-5. 若 MCP 认证或工具调用失败，说明“GitHub MCP 接入未完成”。该仓库公开，不需要仓库邀请即可读取；失败时应排查登录认证、工具可用性或调用参数。可使用公开网页或 raw 文件辅助读取，但不能把网页读取冒充为 MCP 读取成功。
+按 GitHub 官方 Codex 远程安装指引，默认使用用户自己的 PAT。不要仅因 Codex 支持 OAuth 就运行 GitHub OAuth 登录。
 
-## 加载应用规范指引
+在当前宿主实际使用的 `config.toml` 中新增下列条目；保留其他配置。若同名服务已存在，先复用或检查差异，不覆盖。桌面客户端与 PATH 中 CLI 版本可能不同，优先通过当前客户端的 MCP 设置编辑；需要 CLI 时只核对当前宿主使用的版本及 `mcp add --help`，不轮流试多个可执行文件。
 
-读取同 SHA 的 `docs/guides/ui-agent.md` 与选定 `designStandards[].path` 的完整正文，应用选定规范的视觉参数和模块变体的页面结构，保留目标 App 业务和必要信息。未选规范时先澄清；明确仅调布局时可沿用原 App 视觉。用户指定 draft 可以进行草稿试排，不能声称已批准。
+```toml
+[mcp_servers.github-standard-hub]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_MCP_TOKEN"
+enabled_tools = ["get_file_contents"]
 
-本次只做连接验证，不创建 Figma 节点。实际改图任务还需要用户上传 App 截图、指定目标文件，并确认现有 Figma MCP 有可编辑节点写入能力。遵循宿主要求加载 Figma 使用说明，不修改 App 代码。
+[mcp_servers.github-standard-hub.http_headers]
+X-MCP-Readonly = "true"
+X-MCP-Tools = "get_file_contents"
+```
 
-导入规范时使用 `skills/design-system-extractor/SKILL.md`；读取此文件不等于自动安装 Skill，也不授予写权限。
+这是 Codex 的 TOML 格式，不添加其他客户端的 `type` 或 `transport` 字段。`enabled_tools` 是客户端允许列表，Header 进一步收窄服务端工具。配置保存不等于认证成功。
 
-## 完成时报告
+用户在本机安全机制中提供 `GITHUB_MCP_TOKEN`，且**启动当前 Codex 的进程必须能读到它**。在另一个终端里 export 或创建 `.env` 不代表已运行的桌面应用会继承。Token 不贴聊天、不写入仓库；不要自动读取 `gh` 或其他账号的凭据来填充。环境未就绪时，明确停在“等待本地凭据”，由用户完成后重启客户端再验证。
 
-- 当前宿主、复用或新增的 MCP 连接，是否需要重启。
-- GitHub 认证和目标仓库读取分别是否成功，不展示凭据。
-- 读取到的编号、名称、Variant 版本、commit 和 contentRevision。
-- 正文是否已读取、图片是否已实际解码，以及 Figma 写入是否仅检查工具或仍未验证。
-- 任一环节失败时说明具体阻碍和下一步本地操作；不能把写配置成功视为整条链路通过。
+### 其他客户端
 
-连接成功后，用户可以说：「把上传的图片应用〈已收录的设计规范名称〉 + O1-A，输出可编辑 Figma 设计稿。」
+只使用该宿主支持的 HTTP/Streamable HTTP 配置格式，参数如下；不要照搬上面的 TOML：
+
+- URL：`https://api.githubcopilot.com/mcp/`
+- Header：`X-MCP-Readonly: true`、`X-MCP-Tools: get_file_contents`
+- 认证：优先采用该客户端明确支持的 GitHub 授权；没有对应 OAuth 支持时，使用其安全凭据输入机制注入用户自己的 PAT。
+- 有工具允许列表时，仅启用 `get_file_contents`。
+
+宿主配置方式不明时，只查该宿主的一份官方安装说明。文档不可达或配置报错时，报告具体错误和缺少的一步；不要循环搜索、重复注册、切换宿主或安装 Docker。首次连通不需要 Docker、额外服务或付费订阅。
+
+### PAT 权限
+
+每人使用自己的凭据。仓库公开，普通读者无需被邀请；可创建 fine-grained PAT 的 Public repositories 只读访问凭据。Owner 需要限定仓库时可只选择本仓库，Contents 为 Read-only、Metadata 按 GitHub 默认。不要让普通用户去选择不属于自己的资源 Owner，也不要默认要求 classic PAT 的 `repo` 大权限。组织账号的审批和限制以 GitHub 实际提示为准。
+
+本次不启用写连接。设计师导入/修订需另行具备仓库写权限和本次写入授权，不能共享管理员 Token。
+
+## 3. 一次正文读取即完成基础接入验证
+
+1. 用 MCP 读取 `docs/catalog.json`，首次可用 `ref: demo` 解析分支；核对当前工具实际参数名。如果返回已解析的完整 commit，保存为 SHA。没有完整 commit 时，通过该宿主已有的 GitHub 元数据能力获取 `demo` 的 commit；缺少此能力时请用户提供 SHA，不拿文件 blob SHA 代替。
+2. 使用完整 SHA 作为工具的 `sha`，再次读取 catalog，按 `variants[].code` 定位 `O1-A`，在同 SHA 读取其 `path` 的完整 Markdown。工具报告 fallback 到默认分支则版本锁定失败。
+3. 报告“GitHub MCP 正文读取成功”、所用通道、编号、名称和 SHA；如果还缺凭据、工具或正文，报告实际阻碍。通过网页/raw 或 App 读取只能报告其对应通道成功。
+
+生产站：`https://design-standard-hub.standard-demo.workers.dev`。基础接入不请求该站，也不以 Cloudflare 可达性判断 MCP 认证。后续改图时按同 SHA 读取 `docs/guides/ui-agent.md`、选定设计规范、模块变体和参考图；再核对站点 `/release.json`。站点不可达时可使用明确锁定的仓库 SHA，声明“仓库版本，未核对网站”，不能声称与 Dashboard 一致。
+
+图片必须实际解码并核对 catalog hash；Figma 必须具备节点写入和目标文件权限。这两项在实际应用规范前验收，不要求首次接入时完成。单纯配置成功不能声称能看图或能修改 Figma。
+
+## 完成时只报告
+
+- 连接：已复用 / 已配置待重启 / 等待本地凭据 / 失败原因。
+- 正文：读取通道、是否成功、编号、版本、完整 commit。
+- 后续：网站版本、图片、Figma 哪些尚未验证。
+
+使用示例：“把上传的图片应用 Flicker + O1-A，输出可编辑 Figma 设计稿。”导入材料则按同 SHA 的 `skills/design-system-extractor/SKILL.md` 区分设计规范与模块规范。
+
+官方依据：GitHub 的 Codex 安装说明：`github/github-mcp-server/docs/installation-guides/install-codex.md`、[Codex MCP 配置](https://developers.openai.com/codex/mcp/)。2026-12-09 核对；宿主不兼容时报告具体字段错误，不猜配置。
