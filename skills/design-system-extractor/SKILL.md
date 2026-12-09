@@ -1,6 +1,6 @@
 ---
 name: design-system-extractor
-description: 从设计师提供且授权使用的标准 UI 参考图提取跨 App 的 Module Variant 草稿，区分结构约束、原 App 视觉继承与内容自适应；用于规范入库或修订，不用于 UI 检查或 App 代码修改。
+description: 从授权资料提取可跨包复用的九类设计规范或 Module Variant 草稿，区分视觉语言、页面结构与内容自适应；用于规范入库或修订，不用于 UI 检查或 App 代码修改。
 ---
 
 # Design System Extractor
@@ -15,14 +15,14 @@ description: 从设计师提供且授权使用的标准 UI 参考图提取跨 Ap
 
 ## 提取与入库
 
-权限以当前 GitHub 账号对目标仓库的实际权限为准，不接受用户在聊天中自报的设计师身份。当前个人私有库仅有 Owner/协作者，独立 Read 角色尚未实现；Organization 的 Read 用户或只读连接只输出可录入的 Markdown 或修订建议；Write 设计师才可写草稿并在审核证据齐全时改 published；Admin/Owner 负责协作者与仓库设置。写入被拒绝时停止并说明缺少权限，不请求或复用他人的 Token。详见 [MCP 接入与权限](/guides/access-control)。
+权限以当前 GitHub 账号对目标仓库的实际权限为准，不接受用户在聊天中自报的设计师身份。当前仓库公开，完成 GitHub MCP 登录后即可读取；只读连接只输出可录入的 Markdown 或修订建议；具有仓库写权限的设计师才可写草稿并在审核证据齐全时改 published；Admin/Owner 负责协作者与仓库设置。写入被拒绝时停止并说明缺少权限，不请求或复用他人的 Token。详见 [MCP 接入与权限](/guides/access-control)。
 
-1. 读取目标仓库 `AGENTS.md`、`docs/standard/`、`docs/catalog.json`、`docs/templates/variant-template.md`。远程读取固定同一 Git commit，GitHub MCP 传相同 `sha`。本地有未提交改动时如实记录。只读 Agent 不获得写权限。
-2. 选择业务 Module 和 Variant A/B/C，复用既有目录。按[规范编号规则](/guides/contribution#规范编号)检查 Module 首页的 `code`：顶级使用未占用的大写缩写（如 Onboarding 为 `O`），子模块使用父缩写加稳定序号（如登录页为 `O1`）。新页面只追加历史未占用序号，改名、调序、修订不改号，停用条目保留 deprecated 记录且不回收编号。Variant 编号由 catalog 生成（如 `O1-A`），标题写出编号以支持全文搜索；用户用编号指定修订时先按同 commit 的 catalog 精确定位，名称冲突或编号不存在时澄清，不猜测。可以先导入单页，整组方案逐步补充。顶级方案存在时子页面采用同字母。已有条目语义不同或存在并行修改时，说明差异并交给设计师裁决。
-3. 按下方五项布局信息提取，在 `Page Structure` 先写跨尺寸布局规则表，再附截图测量依据。正文采用「固定规则」「沿用原 App」「随屏幕调整」三类，分别描述保持的关系、原有视觉与功能、随屏幕和内容变化的处理。为兼容索引，frontmatter 的 `modes` 保留 `[Enforce, Inherit, Adaptive]`，依次对应这三类。
-4. 依模板生成或修订模块目录下 `variant-<letter>/index.md`。子模块目录为 `docs/modules/<parent>/<child>/`。保留全部必需小节，使用 `status: draft`。生成示意内容使用 `example: true`。私有参考图放 `docs/public/references/<variant-id>/`，记录图片来源，留在授权的私有工作区。
+1. 读取目标仓库 `AGENTS.md`、`docs/designs/`、`docs/catalog.json`、`docs/templates/design-standard-template.md` 和 `docs/templates/variant-template.md`。远程读取固定同一 Git commit，GitHub MCP 传相同 `sha`。本地有未提交改动时如实记录。只读 Agent 不获得写权限。
+2. 先区分导入类型。完整视觉规范按来源包名或指定名称命名，写入 `docs/designs/<id>/index.md`；来源不限制应用目标。按模板保留九类参数及来源与待确认，未知值明确待确认，不从单页截图补造整套系统。参数全部写在正文供网页阅读，Agent 提示指南只归纳已有参数。页面结构导入则选择业务 Module 和 Variant A/B/C，复用既有目录。按[规范编号规则](/guides/contribution#规范编号)检查 Module 首页的 `code`：顶级使用未占用的大写缩写（如 Onboarding 为 `O`），子模块使用父缩写加稳定序号（如登录页为 `O1`）。新页面只追加历史未占用序号，改名、调序、修订不改号，停用条目保留 deprecated 记录且不回收编号。Variant 编号由 catalog 生成（如 `O1-A`），标题写出编号以支持全文搜索；用户用编号指定修订时先按同 commit 的 catalog 精确定位，名称冲突或编号不存在时澄清，不猜测。可以先导入单页，整组方案逐步补充。顶级方案存在时子页面采用同字母。已有条目语义不同或存在并行修改时，说明差异并交给设计师裁决。
+3. 按下方五项布局信息提取，在 `Page Structure` 先写跨尺寸布局规则表，再附截图测量依据。正文采用「固定规则」「视觉与业务来源」「随屏幕调整」三类，分别描述保持的页面关系、选定规范的视觉与目标 App 的业务来源、随屏幕和内容变化的处理。为兼容索引，frontmatter 的 `modes` 保留 `[Enforce, Inherit, Adaptive]`，依次对应这三类。
+4. 设计规范依九类模板生成 `docs/designs/<id>/index.md`，使用 `kind: design-standard`；模块变体生成模块目录下 `variant-<letter>/index.md`，使用 `kind: variant`，子模块目录为 `docs/modules/<parent>/<child>/`。两类均保留各自必需小节、来源及 `status: draft`。生成的变体示例使用 `example: true`。参考图放 `docs/public/references/<id>/`，记录来源与逐项授权；未经公开授权的素材不得进入当前公开仓库。
 5. 列出业务功能保留清单、适用边界、例外和 Open Questions。冲突由设计师裁决，不混搭 Variant 或删除业务功能。
-6. 对照 `docs/standard/common-rules.md`，检查 Variant 的固定规则能否支持已有候选或产生新的跨模块候选。新增候选写清通用关系、待确认范围、保留在 Variant 的本地参数和证据链接，并同步摘要数量；不自行升级为全库规则。没有可复用关系时不新增。
+6. 设计规范与模块变体独立维护，不提取全库共性规则。规范负责视觉语言和默认尺度；变体负责页面结构和局部数值。最小组件尺寸、排版或响应式参数冲突时，列出证据交设计师决定，不静默混合。
 7. 在有写权限、本地工作区与依赖时运行 `npm run catalog` 和 `npm run validate`，一起交付 Markdown、参考图、索引 diff。只有读取权限时交付可录入的 Markdown。缺少预览图时先交付 Markdown 草稿，补图后纳入索引。通过结构校验不代表设计正确或已批准。
 
 ## 每份 Variant 必须交代的五项布局信息
@@ -35,7 +35,7 @@ description: 从设计师提供且授权使用的标准 UI 参考图提取跨 Ap
 | 安全区域 | 在「随屏幕调整」中写清目标设备 inset 如何决定可用宽高、背景延伸、互动控件避让及遮挡变化。截图测量单独保留；设备 inset、滚动或固定行为缺证据时标为待确认。 |
 | 信息层级 | 阅读顺序、主次操作和辅助内容，以及字号、对比度、位置或留白如何体现优先级。 |
 
-布局规则表逐行注明比例、固定值或弹性关系。固定值写清逻辑单位和两个边缘；弹性留白说明如何分配剩余空间及短屏时的压缩顺序。固定值按参考画布换算提出候选，未声明例外时，在其定义的设备或布局范围内保持。字号沿用目标 App 的文字样式和动态字号设置。
+布局规则表逐行注明比例、固定值或弹性关系。固定值写清逻辑单位和两个边缘；弹性留白说明如何分配剩余空间及短屏时的压缩顺序。固定值按参考画布换算提出候选，未声明例外时，在其定义的设备或布局范围内保持。字号采用选定规范的文字样式并处理目标设备动态字号；未知或冲突参数待确认。
 
 截图数据标为「截图测量」，注明画布尺寸、单位、可见边界或源稿组件框。试排建议与设计师已确认数值分别标明证据。看不出来的项目保留条目，在 `Open Questions` 写明所缺证据，测量值经确认后再作为正式设计 Token 使用。
 
@@ -60,4 +60,4 @@ description: 从设计师提供且授权使用的标准 UI 参考图提取跨 Ap
 
 ## 输出与边界
 
-交付资产路径、证据对应表、待确认项和验证结果。日常 UI 修正由目标仓库 `docs/guides/ui-agent.md` 执行：输入已开发 App 截图，通过现有 Figma MCP 输出可编辑稿，保留原配色、字体及业务。此 Skill 不做 Checker、独立 Canvas、自建 MCP，也不修改 App 代码。
+交付资产路径、证据对应表、待确认项和验证结果。日常 UI 修正由目标仓库 `docs/guides/ui-agent.md` 执行：输入已开发 App 截图，通过现有 Figma MCP 输出可编辑稿，使用选定设计规范的视觉参数，保留目标 App 业务。未选规范先澄清；明确只调布局时可沿用原 App 视觉。此 Skill 不做 Checker、独立 Canvas、自建 MCP，也不修改 App 代码。

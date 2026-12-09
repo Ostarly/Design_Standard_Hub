@@ -8,7 +8,6 @@ Module `code` 按[规范编号规则](/guides/contribution#规范编号)分配�
 
 `Page Structure` 按[规范导入 Instructions](/guides/import-instructions#每份-variant-必须交代的五项布局信息)逐项填写。缺少证据时保留条目，并标明待确认。
 
-如果 `固定规则` 中的关系可能适用于其他模块，向[共性规范候选](/standard/common-rules)提出一条候选，保留来源与本地参数；不要直接改写顶层 Design Standard。
 
 ```yaml
 ---
@@ -54,8 +53,8 @@ preview: /references/chat-variant-a/preview.png
 ## 固定规则
 记录已确认的结构约束及证据。待审阅的结构候选明确标注；截图测量保留在 Page Structure。
 
-## 沿用原 App
-默认保留当前 App 配色、字体家族、背景和语义色。
+## 视觉与业务来源
+视觉采用本次选定的设计规范，页面布局采用本 Variant；保留目标 App 业务功能与必要信息。未选规范时先澄清，明确仅调布局时可沿用原 App。冲突参数交由设计师确认。
 
 ## 随屏幕调整
 按[自适应布局必填规则](/guides/import-instructions#自适应布局必填规则)填写：
@@ -90,4 +89,4 @@ review:
   evidence: 可访问的审核记录或批准文件路径
 ```
 
-结构校验只检查字段存在，无法判断审核真实性。`example: true` 不允许发布。PNG/WebP/JPEG 预览必须小于 1 MiB；更大原图另存于私有库，勿用公开图片 CDN。新增后运行 `npm run catalog`，一起审阅并提交 Markdown、图片及索引。
+结构校验只检查字段存在，无法判断审核真实性。`example: true` 不允许发布。PNG/WebP/JPEG 预览必须小于 1 MiB；更大原图须确认公开发布授权后存放，勿用公开图片 CDN。新增后运行 `npm run catalog`，一起审阅并提交 Markdown、图片及索引。

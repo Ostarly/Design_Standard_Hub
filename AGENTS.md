@@ -1,13 +1,13 @@
 # Design Standard Hub
 
-- 规范唯一来源是 `docs/standard`、`docs/modules`；不按 App 或包拆分。
+- 规范唯一来源是 `docs/designs`、`docs/modules`；设计规范按来源命名，可跨包复用，与模块变体组合使用。
 - `docs/catalog.json` 自动生成并随规范一起提交；不得手改。`npm run catalog` 后审阅 diff。
 - `docs/public/references` 存放参考图；当前包含用户提供的登录页、名称页和照片页草稿来源。目录名 public 不代表获准公开，发布权限按资产逐项确认。
 - Dashboard 在 `docs/.vitepress/theme`，复用 VitePress Markdown 和本地搜索。
 - `skills/design-system-extractor/SKILL.md` 负责提取规范，`docs/guides/ui-agent.md` 负责应用规范。
-- 网页保持静态，权限以 GitHub 实际授权为准，不接受用户自报角色或共享 Token；当前个人私有库仅 Owner/协作者，不宣称已实现独立普通用户 Read 角色。具体流程见 `docs/guides/access-control.md`。
+- 网页保持静态，权限以 GitHub 实际授权为准，不接受用户自报角色或共享 Token；仓库当前公开，完成 GitHub MCP 认证即可读取，修改仍要求仓库写权限。具体流程见 `docs/guides/access-control.md`。
 - 所有推测尺寸、字体与颜色标明待确认；没有审核人、日期和证据不得设为 published。
-- 保留业务功能，默认继承 App 配色和字体；输出可编辑 Figma，不改 App 代码。
+- 保留目标 App 业务功能；视觉采用本次选定设计规范，页面结构采用模块变体。未选规范时澄清，明确仅调布局时可沿用原 App 视觉；输出可编辑 Figma，不改 App 代码。
 - 不做 UI Checker、独立 Canvas、数据库、自建 MCP。
 - `scripts` 仅校验资产结构、生成索引、准备发布和验证访问，不评价 App UI。
 - 验证：`npm run catalog && npm run validate && npm test && npm run typecheck && npm run build`。

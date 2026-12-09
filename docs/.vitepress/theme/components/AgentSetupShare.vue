@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import config from '../../../../hub.config.json';
+import instruction from '../../../guides/agent-setup.md?raw';
 
 const url = new URL('/agent-setup.md', config.publicOrigin).href;
 const status = ref('');
 const fallback = ref(false);
-const instruction = computed(() => `请阅读 ${url}，按照指引帮我在本地接入 Design Standard Hub`);
 async function copy() {
   try {
-    await navigator.clipboard.writeText(instruction.value);
+    await navigator.clipboard.writeText(instruction);
     fallback.value = false;
-    status.value = '已复制，粘贴给你的 Agent 即可开始。';
+    status.value = '已复制完整 Markdown，粘贴给你的 Agent 即可开始。';
   } catch {
     fallback.value = true;
-    status.value = '请复制下方完整说明，发给 Agent。';
+    status.value = '请手动复制下方 Markdown，发给 Agent。';
   }
 }
 </script>
@@ -21,11 +21,11 @@ async function copy() {
 <template>
   <section class="agent-setup-share" aria-label="Agent 本地接入">
     <span class="eyebrow">COPY TO YOUR AGENT</span>
-    <p class="setup-prompt">请阅读接入指引，帮我完成本地配置。</p>
+    <p class="setup-prompt">复制完整接入指引，直接粘贴给 Agent。</p>
     <a :href="url" class="setup-url">{{ url }}</a>
-    <button type="button" @click="copy">复制接入说明</button>
+    <button type="button" @click="copy">复制完整 Markdown</button>
     <p class="setup-status" role="status">{{ status }}</p>
-    <textarea v-if="fallback" aria-label="手动复制接入说明" readonly :value="instruction" rows="4" @focus="($event.target as HTMLTextAreaElement).select()" />
+    <textarea v-if="fallback" aria-label="手动复制完整 Markdown" readonly :value="instruction" rows="12" @focus="($event.target as HTMLTextAreaElement).select()" />
   </section>
 </template>
 

@@ -1,25 +1,22 @@
 import { defineConfig } from 'vitepress';
 import catalog from '../catalog.json';
+import type { DesignStandard } from './design-standard';
 
 export default defineConfig({
-  lang: 'zh-CN', title: 'Design Standard Hub', description: '统一设计结构，保留产品身份。',
+  lang: 'zh-CN', title: 'Design Standard Hub', description: '设计规范与模块变体，自由组合、跨包复用。',
   cleanUrls: true, lastUpdated: true, srcExclude: ['public/**'],
   head: [['meta', { name: 'robots', content: 'noindex,nofollow' }]],
   themeConfig: {
     siteTitle: 'Standard Hub', outline: { label: '本页内容', level: [2, 3] },
-    nav: [{ text: '规范库', link: '/' }, { text: 'Design Standard', link: '/standard/' }, { text: 'Agent 工作流', link: '/guides/ui-agent' }, { text: '规范导入', link: '/guides/import-instructions' }],
+    nav: [{ text: '设计规范', link: '/designs/' }, { text: '模块 & 模块变体', link: '/modules/' }, { text: 'Agent 工作流', link: '/guides/ui-agent' }, { text: '规范导入', link: '/guides/import-instructions' }],
     sidebar: [
-      { text: 'DESIGN STANDARD', items: [
-        { text: '总则与属性模式', link: '/standard/' }, { text: '共性候选', link: '/standard/common-rules' }, { text: '布局', link: '/standard/layout' }, { text: '间距', link: '/standard/spacing' },
-        { text: '对齐', link: '/standard/alignment' }, { text: '比例', link: '/standard/proportion' }, { text: '文字与继承', link: '/standard/typography' },
-        { text: '常见问题', link: '/standard/anti-patterns' }, { text: 'Figma 交付', link: '/standard/figma-delivery' }
-      ] },
-      { text: 'MODULE LIBRARY', items: catalog.modules.filter(module => module.parent === null).map(module => ({
-        text: `${module.code} · ${module.name}`, link: module.url,
-        items: catalog.modules.filter(child => child.parent === module.id).map(child => ({ text: `${child.code} · ${child.name}`, link: child.url }))
-      })) },
+      { text: '设计规范', items: [{ text: '全部规范', link: '/designs/' }, ...(catalog.designStandards as DesignStandard[]).map(standard => ({ text: standard.name, link: standard.url }))] },
+      { text: '模块 & 模块变体', items: [{ text: '全部模块', link: '/modules/' }, ...catalog.modules.filter(module => module.parent === null).map(module => ({
+        text: `${module.code} · ${module.name}`, collapsed: true,
+        items: [{ text: '模块概览', link: module.url }, ...catalog.modules.filter(child => child.parent === module.id).map(child => ({ text: `${child.code} · ${child.name}`, link: child.url }))]
+      }))] },
       { text: 'RESOURCES', items: [
-        { text: 'Variant Template', link: '/templates/variant-template' },
+        { text: '设计规范模板', link: '/templates/design-standard-template' }, { text: 'Variant Template', link: '/templates/variant-template' },
         { text: '规范导入 / Skill', link: '/guides/import-instructions' }, { text: 'UI Agent Instructions', link: '/guides/ui-agent' }, { text: 'MCP 接入与权限', link: '/guides/access-control' },
         { text: '验证记录', link: '/guides/test-results' }, { text: '更新记录', link: '/changelog' }
       ] }

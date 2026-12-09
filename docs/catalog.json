@@ -1,8 +1,9 @@
 {
-  "schemaVersion": 1,
-  "libraryVersion": "0.4.0",
+  "schemaVersion": 2,
+  "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "0a4c9417342b3e37f1e71f9e138e7e246fdea847662efb2ac27b9f60d487f99e",
+  "contentRevision": "1adc9f37c8ff405e7180fcd96b0500c237933a65c3ef48828ba520404adf3803",
+  "designStandards": [],
   "modules": [
     {
       "id": "onboarding",
@@ -48,7 +49,7 @@
       "variant": "A",
       "name": "登录页 A · 欢迎与认证",
       "summary": "品牌信息区上下保留较大弹性留白，下方留白优先于上方；认证组整体靠下，安全区及留白随屏幕调整。",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "status": "draft",
       "example": false,
       "tags": [
@@ -77,7 +78,7 @@
       "variant": "A",
       "name": "名称页 A · 进度与欢迎说明",
       "summary": "步骤、标题与说明共用起始边，按钮填满两侧 24 设计单位之间的内容宽度，顶部留白随安全区可用高度调整；输入方式待确认。",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "draft",
       "example": false,
       "tags": [
@@ -108,7 +109,7 @@
       "variant": "A",
       "name": "照片页 A · 可选照片与添加区域",
       "summary": "标题与说明起始对齐，方形照片区居中并随可用宽度调整，继续按钮跟随内容；步骤文案及选图上传行为待确认。",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "draft",
       "example": false,
       "tags": [
