@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "38cbc5842e7a15c47d869b87503b4c9a8ce7c859654f1a8ce6c87906a83951eb",
+  "contentRevision": "615f512aac8b363e8e9a7769d1e73d641778c46180d746ff5a4a6803dae30710",
   "designStandards": [
     {
       "id": "flicker",
