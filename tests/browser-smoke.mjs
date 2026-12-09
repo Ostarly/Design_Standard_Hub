@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 const publicOrigin = JSON.parse(readFileSync(new URL('../hub.config.json', import.meta.url), 'utf8')).publicOrigin;
 
-// Uses an existing local Chrome debugging session; never installs or launches a browser.
+// Connects to a supplied Chrome debugging session; the test does not install or launch Chrome.
 const debug = process.env.CHROME_DEBUG_ORIGIN || 'http://127.0.0.1:9222';
 const site = process.env.HUB_TEST_ORIGIN || 'http://127.0.0.1:4173';
 const discovery = await fetch(`${debug}/json/version`);
@@ -54,7 +54,16 @@ try {
   for (const width of [375, 768, 1024, 1440]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 600 });
     await navigate('/');
+    await wait('document.querySelectorAll(".entry-card").length === 2');
+    assert.equal(await evaluate('[...document.querySelectorAll(".entry-card")].map(a=>a.pathname).join(",")'), '/designs/,/modules/');
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `Home overflow at ${width}`);
+    if (width === 375 || width === 1440) await screenshot(`work/qa/home-${width}.png`);
+    await navigate('/modules/');
     await wait('document.querySelectorAll(".variant-card").length === 3');
+    assert.equal(await evaluate('document.querySelector(".module-disclosure").open'), false);
+    assert.equal(await evaluate('document.querySelector(".variant-card").checkVisibility()'), false);
+    await evaluate('document.querySelector(".module-disclosure summary").click()');
+    await wait('document.querySelector(".module-disclosure").open');
     // Background tabs can defer lazy images indefinitely; explicit decode tests the actual image bytes.
     await evaluate(`Promise.all([...document.querySelectorAll('.variant-card img')].map(async image=>{image.loading='eager';await image.decode()}))`);
     await wait('[...document.querySelectorAll(".variant-card img")].every(i=>i.complete&&i.naturalWidth>0)');
@@ -63,8 +72,13 @@ try {
     if (width === 375 || width === 1440) await screenshot(`work/qa/dashboard-${width}.png`);
     results.push({ width, overflow: false, cards: 3, imagesDecoded: true });
   }
-  assert.equal(await evaluate('document.querySelectorAll(".module-card").length'), 1);
-  await evaluate('[...document.querySelectorAll(".filter-tabs button")].find(b=>b.textContent==="Onboarding").click()');
+  assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 1);
+  await call('Page.bringToFront');
+  await evaluate('document.querySelector(".module-disclosure summary").scrollIntoView(); document.querySelector(".module-disclosure summary").focus()');
+  for (const type of ['keyDown', 'keyUp']) await call('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  await wait('!document.querySelector(".module-disclosure").open');
+  for (const type of ['keyDown', 'keyUp']) await call('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
+  await wait('document.querySelector(".module-disclosure").open');
   await input('.gallery-search input', '认证');
   await wait('document.querySelectorAll(".variant-card").length === 1');
   assert.ok(await evaluate('document.querySelector(".variant-card").textContent.includes("登录页 A")'));
@@ -87,10 +101,10 @@ try {
   await input('.gallery-search input', 'O1-B'); await wait('!!document.querySelector(".empty-state")');
   await input('.gallery-search input', '');
   await input('.search-controls select', 'published'); await wait('!!document.querySelector(".empty-state")');
-  results.push({ filters: 'module + tag + names + standard codes (case/whitespace) + unknown code + no-results + clear + published-empty passed' });
+  results.push({ filters: 'disclosure click + keyboard + tag + names + standard codes (case/whitespace) + unknown code + no-results + clear + published-empty passed' });
   await navigate('/modules/onboarding/login/variant-a/');
   await wait('!!document.querySelector(".reference-open")');
-  assert.ok(await evaluate('document.querySelector(".variant-meta").textContent.includes("0.3.2")'));
+  assert.ok(await evaluate('document.querySelector(".variant-meta").textContent.includes("0.4.0")'));
   assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), 'O1-A');
   assert.equal(await evaluate('document.getElementById("安全区域")?.previousElementSibling?.id'), '随屏幕调整');
   assert.equal(await evaluate('!!document.getElementById("安全区域的截图观察")?.closest("details")'), true);
@@ -134,17 +148,12 @@ try {
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   results.push({ onboarding: 'Three real references render; parent flow, name entry and photo step inconsistencies remain explicit' });
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
-  await navigate('/standard/common-rules');
-  await wait('document.querySelector(".rule-ledger-summary strong")?.textContent.includes("5 条候选")');
-  assert.equal(await evaluate('document.querySelectorAll(".rule-status").length'), 5);
-  assert.ok(await evaluate('document.querySelector(".rule-ledger-summary").textContent.includes("登录页 A v0.3.2")'));
-  const ruleSources = await evaluate('[...document.querySelectorAll(".vp-doc a")].filter(link=>link.pathname==="/modules/onboarding/login/variant-a/").map(link=>link.hash)');
-  assert.equal(ruleSources.length, 5);
-  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Common rule ledger overflows at 375px');
-  await screenshot('work/qa/common-rules-375.png');
-  await navigate('/standard/proportion');
-  await wait('[...document.querySelectorAll(".vp-doc a")].some(link=>link.getAttribute("href")==="/standard/common-rules#cr-002-比例必须相对可用宽度计算")');
-  results.push({ commonRules: '5 sourced candidates render, proportion guidance links back, and the ledger fits 375px' });
+  await navigate('/designs/');
+  await wait('!!document.querySelector(".design-empty")');
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("AI 助手提示指南")'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  await screenshot('work/qa/designs-375.png');
+  results.push({ designStandards: 'Empty state and all nine parameter categories are visible; no fabricated standards' });
   await navigate('/guides/access-control');
   await wait('!!document.querySelector(".agent-setup-share button")');
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'MCP access guide overflows at 375px');
@@ -153,7 +162,7 @@ try {
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__setupCopied=text}}})');
   await evaluate('document.querySelector(".agent-setup-share button").click()');
   await wait('!!window.__setupCopied');
-  assert.equal(await evaluate('window.__setupCopied'), `请阅读 ${new URL('/agent-setup.md', publicOrigin).href}，按照指引帮我在本地接入 Design Standard Hub`);
+  assert.equal(await evaluate('window.__setupCopied'), readFileSync('docs/guides/agent-setup.md', 'utf8'));
   assert.doesNotMatch(await evaluate('window.__setupCopied'), /127\.0\.0\.1|localhost/);
   await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("Clipboard denied")}}})');
   await evaluate('document.querySelector(".agent-setup-share button").click()');
@@ -161,15 +170,15 @@ try {
   assert.equal(await evaluate('document.querySelector(".agent-setup-share textarea").value'), await evaluate('window.__setupCopied'));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await screenshot('work/qa/access-control-375.png');
-  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("不能单独分配 Read")'));
-  results.push({ access: 'One-link setup copy + clipboard fallback + permission limits + 375px layout passed' });
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("读取规范不需要仓库邀请")'));
+  results.push({ access: 'Full Markdown copy + clipboard fallback + public repository access + 375px layout passed' });
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate('/guides/access-control');
   await wait('!!document.querySelector(".agent-setup-share")');
   await screenshot('work/qa/access-control-1440.png');
-  await navigate('/standard/common-rules');
-  await wait('document.querySelectorAll(".rule-status").length === 5');
-  await screenshot('work/qa/common-rules-1440.png');
+  await navigate('/designs/');
+  await wait('!!document.querySelector(".design-empty")');
+  await screenshot('work/qa/designs-1440.png');
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/');
   await wait('document.querySelectorAll(".resource-strip a").length === 4');
@@ -206,7 +215,7 @@ try {
   await wait('document.querySelectorAll(".VPLocalSearchBox .result").length > 0');
   results.push({ search: 'full-text local search returned Markdown results', skill: 'Import Instructions and Skill render the same sections, layout anchor and download' });
   assert.equal(await evaluate(`(async()=>{const image=new Image();image.src='/references/access-canary.png';await image.decode();return image.naturalWidth===64&&image.naturalHeight===64})()`), true);
-  results.push({ canary: 'private-image transfer canary decodes as a 64x64 PNG' });
+  results.push({ canary: 'public image transfer canary decodes as a 64x64 PNG' });
   const release = await (await fetch(`${site}/release.json`)).json();
   const catalog = await (await fetch(`${site}/catalog.json`)).json();
   assert.equal(release.contentRevision, catalog.contentRevision);

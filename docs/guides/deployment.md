@@ -1,6 +1,6 @@
 # 免费部署与私有访问
 
-当前采用 GitHub 私有仓库 + Workers Static Assets Free 的公开 PoC。`main` 保留 `workers_dev: false`、`preview_urls: false`；现有生产分支 `demo` 使用 `workers_dev: true`、`preview_urls: false`。没有数据库、自建 MCP 或自写鉴权 Worker。
+当前采用公开 GitHub 仓库 + Workers Static Assets Free 的公开 PoC。`main` 保留 `workers_dev: false`、`preview_urls: false`；现有生产分支 `demo` 使用 `workers_dev: true`、`preview_urls: false`。没有数据库、自建 MCP 或自写鉴权 Worker。
 
 ## 当前公开 PoC 发布
 
@@ -36,7 +36,7 @@ npm run deploy
 
 优先使用当前官方的 **Worker 级 Access**：Workers & Pages → 本 Worker → Access → Protect this Worker behind Access → **All traffic** → 明确允许身份 → Apply Access。它按 Worker 关联生产、预览、默认域名、自定义域名和路由，比只保护单个 hostname 更完整。不要改动账号中其他 Worker 的规则。
 
-如果当前账号尚未提供 Worker 级集成，可按官方自托管应用保护 `design-standard-hub.<account-subdomain>.workers.dev` 的整个 hostname，并分别补齐所有其他入口。需要设置路径时覆盖全部路径，不能只选 `/standard/*`。[当前官方配置路径](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)。官方也明确 Static Assets 仍受 Access 保护；这里不通过自写 Worker 检查绕过静态资产路由。
+如果当前账号尚未提供 Worker 级集成，可按官方自托管应用保护 `design-standard-hub.<account-subdomain>.workers.dev` 的整个 hostname，并分别补齐所有其他入口。需要设置路径时覆盖全部路径，不能只选 `/designs/*`。[当前官方配置路径](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)。官方也明确 Static Assets 仍受 Access 保护；这里不通过自写 Worker 检查绕过静态资产路由。
 
 添加明确 Allow 身份规则，无 Bypass。保存后重新打开应用，回读 hostname、路径、策略和允许身份。管理面显示成功仍不算验收通过。
 
@@ -64,7 +64,7 @@ npm run probe:access -- https://design-standard-hub.ACCOUNT.workers.dev
 
 ## GitHub 原生自动构建
 
-现有公开 PoC 已连接私有仓库的 `demo` 分支。未来建立私有部署时，在 Access 验证通过后再连接对应私有发布分支；GitHub App 仅授权本仓库。不要将关闭路由的 `main` 误设为公开 PoC 生产分支：
+现有公开 PoC 已连接公开仓库的 `demo` 分支。未来建立私有部署时，在 Access 验证通过后再连接对应私有发布分支；GitHub App 仅授权本仓库。不要将关闭路由的 `main` 误设为公开 PoC 生产分支：
 
 | 设置 | 值 |
 | --- | --- |

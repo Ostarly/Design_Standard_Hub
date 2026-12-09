@@ -6,9 +6,9 @@
 
 使用 GitHub 官方 MCP Server（`github/github-mcp-server`）。远程地址为 `https://api.githubcopilot.com/mcp/`。GitHub 网页连接、CLI 登录和 MCP 客户端分别管理鉴权。
 
-Owner 或受支持的 Organization 成员可创建仅选中 `Ostarly/Design_Standard_Hub` 的 fine-grained PAT，并授予 **Contents: Read-only**（Metadata 按 GitHub 要求提供）。设计师写入需兼容的自身凭据与写权限。当前个人库协作者不支持 fine-grained PAT 场景，应验证宿主 OAuth 兼容性；classic PAT 的 repo 范围较大，使用前需评估。组织可能要求管理员批准或 SSO；凭证必须在密钥管理/客户端安全输入中提供，不写入仓库、浏览器、截图或 URL。`X-MCP-Readonly` 只收窄工具，无法替代凭证权限，也不能让 Token 所有者获得其 GitHub 账号本来没有的仓库权限。
+Owner 或受支持的 Organization 成员可创建仅选中 `Ostarly/Design_Standard_Hub` 的 fine-grained PAT，并授予 **Contents: Read-only**（Metadata 按 GitHub 要求提供）。仓库已经公开，普通读取不需要仓库邀请，但 GitHub MCP 连接自身仍要完成登录认证。设计师写入需兼容的自身凭据与实际写权限；classic PAT 的 repo 范围较大，使用前需评估。组织可能要求管理员批准或 SSO；凭证必须在密钥管理/客户端安全输入中提供，不写入仓库、浏览器、截图或 URL。`X-MCP-Readonly` 只收窄工具，不能改变账号本身的仓库授权。
 
-仓库当前为私有仓库。个人仓库没有 Read 协作者：协作者本身具有写权限，独立只读角色需 Organization。打开公开 Dashboard 不会自动获得私有库访问权，只读 Token 也不能替代账号权限隔离。用户必须使用自己的 OAuth/PAT，不能共享 Owner Token。
+仓库当前为公开仓库。任何完成 GitHub MCP 登录的用户都可读取，无需被添加为协作者；设计师若要写入，仍需 Owner 授予仓库写权限。公开读取不等于获得写权限，用户必须使用自己的 OAuth/PAT，不能共享 Owner Token。
 
 以下为客户端无关的连接参数，外层配置需按宿主调整；`Authorization` 必须由宿主安全注入，并非可直接粘贴的 Token：
 
@@ -64,15 +64,15 @@ Token 从当前会话安全环境传递；固定验证过的镜像版本或 dige
 
 catalog 的 `variants[].path`、`preview.path` 均为仓库路径。每次调用固定同 SHA；若服务器提示回退默认分支则本次版本核对失败。不要把图片 blob SHA 传到 commit 参数。
 
-## 私有图片传输
+## 图片传输
 
-当前官方源码的 `get_file_contents` 对小于 1 MiB 的二进制文件返回带 MIME 和 blob 的 embedded resource，**并非保证返回顶层 ImageContent**；大文件可能只给资源链接和临时下载地址。不同远程版本和客户端行为还需实测。SVG 可能被识别为文本，所以线框示例用于 Dashboard，不用于证明多模态传输成功。
+仓库公开后，图片也可通过公开 raw 路径读取；GitHub MCP 连接仍要求登录认证。当前官方源码的 `get_file_contents` 对小于 1 MiB 的二进制文件返回带 MIME 和 blob 的 embedded resource，**并非保证返回顶层 ImageContent**；大文件可能只给资源链接。不同远程版本和客户端行为还需实测。SVG 可能被识别为文本，所以线框示例用于 Dashboard，不用于证明多模态传输成功。
 
 先用非敏感 `docs/public/references/access-canary.png` 验证：
 
 1. 在目标 Agent 客户端读取同 commit 的 PNG，确认它收到 `resource.blob` / 可解析图片资源，MIME 正确且能实际显示给视觉模型。只返回文字路径、链接或 base64 文本不算通过。
-2. 验证匿名不能读取私有 GitHub API 和 raw 路径。临时签名下载 URL 可能在短时间内具有持有即访问的能力，不能分享、记录在公开日志或作为永久索引。
-3. 若宿主不支持 embedded image，使用已有本地鉴权 clone，在相同 commit 建立独立 checkout，使用本地图像读取工具打开 PNG/WebP/JPEG；核对 catalog 图片 hash。不得为兼容而公开私有库或搭建自定义 MCP。
+2. 核对同 commit 的公开 raw 图片与 catalog 的 `preview.sha256` 一致；匿名网页或访问日志不得携带任何凭据。
+3. 若宿主不支持 embedded image，在相同 commit 读取公开原始文件，使用客户端图像工具打开 PNG/WebP/JPEG；核对 catalog 图片 hash。不得为兼容而回退到虚构图片或跳过实际解码。
 4. 真实图片的来源授权、GitHub 仓库权限和 Agent 模型服务的数据政策都需满足组织要求。Access 保护 Dashboard 不会自动改变 GitHub 或 Figma 权限。
 
 本项目未将任何 Token 注入前端；Dashboard 图片全部同源。

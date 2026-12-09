@@ -2,9 +2,9 @@
 
 ## 单一来源
 
-Markdown 和 `docs/public/references/` 是规范资产的唯一来源。`docs/catalog.json` 自动生成并提交；Dashboard 构建直接消费该文件，部署时复制为 `/catalog.json`，不在客户端请求 GitHub 私有 API。
+Markdown 和 `docs/public/references/` 是规范资产的唯一来源。`docs/catalog.json` 自动生成并提交；Dashboard 构建直接消费该文件，部署时复制为 `/catalog.json`。当前 GitHub 仓库公开，MCP 读取仍需完成客户端登录认证。
 
-新建 Variant 时复制模板，添加参考图。顶级方案和子页面使用相同字母，校验会检查配套 Variant 是否齐全。修改已发布语义时更新 Variant 版本与更新记录。修改顶层规范或库结构时同步更新 `hub.config.json`。
+新建 Variant 时复制模板，添加参考图。顶级方案和子页面使用相同字母，校验会检查配套 Variant 是否齐全。修改已发布语义时更新 Variant 版本与更新记录。修改设计规范或库结构时同步更新 `hub.config.json`。
 
 ```sh
 npm ci
@@ -13,10 +13,14 @@ npm run validate
 npm test
 npm run typecheck
 npm run build
-git diff -- docs/catalog.json docs/modules docs/standard
+git diff -- docs/catalog.json docs/modules docs/designs
 ```
 
 `npm run build` 不默默更新过期索引，而是失败提示先生成和审阅。相同输入得到完全相同的 catalog，没有每次变化的时间戳。结构校验检查字段、目录、唯一 ID、引用图片、审批字段及必需小节，不评价 App UI。
+
+## 设计规范与变体
+
+设计规范在 `docs/designs/<id>/index.md`，按来源包名或指定名称命名，可跨包复用；依模板记录九类完整参数、来源、版本和状态。catalog schemaVersion 为 2，`designStandards` 与 `variants` 分别检索，两者固定同一 commit。
 
 ## 规范编号
 
@@ -44,6 +48,6 @@ catalog 的 `contentRevision` 是规范、模板、指引、Skill 和参考图�
 
 ## 审阅与回滚
 
-只有有真实设计师确认记录的非示例资产才能设 published。Free 私有仓库的审批和分支保护能力可能受套餐限制，不能把人工流程当作已强制执行的系统控制。
+只有有真实设计师确认记录的非示例资产才能设 published。当前人工审批不等于已强制启用的分支保护；不能把文档流程当作平台层面的强制控制。
 
 经授权提交相关文件，复核差异不含 Token、个人路径和私密业务数据。回滚可在 Cloudflare 选择旧版本；确认旧版本也受 Access 保护，并让 Agent 改用回滚版本的 release SHA。

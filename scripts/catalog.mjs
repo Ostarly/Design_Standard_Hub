@@ -14,21 +14,33 @@ export function files(dir) {
   });
 }
 function requireThat(value, message) { if (!value) throw Error(message); }
+export const designSections = ['视觉主题与氛围', '色彩调色板与角色', '排版规则', '组件样式', '布局原则', '深度与层次', '设计守则', '响应式行为', 'AI 助手提示指南'];
 export function buildCatalog(base = root) {
   const config = JSON.parse(readFileSync(resolve(base, 'hub.config.json'), 'utf8'));
   requireThat(/^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/.test(config.repository), 'Invalid GitHub repository');
   const publicOrigin = new URL(config.publicOrigin);
   requireThat(publicOrigin.protocol === 'https:' && publicOrigin.origin === config.publicOrigin && !['localhost', '::1', '[::1]'].includes(publicOrigin.hostname) && !/^(?:\d{1,3}\.){3}\d{1,3}$/.test(publicOrigin.hostname) && !publicOrigin.hostname.endsWith('.localhost'), 'publicOrigin must be a public HTTPS origin');
   const paths = [
-    ...files(resolve(base, 'docs/standard')),
+    ...files(resolve(base, 'docs/designs')),
     ...files(resolve(base, 'docs/modules')),
     ...files(resolve(base, 'docs/templates')),
     ...files(resolve(base, 'docs/guides')),
     ...files(resolve(base, 'docs/public/references')),
     resolve(base, 'skills/design-system-extractor/SKILL.md'), resolve(base, 'hub.config.json')
   ].sort();
-  const modules = [], variants = [], ids = new Set(), codes = new Set();
-  for (const path of paths.filter(p => p.includes('/docs/modules/') && p.endsWith('.md'))) {
+  const modules = [], variants = [], designStandards = [], ids = new Set(), codes = new Set();
+  for (const path of paths.filter(p => p.includes('/docs/designs/') && p.endsWith('.md') && p !== resolve(base, 'docs/designs/index.md'))) {
+    const { data: d, content } = matter(readFileSync(path, 'utf8'));
+    const repoPath = relative(base, path).split('\\').join('/');
+    requireThat(d.kind === 'design-standard' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id) && repoPath === `docs/designs/${d.id}/index.md`, `Invalid design standard: ${repoPath}`);
+    requireThat(!ids.has(d.id), `Duplicate id: ${d.id}`); ids.add(d.id);
+    for (const key of ['name', 'summary', 'source']) requireThat(typeof d[key] === 'string' && d[key].trim(), `Missing ${key}: ${repoPath}`);
+    requireThat(/^\d+\.\d+\.\d+$/.test(d.version) && ['draft', 'published', 'deprecated'].includes(d.status), `Invalid design version/status: ${repoPath}`);
+    if (d.status === 'published') requireThat(d.review?.by && /^\d{4}-\d{2}-\d{2}$/.test(d.review?.date) && d.review?.evidence, `Published requires real designer approval: ${repoPath}`);
+    for (const section of [...designSections, '来源与待确认']) requireThat(new RegExp(`^## ${section}\\r?$`, 'm').test(content), `Missing design section ${section}: ${repoPath}`);
+    designStandards.push({ id: d.id, name: d.name, summary: d.summary, source: d.source, version: d.version, status: d.status, path: repoPath, url: `/designs/${d.id}/` });
+  }
+  for (const path of paths.filter(p => p.includes('/docs/modules/') && p.endsWith('.md') && p !== resolve(base, 'docs/modules/index.md'))) {
     const { data: d, content } = matter(readFileSync(path, 'utf8'));
     const repoPath = relative(base, path).split('\\').join('/');
     requireThat(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(d.id), `Invalid id: ${repoPath}`);
@@ -59,7 +71,7 @@ export function buildCatalog(base = root) {
       requireThat(!d.example && d.review?.by && /^\d{4}-\d{2}-\d{2}$/.test(d.review?.date) && d.review?.evidence, `Published requires real designer approval: ${repoPath}`);
     }
     for (const section of ['Applicable Scenarios', 'Page Structure', 'Enforce', 'Inherit', 'Adaptive', 'Business Preservation', 'Exceptions', 'References', 'Open Questions']) {
-      const translated = { Enforce: '固定规则', Inherit: '沿用原 App', Adaptive: '随屏幕调整' }[section];
+      const translated = { Enforce: '固定规则', Inherit: '视觉与业务来源', Adaptive: '随屏幕调整' }[section];
       requireThat(content.includes(`## ${section}\n`) || (translated && content.includes(`## ${translated}\n`)), `Missing section ${section}: ${repoPath}`);
     }
     requireThat(typeof d.preview === 'string' && /^\/references\/[a-z0-9/-]+\.(png|webp|jpe?g|svg)$/.test(d.preview), `Preview must be a local reference: ${repoPath}`);
@@ -98,7 +110,7 @@ export function buildCatalog(base = root) {
   }
   const digest = createHash('sha256');
   for (const path of paths) digest.update(relative(base, path)).update('\0').update(readFileSync(path)).update('\0');
-  return { schemaVersion: 1, libraryVersion: config.libraryVersion, repository: config.repository, contentRevision: digest.digest('hex'), modules, variants };
+  return { schemaVersion: 2, libraryVersion: config.libraryVersion, repository: config.repository, contentRevision: digest.digest('hex'), designStandards, modules, variants };
 }
 export const serialize = catalog => JSON.stringify(catalog, null, 2) + '\n';
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

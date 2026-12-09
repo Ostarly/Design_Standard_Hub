@@ -9,10 +9,7 @@ assert.equal(JSON.parse(readFileSync(`${dist}/release.json`)).contentRevision, c
 assert.equal(readFileSync(`${dist}/extractor.md`, 'utf8'), readFileSync(`${root}/skills/design-system-extractor/SKILL.md`, 'utf8'), 'Downloaded Skill differs from the maintained source');
 assert.equal(readFileSync(`${dist}/agent-setup.md`, 'utf8'), readFileSync(`${root}/docs/guides/agent-setup.md`, 'utf8'), 'Agent setup link differs from maintained instructions');
 assert.match(readFileSync(`${dist}/_headers`, 'utf8'), /^\/\*\.md\n[ \t]+Content-Type: text\/plain; charset=utf-8$/m, 'Raw Markdown needs explicit UTF-8 for browser display');
-const commonRules = readFileSync(`${dist}/standard/common-rules.html`, 'utf8');
-const candidateCount = [...commonRules.matchAll(/<h2 id="cr-\d{3}-/g)].length;
-assert.ok(candidateCount > 0 && commonRules.includes(`${candidateCount} 条候选`), 'Common-rule summary count is stale');
-assert.equal((commonRules.match(/class="rule-status"/g) || []).length, candidateCount, 'Every common-rule candidate needs a status');
+for (const standard of catalog.designStandards) assert.ok(readFileSync(`${dist}${standard.url}index.html`, 'utf8').includes(standard.name), `Missing design standard: ${standard.id}`);
 for (const v of catalog.variants) {
   assert.equal(hash(readFileSync(`${dist}${v.preview.url}`)), v.preview.sha256);
   const html = readFileSync(`${dist}${v.url}index.html`, 'utf8');

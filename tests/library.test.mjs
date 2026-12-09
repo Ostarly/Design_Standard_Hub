@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, cpSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { buildCatalog, serialize, root } from '../scripts/catalog.mjs';
+import { buildCatalog, serialize, root, designSections } from '../scripts/catalog.mjs';
 import { isAccessChallenge, fetchAuthorized, probe } from '../scripts/probe-access.mjs';
 
 function fixture(t) {
   const dir = mkdtempSync(resolve(tmpdir(), 'design-hub-test-'));
   t.after(() => rmSync(dir, { recursive: true }));
-  for (const path of ['docs/standard', 'docs/modules', 'docs/templates', 'docs/guides', 'docs/public/references', 'skills', 'hub.config.json']) {
+  for (const path of ['docs/designs', 'docs/modules', 'docs/templates', 'docs/guides', 'docs/public/references', 'skills', 'hub.config.json']) {
     mkdirSync(resolve(dir, path, '..'), { recursive: true });
     cpSync(resolve(root, path), resolve(dir, path), { recursive: true });
   }
@@ -75,12 +75,29 @@ test('directory, mode and required-section drift fails validation', t => {
 test('Chinese section names and existing English section names are both supported', t => {
   const dir = fixture(t);
   assert.doesNotThrow(() => buildCatalog(dir));
-  for (const [chinese, english] of [['固定规则', 'Enforce'], ['沿用原 App', 'Inherit'], ['随屏幕调整', 'Adaptive']]) {
+  for (const [chinese, english] of [['固定规则', 'Enforce'], ['视觉与业务来源', 'Inherit'], ['随屏幕调整', 'Adaptive']]) {
     edit(dir, variant, `## ${chinese}\n`, `## ${english}\n`);
   }
   assert.doesNotThrow(() => buildCatalog(dir));
   edit(dir, variant, '## Enforce\n', '## Missing rules\n');
   assert.throws(() => buildCatalog(dir), /Missing section Enforce/);
+});
+test('design standards index all nine parameter sections independently of variants', t => {
+  const dir = fixture(t);
+  assert.deepEqual(buildCatalog(dir).designStandards, []);
+  const path = 'docs/designs/test-language/index.md';
+  mkdirSync(resolve(dir, 'docs/designs/test-language'), { recursive: true });
+  writeFileSync(resolve(dir, path), `---\nkind: design-standard\nid: test-language\nname: Test language\nsummary: Fixture only\nsource: Test fixture\nversion: 0.1.0\nstatus: draft\n---\n# Test language\n\n${[...designSections, '来源与待确认'].map(section => `## ${section}\n待确认\n`).join('\n')}`);
+  const a = buildCatalog(dir);
+  assert.equal(a.schemaVersion, 2);
+  assert.equal(a.designStandards[0].url, '/designs/test-language/');
+  assert.equal(a.designStandards[0].path, path);
+  assert.deepEqual(a.variants.map(v => v.code), ['O1-A', 'O2-A', 'O3-A']);
+  edit(dir, path, '## 色彩调色板与角色', '## Unknown');
+  assert.throws(() => buildCatalog(dir), /Missing design section 色彩/);
+  edit(dir, path, '## Unknown', '## 色彩调色板与角色');
+  edit(dir, path, 'status: draft', 'status: published');
+  assert.throws(() => buildCatalog(dir), /real designer approval/);
 });
 test('three imported onboarding references are catalogued without a fabricated parent flow', () => {
   const { variants } = buildCatalog();
@@ -94,7 +111,7 @@ test('standard codes resolve uniquely and stay stable across names, versions and
   ]);
   const dir = fixture(t);
   edit(dir, variant, '欢迎与认证', '新版欢迎');
-  edit(dir, variant, 'version: 0.3.2', 'version: 0.3.3');
+  edit(dir, variant, 'version: 0.4.0', 'version: 0.4.1');
   const b = resolve(dir, 'docs/modules/onboarding/login/variant-b/index.md');
   mkdirSync(resolve(b, '..'), { recursive: true });
   writeFileSync(b, readFileSync(resolve(dir, variant), 'utf8').replace('id: onboarding-login-variant-a', 'id: onboarding-login-variant-b').replace('variant: A', 'variant: B'));

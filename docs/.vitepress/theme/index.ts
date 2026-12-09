@@ -4,6 +4,7 @@ import VariantGallery from './components/VariantGallery.vue';
 import ReferenceViewer from './components/ReferenceViewer.vue';
 import VariantMeta from './components/VariantMeta.vue';
 import Dashboard from './components/Dashboard.vue';
+import DesignLibrary from './components/DesignLibrary.vue';
 import ImportInstructionsShare from './components/ImportInstructionsShare.vue';
 import AgentSetupShare from './components/AgentSetupShare.vue';
 import './style.css';
@@ -15,6 +16,7 @@ export default {
     app.component('ReferenceViewer', ReferenceViewer);
     app.component('VariantMeta', VariantMeta);
     app.component('Dashboard', Dashboard);
+    app.component('DesignLibrary', DesignLibrary);
     app.component('ImportInstructionsShare', ImportInstructionsShare);
     app.component('AgentSetupShare', AgentSetupShare);
   }
