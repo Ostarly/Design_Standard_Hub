@@ -2,7 +2,7 @@
 
 跨 App 的设计规范中心：选择可跨包复用的设计规范，再组合模块变体；应用选定视觉语言，保留目标 App 业务功能。输入已开发 App 截图，经只读 GitHub MCP 获取规范，由现有 Figma MCP 输出可编辑设计稿；不修改 App 代码。
 
-技术：VitePress / Vue 3 / TypeScript；公开 GitHub 仓库；Cloudflare Workers Static Assets Free。**v0.3.0 收录 Onboarding 登录页 A、名称页 A 和照片页 A 的用户参考图与提取草稿。生成的示例已移除；用户已授权本次将三张参考图和规范部署至公开 PoC，均保持 draft。Access 尚未开通。**
+技术：VitePress / Vue 3 / TypeScript；公开 GitHub 仓库；Cloudflare Workers Static Assets Free。Onboarding 登录页 A、名称页 A、照片页 A 与 Flicker Design System 1.0 已在本地收录，全部保持 draft。生成示例已移除；公开 PoC 上的内容以对应线上版本为准，Access 尚未开通。
 
 请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。网页正文和可下载的 Extractor Skill 共用 `skills/design-system-extractor/SKILL.md`，只维护一套执行规则。
 
@@ -38,7 +38,7 @@ npm run preview
 
 | 路径 | 用途 |
 | --- | --- |
-| `docs/designs/` | 可跨包复用的设计规范，详情完整展示九类参数；目前尚未导入完整规范 |
+| `docs/designs/` | 可跨包复用的设计规范，详情完整展示九类参数；当前含 Flicker draft |
 | `docs/modules/` | 顶级方案、子模块及其 Markdown 规范，子模块跟随顶级 Variant 的字母 |
 | `docs/public/references/` | 同源参考图、非敏感 PNG canary |
 | `docs/templates/` | 设计规范与 Variant 模板、发布字段 |
@@ -71,10 +71,10 @@ npm run preview
 
 ## 当前交付与验证
 
-本地 v0.4.0：16 项测试、索引校验、类型检查和生产构建通过，新增编号搜索及显示的四宽度浏览器回归通过；该版本按本次授权进入提交与部署流程，最终上线状态以线上 release.json 及发布验收为准。历史 v0.3.0：2026-12-08 本地及公开 PoC 的 375 / 768 / 1024 / 1440px 浏览器套件通过，覆盖三个 Variant、搜索筛选、原图解码、详情和图片放大，页面运行错误为 0。线上 release、catalog、参考图指纹及 Skill 下载与仓库一致。首版官方 GitHub MCP 曾按同一 SHA 读取私有 catalog 与 PNG，并完成本地图像解码；本次未复测该连接。具体结果见 [验证记录](docs/guides/test-results.md)。
+截至 v0.5.0：17 项测试、索引校验、类型检查和生产构建通过；本地四宽度浏览器回归曾在上一版通过。2026-12-09 导入 Flicker Design System 1.0：源稿转录、目录、原图指纹及 1440 / 375px 规范页与详情页检查已验证；本次已推送 `main` 与 `demo`，自动部署已触发，线上版本以 release.json 回读为准。历史 v0.3.0 的公开 PoC 回归及首版 GitHub MCP 读取记录见[验证记录](docs/guides/test-results.md)，本次未复测这些连接。
 
 公开地址用于 PoC 演示，预览路由关闭。Access 尚未开通或线上验证；当前仓库公开，未经公开发布授权的未来资产不得提交。Figma 端到端验证仍待目标客户端及测试文件。 [公开 PoC](https://design-standard-hub.standard-demo.workers.dev/)
 
 ## v0.5.0 本地改版
 
-设计规范、模块 & 模块变体两个独立入口。旧全局 Design Standard 和共性候选移除；大模块默认折叠。规范展示九类完整参数，按来源包命名但可跨包使用。目前完整规范为 0 套，三份变体保持 draft，不从截图虚构视觉参数。新组合流程见 UI Agent Instructions。尚未提交、推送或部署。
+设计规范、模块 & 模块变体两个独立入口。旧全局 Design Standard 和共性候选移除；大模块默认折叠。规范按来源命名、可跨包使用，展示九类完整参数。Flicker 与三份 Onboarding 变体均为 draft。Flicker 已随 `main` 与 `demo` 提交；线上自动部署待回读，尚未组合到 Figma 做端到端验证。

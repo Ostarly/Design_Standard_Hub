@@ -7,4 +7,5 @@ export interface DesignStandard {
   status: 'draft' | 'published' | 'deprecated';
   path: string;
   url: string;
+  preview: { path: string; url: string; sha256: string };
 }

@@ -1,5 +1,13 @@
 # 验证记录
 
+## 2026-12-09：Flicker 规范导入（本地）
+
+- 从 Ardot 文本图层转录 Flicker Design System 1.0 九类参数；同一画板截图的像素内容与导入预览一致。规范保持 `draft`，没有伪造审核信息。
+- 记录源稿中页面边距与按钮边距、颜色透明度、字体声明之间的差异，并将未定义的响应式断点等内容列为待确认。
+- `npm run catalog && npm run validate && npm test && npm run typecheck && npm run build` 通过；17 项测试包含九类章节、预览图、status、核心色值、字体和源稿冲突记录。
+- 本地 VitePress 浏览器检查：1440px 设计规范列表显示 1 张 Flicker 卡片；详情页显示全部九类标题与来源、7 张参数表；长图实际解码为 1688 × 9410；375px 与 1440px 均无横向溢出，页面运行异常为 0。截图在忽略的 `work/qa/flicker-*.png`。
+- 本次只验证规范页面与预览，不代表已组合到 Figma 或修改 App。已推送至 `main` 与 `demo`；线上自动部署状态以 `/release.json` 回读为准。
+
 ## v0.5.0：设计规范与模块变体组合（本地）
 
 - 已移除全局 Design Standard 和共性候选；首页两个入口为设计规范、模块 & 模块变体。catalog schemaVersion 为 2，新增独立 `designStandards`，完整规范为 0 套，三份页面变体仍是 draft。

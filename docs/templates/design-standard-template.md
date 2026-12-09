@@ -11,10 +11,11 @@ summary: 这套视觉语言的特点与适用边界
 source: 实际来源及授权说明
 version: 0.1.0
 status: draft
+preview: /references/source-name/reference.png
 ---
 ```
 
-以下九类标题必须保留；参数直接写在正文，网页可完整阅读。每项记录值、单位、语义角色、使用条件、来源及确认状态。
+`preview` 指向 `docs/public/references/<id>/` 下不超过 1 MiB、获授权使用的本地原图。以下九类标题必须保留；参数直接写在正文，网页可完整阅读。每项记录值、单位、语义角色、使用条件、来源及确认状态。
 
 ```markdown
 # 规范名称
