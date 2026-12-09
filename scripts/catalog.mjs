@@ -38,7 +38,13 @@ export function buildCatalog(base = root) {
     requireThat(/^\d+\.\d+\.\d+$/.test(d.version) && ['draft', 'published', 'deprecated'].includes(d.status), `Invalid design version/status: ${repoPath}`);
     if (d.status === 'published') requireThat(d.review?.by && /^\d{4}-\d{2}-\d{2}$/.test(d.review?.date) && d.review?.evidence, `Published requires real designer approval: ${repoPath}`);
     for (const section of [...designSections, '来源与待确认']) requireThat(new RegExp(`^## ${section}\\r?$`, 'm').test(content), `Missing design section ${section}: ${repoPath}`);
-    designStandards.push({ id: d.id, name: d.name, summary: d.summary, source: d.source, version: d.version, status: d.status, path: repoPath, url: `/designs/${d.id}/` });
+    requireThat(typeof d.preview === 'string' && /^\/references\/[a-z0-9/-]+\.(png|webp|jpe?g|svg)$/.test(d.preview), `Design preview must be a local reference: ${repoPath}`);
+    const imagePath = 'docs/public' + d.preview, absoluteImage = resolve(base, imagePath);
+    requireThat(existsSync(absoluteImage) && !lstatSync(absoluteImage).isSymbolicLink(), `Missing/unsafe design preview: ${imagePath}`);
+    const bytes = readFileSync(absoluteImage);
+    requireThat(bytes.length <= 1024 * 1024, `Design preview must not exceed 1 MiB: ${imagePath}`);
+    if (d.preview.endsWith('.svg')) requireThat(!/<(?:script|foreignObject)|\bon\w+\s*=|(?:href|src)\s*=|url\s*\(/i.test(bytes.toString()), `Active or remote SVG rejected: ${imagePath}`);
+    designStandards.push({ id: d.id, name: d.name, summary: d.summary, source: d.source, version: d.version, status: d.status, path: repoPath, url: `/designs/${d.id}/`, preview: { path: imagePath, url: d.preview, sha256: hash(bytes) } });
   }
   for (const path of paths.filter(p => p.includes('/docs/modules/') && p.endsWith('.md') && p !== resolve(base, 'docs/modules/index.md'))) {
     const { data: d, content } = matter(readFileSync(path, 'utf8'));

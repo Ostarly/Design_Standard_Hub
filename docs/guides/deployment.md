@@ -2,6 +2,8 @@
 
 当前采用公开 GitHub 仓库 + Workers Static Assets Free 的公开 PoC。`main` 保留 `workers_dev: false`、`preview_urls: false`；现有生产分支 `demo` 使用 `workers_dev: true`、`preview_urls: false`。没有数据库、自建 MCP 或自写鉴权 Worker。
 
+用户指定本项目后续提交默认同步到 `main` 与 `demo`。`demo` 只接收当次获准公开的非敏感内容，保留公开路由配置；推送后需核对 Workers Builds 与线上 `/release.json`，不能仅凭 push 成功声称已部署。
+
 ## 当前公开 PoC 发布
 
 用户已于 2026-12-08 明确要求提交、推送并部署当前版本，授权范围为登录页 A、名称页 A、照片页 A 的参考图、提取草稿及配套规范库更新。公开站可匿名访问，这次授权不覆盖以后新增的私有素材，也不代表 draft 已成为设计师批准的 published 规范。

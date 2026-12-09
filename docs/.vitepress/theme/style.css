@@ -678,11 +678,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible {
 
 .entry-grid,.design-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin:32px 0; }
 .entry-card,.design-card { display:block; padding:30px; border:1px solid var(--vp-c-divider); border-radius:8px; color:var(--vp-c-text-1)!important; text-decoration:none!important; }
+.design-card { padding:0; overflow:hidden; }
+.design-card-content { padding:24px 28px 26px; }
+.design-card-cover { height:190px; overflow:hidden; background:#161316; }
+.design-card-cover img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .35s ease; }
+.design-card:hover .design-card-cover img { transform:scale(1.015); }
+.design-card h3 { margin:18px 0 10px; font-size:24px; line-height:1.4; }
 .entry-card { border-top:3px solid var(--vp-c-brand-1); }
 .entry-card:hover,.design-card:hover { background:var(--vp-c-bg-soft); }
 .entry-card h2 { display:flex; justify-content:space-between; margin:24px 0 14px; font-size:26px; line-height:1.4; font-weight:650; }
 .entry-card p,.design-card p { color:var(--vp-c-text-2); line-height:1.8; font-size:14px; }
 .entry-count { display:block; margin-top:28px; font:12px var(--vp-font-family-mono); color:var(--vp-c-brand-1); }
+.design-reference-cover { display:block; position:relative; height:520px; margin:28px 0 40px; overflow:hidden; border:1px solid var(--vp-c-divider); border-radius:8px; background:#161316; }
+.design-reference-cover img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+.design-reference-cover span { position:absolute; right:16px; bottom:16px; padding:9px 12px; border-radius:4px; background:#161316d9; color:#fff6f0; font-size:12px; }
 .design-empty { margin:28px 0; }
 .module-library-page { padding-inline:0; }
 .module-library-page h1 { font-size:clamp(28px,4vw,40px); line-height:1.3; margin:12px 0; font-weight:650; }
@@ -701,6 +710,10 @@ summary:focus-visible { outline:3px solid var(--vp-c-brand-1); outline-offset:-4
 @media(max-width:600px) {
   .entry-grid,.design-grid { grid-template-columns:1fr; gap:16px; }
   .entry-card,.design-card { padding:24px; }
+  .design-card { padding:0; }
+  .design-card-cover { height:155px; }
+  .design-card-content { padding:20px; }
+  .design-reference-cover { height:320px; }
   .module-disclosure summary { padding:18px; gap:12px; align-items:flex-start; }
   .module-disclosure summary small { font-size:12px; }
   .module-disclosure>.variant-grid { padding:0 16px 16px; }

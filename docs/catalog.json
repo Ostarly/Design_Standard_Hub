@@ -2,8 +2,24 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "1adc9f37c8ff405e7180fcd96b0500c237933a65c3ef48828ba520404adf3803",
-  "designStandards": [],
+  "contentRevision": "c8dd3ed01323fb193f3d65f24e5dfc145bb12dff02413dc42182d6edad46a09f",
+  "designStandards": [
+    {
+      "id": "flicker",
+      "name": "Flicker",
+      "summary": "以电影感深色画布、克制暖色强调、编辑式排版和精确节奏构成的社交产品视觉语言。",
+      "source": "Ardot 可编辑源文件 Flicker · Design System 1.0（节点 1:24），由用户于 2026-12-09 提供；配套原始长图见下方。",
+      "version": "1.0.0",
+      "status": "draft",
+      "path": "docs/designs/flicker/index.md",
+      "url": "/designs/flicker/",
+      "preview": {
+        "path": "docs/public/references/flicker-design-system/reference.png",
+        "url": "/references/flicker-design-system/reference.png",
+        "sha256": "b2cb49bf1afa99d95531fb12bdb7b3ad3b463a491a6e3a95904f72e01556e328"
+      }
+    }
+  ],
   "modules": [
     {
       "id": "onboarding",
