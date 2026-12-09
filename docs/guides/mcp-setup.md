@@ -6,7 +6,7 @@
 
 请从[MCP 接入与权限](/guides/access-control)复制完整指引。首次只验证连接和正文读取；以下为图片、版本与写连接的技术补充。网站不可达不阻塞 MCP 认证验证，后续可使用明确锁定的仓库 SHA 并说明未核对 Dashboard。
 
-Codex 远程配置采用用户自己的 PAT 环境变量，完整 TOML 见[本地接入指引](/guides/agent-setup)。不默认运行 GitHub OAuth，不混用其他客户端的 transport 字段。依据：`github/github-mcp-server/docs/installation-guides/install-codex.md`（2026-12-09 核对）。
+Codex 远程配置通过环境变量提供本人凭据：优先在用户同意后复用已核验账号的 `gh` Token，没有可用凭据时再创建 PAT。完整 TOML 见[本地接入指引](/guides/agent-setup)。不默认运行 GitHub OAuth，不混用其他客户端的 transport 字段。依据：`github/github-mcp-server/docs/installation-guides/install-codex.md`（2026-12-09 核对）。
 
 ## 官方只读 GitHub MCP
 

@@ -26,7 +26,7 @@
 
 ### Codex
 
-按 GitHub 官方 Codex 远程安装指引，默认使用用户自己的 PAT。不要仅因 Codex 支持 OAuth 就运行 GitHub OAuth 登录。
+Codex 远程连接需要可用的 Bearer 凭据。先复用已有 MCP；否则优先提供复用本人 `gh` 凭据的选项，无需一律新建 fine-grained PAT。不要仅因 Codex 支持 OAuth 就运行 GitHub OAuth 登录。
 
 在当前宿主实际使用的 `config.toml` 中新增下列条目；保留其他配置。若同名服务已存在，先复用或检查差异，不覆盖。桌面客户端与 PATH 中 CLI 版本可能不同，优先通过当前客户端的 MCP 设置编辑；需要 CLI 时只核对当前宿主使用的版本及 `mcp add --help`，不轮流试多个可执行文件。
 
@@ -43,7 +43,16 @@ X-MCP-Tools = "get_file_contents"
 
 这是 Codex 的 TOML 格式，不添加其他客户端的 `type` 或 `transport` 字段。`enabled_tools` 是客户端允许列表，Header 进一步收窄服务端工具。配置保存不等于认证成功。
 
-用户在本机安全机制中提供 `GITHUB_MCP_TOKEN`，且**启动当前 Codex 的进程必须能读到它**。在另一个终端里 export 或创建 `.env` 不代表已运行的桌面应用会继承。Token 不贴聊天、不写入仓库；不要自动读取 `gh` 或其他账号的凭据来填充。环境未就绪时，明确停在“等待本地凭据”，由用户完成后重启客户端再验证。
+### 优先复用本人 gh 凭据
+
+1. 如果 `gh` 已安装，先用 `gh api --hostname github.com user --jq .login` 核对当前有效账号，仅显示登录名；不要运行会显示 Token 的命令。账号与 GitHub App 身份分别核验，不能默认一致。
+2. 询问用户是否复用这个账号的 `gh` 凭据；用户已明确指定复用时直接执行，不再要求创建 PAT。存在多个账号或账号不符时，让用户指定目标账号，不自行借用其他账号或共享 Owner 凭据。
+3. 获准后，通过 `gh auth token --hostname github.com` 获取凭据，**输出仅在本地进程中捕获到 `GITHUB_MCP_TOKEN`，禁止作为单独工具输出显示**。多账号时使用已确认的 `--user`；若存在 `GH_TOKEN` / `GITHUB_TOKEN` 环境覆盖，先核对实际有效身份，不根据账户标签推断。关闭命令追踪，不输出环境、Token、凭据文件或包含真实 Token 的启动参数。获取失败或为空时停止启动并说明原因，不自动改用另一个账号。
+4. 先确认用户实际使用的应用及启动方式，再让新进程继承该环境变量；不要固定使用 `/Applications/ChatGPT.app` 或猜测 Codex 可执行文件路径。如需退出客户端，让用户保存并退出；不要替用户强制退出正在工作的应用。在同一终端启动经核实的应用后，可清除该终端的变量；MCP 仍需实际读取正文验证认证成功。
+
+**启动当前宿主的进程必须能读到 `GITHUB_MCP_TOKEN`**。另一个终端 export、创建 `.env` 或只刷新网页，不代表已运行的桌面应用会继承。没有可靠启动方式时报告这一步的缺口，不把“已有 gh 登录”视为 MCP 已认证。
+
+只有没有可用 `gh` 登录、用户不愿复用、或该凭据经实际 MCP 调用证实不兼容时，再引导通过本机安全输入提供本人 PAT。先排查网络、宿主环境继承与具体认证错误，不把超时直接归因于 Token 无效。Token 不贴聊天、不写入配置正文或仓库。
 
 ### 其他客户端
 
@@ -56,7 +65,9 @@ X-MCP-Tools = "get_file_contents"
 
 宿主配置方式不明时，只查该宿主的一份官方安装说明。文档不可达或配置报错时，报告具体错误和缺少的一步；不要循环搜索、重复注册、切换宿主或安装 Docker。首次连通不需要 Docker、额外服务或付费订阅。
 
-### PAT 权限
+### 需要新建 PAT 时的权限
+
+复用 `gh` Token 不改变它原本的权限；MCP 只读 Header 和工具限制仅限制本连接，不会缩小凭据本身的权限范围。若用户希望独立、可单独撤销的更小权限凭据，可选择新建 fine-grained PAT。
 
 每人使用自己的凭据。仓库公开，普通读者无需被邀请；可创建 fine-grained PAT 的 Public repositories 只读访问凭据。Owner 需要限定仓库时可只选择本仓库，Contents 为 Read-only、Metadata 按 GitHub 默认。不要让普通用户去选择不属于自己的资源 Owner，也不要默认要求 classic PAT 的 `repo` 大权限。组织账号的审批和限制以 GitHub 实际提示为准。
 
@@ -75,10 +86,12 @@ X-MCP-Tools = "get_file_contents"
 ## 完成时只报告
 
 - 角色：用户选择的使用角色、实际权限是否验证、是否仍需 Owner 授权。
-- 连接：已复用 / 已配置待重启 / 等待本地凭据 / 失败原因。
+- 连接：已复用 / 已配置待重启 / 等待本地凭据 / 失败原因；凭据来自获准复用的本人 gh 或单独 PAT，不展示凭据值。
 - 正文：读取通道、是否成功、编号、版本、完整 commit。
 - 后续：网站版本、图片、Figma 哪些尚未验证。
 
 使用示例：“把上传的图片应用 Flicker + O1-A，输出可编辑 Figma 设计稿。”导入材料则按同 SHA 的 `skills/design-system-extractor/SKILL.md` 区分设计规范与模块规范。
+
+凭据获取依据：`gh auth token` 官方手册（`https://cli.github.com/manual/gh_auth_token`）。
 
 官方依据：GitHub 的 Codex 安装说明：`github/github-mcp-server/docs/installation-guides/install-codex.md`、[Codex MCP 配置](https://developers.openai.com/codex/mcp/)。2026-12-09 核对；宿主不兼容时报告具体字段错误，不猜配置。
