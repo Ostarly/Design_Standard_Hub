@@ -1,13 +1,13 @@
 # 验证记录
 
-## 2026-12-10：两类规范导入 Skill（本地）
+## 2026-12-10：两类规范导入 Skill
 
 - 新增设计规范与模块变体两份专用 Skill，统一入口保留共同规则；现有设计规范与三份 Variant 的参数、状态未改动。
 - `npm run catalog && npm run validate && npm test && npm run typecheck && npm run build` 通过，19 项测试覆盖 catalog 的 Skill 发现路径、源文哈希、共同规则修订影响及无效 Skill 元数据拒绝。构建检查三份 Skill 下载与维护源文一致，并核对发布 catalog 与内容指纹。
 - `HUB_TEST_ORIGIN=http://127.0.0.1:4174 npm run test:browser` 通过：375 / 768 / 1024 / 1440px 首页与模块列表、展开与键盘、筛选与编号、参考图解码、详情、图片弹窗焦点与 Escape、全文搜索、完整接入指引复制与失败回退均正常。两份新导入指南在 375 / 1440px 无横向溢出，下载正文与 Skill 源文逐字一致；本站运行异常与扩展异常均为 0。
 - 首次浏览器运行因旧预览服务引用的 JavaScript 文件返回 404，未完成交互挂载；重启该预览服务后完整套件通过。没有放宽页面就绪条件或忽略异常。
 - Python Skill 校验器因缺少 PyYAML 未运行成功；使用项目已有的 Markdown/YAML 解析器检查三份 Skill 的 frontmatter、命名、描述长度与未完成占位符，均通过。
-- 本轮未提交、推送或部署。测试证明本地发现路径、页面与下载一致，不代表外部 GitHub MCP 客户端已读取新 Skill；新资料导入效果与 Figma 应用未做端到端验收。
+- 已同步 `main` 与 `demo`，Cloudflare 自动部署后线上 `/release.json`、`/catalog.json` 和两份 Skill 下载均与部署提交一致。测试证明页面与下载一致，不代表外部 GitHub MCP 客户端已读取新 Skill；新资料导入效果与 Figma 应用未做端到端验收。
 
 ## 2026-12-09：Flicker 规范导入（本地）
 
