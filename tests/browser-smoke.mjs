@@ -149,11 +149,12 @@ try {
   results.push({ onboarding: 'Three real references render; parent flow, name entry and photo step inconsistencies remain explicit' });
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
-  await wait('!!document.querySelector(".design-empty")');
+  await wait('!!document.querySelector(".design-card")');
+  assert.equal(await evaluate('document.querySelectorAll(".design-card").length'), 1);
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("AI 助手提示指南")'));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await screenshot('work/qa/designs-375.png');
-  results.push({ designStandards: 'Empty state and all nine parameter categories are visible; no fabricated standards' });
+  results.push({ designStandards: 'Flicker and all nine parameter categories are visible' });
   await navigate('/guides/access-control');
   await wait('!!document.querySelector(".agent-setup-share button")');
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'MCP access guide overflows at 375px');
@@ -177,7 +178,7 @@ try {
   await wait('!!document.querySelector(".agent-setup-share")');
   await screenshot('work/qa/access-control-1440.png');
   await navigate('/designs/');
-  await wait('!!document.querySelector(".design-empty")');
+  await wait('!!document.querySelector(".design-card")');
   await screenshot('work/qa/designs-1440.png');
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/');
@@ -206,6 +207,20 @@ try {
       assert.equal(await evaluate('document.querySelector(".import-instructions-share a")?.href'), new URL('/guides/import-instructions', publicOrigin).href);
     }
   }
+  for (const skill of JSON.parse(readFileSync('docs/catalog.json', 'utf8')).importSkills) {
+    await navigate(skill.url);
+    await wait('!!document.querySelector(".vp-doc a[download]")');
+    assert.equal(await evaluate('document.querySelector(".vp-doc a[download]").pathname'), skill.download);
+    const body = await evaluate('document.querySelector(".vp-doc").textContent');
+    assert.ok(body.includes('先读取共同规则与模板') && body.includes('交付前自查'));
+    if (skill.id === 'import-module-variant') assert.ok(await evaluate('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则")'));
+    assert.equal(await (await fetch(new URL(skill.download, site))).text(), readFileSync(skill.path, 'utf8'));
+    for (const width of [375, 1440]) {
+      await call('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 600 });
+      assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `Import Skill overflows at ${width}`);
+    }
+  }
+  results.push({ importSkills: 'Both dedicated Skill guides render at 375/1440px without overflow; downloads equal maintained sources' });
   await evaluate('document.querySelector(".VPNavBarSearch button").click()');
   await wait('!!document.querySelector(".VPLocalSearchBox input")');
   await input('.VPLocalSearchBox input', 'O1-A');

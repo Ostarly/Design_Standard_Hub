@@ -6,7 +6,7 @@
 
 Module `code` 按[规范编号规则](/guides/contribution#规范编号)分配并保持稳定，如 Onboarding 为 `O`、登录页为 `O1`。Variant 的 `code` 由 catalog 自动生成，不在 Variant frontmatter 重复维护；标题写完整编号（如 `O1-A`），与名称并列。
 
-`Page Structure` 按[规范导入 Instructions](/guides/import-instructions#每份-variant-必须交代的五项布局信息)逐项填写。缺少证据时保留条目，并标明待确认。
+按[模块与模块变体导入 Skill](/guides/import-module-variant)处理编号、来源与业务。`Page Structure` 按[五项布局信息](/guides/import-module-variant#每份-variant-必须交代的五项布局信息)逐项填写。缺少证据时保留条目，并标明待确认。
 
 
 ```yaml
@@ -57,7 +57,7 @@ preview: /references/chat-variant-a/preview.png
 视觉采用本次选定的设计规范，页面布局采用本 Variant；保留目标 App 业务功能与必要信息。未选规范时先澄清，明确仅调布局时可沿用原 App。冲突参数交由设计师确认。
 
 ## 随屏幕调整
-按[自适应布局必填规则](/guides/import-instructions#自适应布局必填规则)填写：
+按[自适应布局必填规则](/guides/import-module-variant#自适应布局必填规则)填写：
 
 - 坐标与安全区域：本页以完整画布还是安全区内可用宽高为基准；方向或系统遮挡后如何重算。
 - 尺寸与间距类型：哪些固定、哪些用比例或弹性值，以及比例分母和间距边缘。

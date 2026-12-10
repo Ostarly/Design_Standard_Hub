@@ -26,8 +26,18 @@ export function buildCatalog(base = root) {
     ...files(resolve(base, 'docs/templates')),
     ...files(resolve(base, 'docs/guides')),
     ...files(resolve(base, 'docs/public/references')),
-    resolve(base, 'skills/design-system-extractor/SKILL.md'), resolve(base, 'hub.config.json')
+    ...files(resolve(base, 'skills')), resolve(base, 'hub.config.json')
   ].sort();
+  const importSkills = [
+    { id: 'import-design-standard', name: '设计规范导入', template: 'docs/templates/design-standard-template.md' },
+    { id: 'import-module-variant', name: '模块与模块变体导入', template: 'docs/templates/variant-template.md' }
+  ].map(skill => {
+    const path = `skills/${skill.id}/SKILL.md`;
+    const bytes = readFileSync(resolve(base, path));
+    const { data, content } = matter(bytes.toString('utf8'));
+    requireThat(data.name === skill.id && typeof data.description === 'string' && data.description.trim() && content.trim(), `Invalid import Skill: ${path}`);
+    return { ...skill, path, sharedRules: 'skills/design-system-extractor/SKILL.md', url: `/guides/${skill.id}`, download: `/${skill.id}.md`, sha256: hash(bytes) };
+  });
   const modules = [], variants = [], designStandards = [], ids = new Set(), codes = new Set();
   for (const path of paths.filter(p => p.includes('/docs/designs/') && p.endsWith('.md') && p !== resolve(base, 'docs/designs/index.md'))) {
     const { data: d, content } = matter(readFileSync(path, 'utf8'));
@@ -116,7 +126,7 @@ export function buildCatalog(base = root) {
   }
   const digest = createHash('sha256');
   for (const path of paths) digest.update(relative(base, path)).update('\0').update(readFileSync(path)).update('\0');
-  return { schemaVersion: 2, libraryVersion: config.libraryVersion, repository: config.repository, contentRevision: digest.digest('hex'), designStandards, modules, variants };
+  return { schemaVersion: 2, libraryVersion: config.libraryVersion, repository: config.repository, contentRevision: digest.digest('hex'), importSkills, designStandards, modules, variants };
 }
 export const serialize = catalog => JSON.stringify(catalog, null, 2) + '\n';
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

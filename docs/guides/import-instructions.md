@@ -1,11 +1,13 @@
 # 规范导入
 
-把本页链接和设计材料发给 Agent，按同一套流程整理、新增或修订规范草稿。
+把本页链接和设计材料发给 Agent，由统一入口选择两类专用 Skill；已经接入 GitHub MCP 的 Agent 可直接从 catalog 加载。
 
 <ImportInstructionsShare />
 
-网页正文直接引用仓库 `skills/design-system-extractor/SKILL.md`。支持 Skill 的客户端可<a href="/extractor.md" download>下载同一份 Skill</a>并按客户端要求加载；具备网页读取能力的 Agent 可以直接阅读本页。读取文件或网页不会自动安装 Skill，也不会授予仓库权限。
+网页与下载文件直接来自仓库的 Skill 源文，不维护另一套说明。可<a href="/extractor.md" download>下载统一入口与共用规则</a>；专用流程分别见[设计规范导入](/guides/import-design-standard)和[模块与模块变体导入](/guides/import-module-variant)。读取文件或网页不会自动安装 Skill，也不会授予仓库权限。
 
-配套资源包括 [Variant 模板](/templates/variant-template)、[MCP 接入与权限](/guides/access-control)和[贡献与版本](/guides/contribution)。需要用已有规范改设计时，使用 [UI Agent 工作流](/guides/ui-agent)。
+配套资源包括[设计规范模板](/templates/design-standard-template)、[Variant 模板](/templates/variant-template)和[MCP 接入与权限](/guides/access-control)。需要用已有规范改设计时，使用 [UI Agent 工作流](/guides/ui-agent)。
+
+给已连接的 Agent 的要求可以直接写：“按 Hub 的设计规范导入 Skill，把这份资料导入为〈规范名称〉，先交付草稿。”或者：“按模块与模块变体导入 Skill，将这张参考图整理为〈模块名〉的 Variant A。”没有写权限也可完成提取；写回、提交和发布按本次授权执行。
 
 <!--@include: ../../skills/design-system-extractor/SKILL.md{8,}-->

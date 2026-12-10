@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, cpSync, readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { buildCatalog, serialize, root, designSections } from '../scripts/catalog.mjs';
+import { buildCatalog, serialize, root, designSections, hash } from '../scripts/catalog.mjs';
 import { isAccessChallenge, fetchAuthorized, probe } from '../scripts/probe-access.mjs';
 
 function fixture(t) {
@@ -43,6 +43,33 @@ test('source edits change content revision and generated index', t => {
   const after = buildCatalog(dir);
   assert.notEqual(before.contentRevision, after.contentRevision);
   assert.notEqual(serialize(before), serialize(after));
+});
+test('MCP import Skill discovery resolves complete resources and tracks Skill and shared-rule revisions', t => {
+  const dir = fixture(t), before = buildCatalog(dir);
+  assert.deepEqual(before.importSkills.map(skill => skill.id), ['import-design-standard', 'import-module-variant']);
+  for (const skill of before.importSkills) {
+    for (const path of [skill.path, skill.sharedRules, skill.template]) assert.ok(readFileSync(resolve(dir, path)).length > 0);
+    assert.equal(hash(readFileSync(resolve(dir, skill.path))), skill.sha256);
+    assert.equal(skill.download, `/${skill.id}.md`);
+    assert.ok(readFileSync(resolve(dir, `docs${skill.url}.md`), 'utf8').includes(skill.path));
+  }
+  const skill = before.importSkills[0];
+  writeFileSync(resolve(dir, skill.path), readFileSync(resolve(dir, skill.path), 'utf8') + '\n修订证据说明。\n');
+  const after = buildCatalog(dir);
+  assert.notEqual(before.contentRevision, after.contentRevision);
+  assert.notEqual(skill.sha256, after.importSkills[0].sha256);
+  writeFileSync(resolve(dir, skill.sharedRules), readFileSync(resolve(dir, skill.sharedRules), 'utf8') + '\n修订共同规则。\n');
+  assert.notEqual(after.contentRevision, buildCatalog(dir).contentRevision);
+});
+test('import Skill discovery rejects broken Skill identity and missing descriptions', t => {
+  for (const [from, to] of [
+    ['name: import-design-standard', 'name: another-skill'],
+    [/description: .+/, 'description:']
+  ]) {
+    const dir = fixture(t);
+    edit(dir, 'skills/import-design-standard/SKILL.md', from, to);
+    assert.throws(() => buildCatalog(dir), /Invalid import Skill/);
+  }
 });
 test('missing images, external paths and active SVG are rejected', t => {
   const dir = fixture(t);

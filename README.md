@@ -4,7 +4,7 @@
 
 技术：VitePress / Vue 3 / TypeScript；公开 GitHub 仓库；Cloudflare Workers Static Assets Free。Onboarding 登录页 A、名称页 A、照片页 A 与 Flicker Design System 1.0 已在本地收录，全部保持 draft。生成示例已移除；公开 PoC 上的内容以对应线上版本为准，Access 尚未开通。
 
-请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。网页正文和可下载的 Extractor Skill 共用 `skills/design-system-extractor/SKILL.md`，只维护一套执行规则。
+请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。统一入口与共同规则由 Extractor 维护，两份专用 Skill 分别负责设计规范、模块与模块变体。网页与下载直接使用 Skill 源文；GitHub MCP 可从 catalog 的 `importSkills` 找到同版本 Skill、共同规则与模板，不需新增服务。
 
 规范仓库现已公开。普通用户完成 GitHub MCP 登录后可读取公开仓库，无需仓库邀请；设计师修改仍需仓库写权限，管理员为 Owner。网页继续保持静态，不承担注册或角色判断；连接与写权限设置见 [MCP 接入与权限](docs/guides/access-control.md)。
 
@@ -42,7 +42,9 @@ npm run preview
 | `docs/modules/` | 顶级方案、子模块及其 Markdown 规范，子模块跟随顶级 Variant 的字母 |
 | `docs/public/references/` | 同源参考图、非敏感 PNG canary |
 | `docs/templates/` | 设计规范与 Variant 模板、发布字段 |
-| `skills/design-system-extractor/SKILL.md` | 设计师标准图提取为规范草稿 |
+| `skills/design-system-extractor/SKILL.md` | 导入分流、共同证据/版本/审核与入库规则 |
+| `skills/import-design-standard/SKILL.md` | 可跨包复用的设计规范，九类视觉参数提取 |
+| `skills/import-module-variant/SKILL.md` | 模块编号、A/B/C、页面布局、业务与自适应提取 |
 | `docs/guides/ui-agent.md` | 固定版本、组合设计规范与 Variant与 Figma 交付指引 |
 | `docs/catalog.json` | 从 frontmatter 生成并提交的检索索引 |
 | `docs/.vitepress/theme/` | Dashboard、模块/Variant 卡片、图片预览、Markdown 与搜索 |
@@ -53,7 +55,7 @@ npm run preview
 
 ## 新增与维护
 
-复制 Variant 模板，加入真实授权参考图，保持 draft；运行 `npm run catalog`，随 Markdown、图片一起审阅提交。没有实际设计师批准记录不得设 published。`npm run build` 遇到过期 catalog 会失败，不自动掩盖差异。结构校验不判断设计正确性。
+按材料选择设计规范或模块与模块变体导入 Skill，使用对应模板，加入真实授权参考图，保持 draft；运行 `npm run catalog`，随 Markdown、图片一起审阅提交。没有实际设计师批准记录不得设 published。`npm run build` 遇到过期 catalog 会失败，不自动掩盖差异。结构校验不判断设计正确性。
 
 ## 版本一致
 
@@ -71,7 +73,9 @@ npm run preview
 
 ## 当前交付与验证
 
-截至 v0.5.0：17 项测试、索引校验、类型检查和生产构建通过；本地四宽度浏览器回归曾在上一版通过。2026-12-09 导入 Flicker Design System 1.0：源稿转录、目录、原图指纹及 1440 / 375px 规范页与详情页检查已验证；本次已推送 `main` 与 `demo`，自动部署已触发，线上版本以 release.json 回读为准。历史 v0.3.0 的公开 PoC 回归及首版 GitHub MCP 读取记录见[验证记录](docs/guides/test-results.md)，本次未复测这些连接。
+2026-12-10 本地新增两类导入 Skill：19 项测试、索引校验、类型检查及生产构建通过。浏览器在 375 / 768 / 1024 / 1440px 完成回归，包含两个新指南页面及与源文一致的下载文件。MCP 的同版本发现路径已通过本地 catalog 检查，外部客户端读取并执行新 Skill 尚未验收；本轮未提交、推送或部署。
+
+Flicker 源稿转录、目录、原图指纹及规范页面曾于 2026-12-09 验证。历史公开 PoC 与 GitHub MCP 读取记录见[验证记录](docs/guides/test-results.md)；线上内容以 `/release.json` 对应提交为准。
 
 公开地址用于 PoC 演示，预览路由关闭。Access 尚未开通或线上验证；当前仓库公开，未经公开发布授权的未来资产不得提交。Figma 端到端验证仍待目标客户端及测试文件。 [公开 PoC](https://design-standard-hub.standard-demo.workers.dev/)
 

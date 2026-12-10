@@ -2,7 +2,29 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "0463aff7551d9f6fdb12fc66580b15cfc16aaf571d7e3295911acc576b733f5c",
+  "contentRevision": "fc6bfee89f0fc9bad0814a9a91dbaaa2d4e4f15a88479254e41016f55d7752c6",
+  "importSkills": [
+    {
+      "id": "import-design-standard",
+      "name": "设计规范导入",
+      "template": "docs/templates/design-standard-template.md",
+      "path": "skills/import-design-standard/SKILL.md",
+      "sharedRules": "skills/design-system-extractor/SKILL.md",
+      "url": "/guides/import-design-standard",
+      "download": "/import-design-standard.md",
+      "sha256": "f169901328aba3ca9c0753eef60794f279a0c9556515ac650c61e1cf52ad04e5"
+    },
+    {
+      "id": "import-module-variant",
+      "name": "模块与模块变体导入",
+      "template": "docs/templates/variant-template.md",
+      "path": "skills/import-module-variant/SKILL.md",
+      "sharedRules": "skills/design-system-extractor/SKILL.md",
+      "url": "/guides/import-module-variant",
+      "download": "/import-module-variant.md",
+      "sha256": "656b27e72f6654caa6dc687acb27bdf2a348c26cec8dccacf692caea92eb1afd"
+    }
+  ],
   "designStandards": [
     {
       "id": "flicker",
