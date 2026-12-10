@@ -69,6 +69,12 @@ Token 从当前会话安全环境传递；固定验证过的镜像版本或 dige
 
 catalog 的 `variants[].path`、`preview.path` 均为仓库路径。每次调用固定同 SHA；若服务器提示回退默认分支则本次版本核对失败。不要把图片 blob SHA 传到 commit 参数。
 
+## 通过 MCP 使用导入 Skill
+
+读取同 SHA 的 catalog，在 `importSkills` 选择 `import-design-standard`（视觉设计规范）或 `import-module-variant`（页面模块与变体）。用同一 `get_file_contents` 依次读取该条目的 `path`、`sharedRules`、`template`，再让 Agent 按正文执行；`sha256` 可用于核对专用 Skill 源文。两份 Skill 的网页见[规范导入](/guides/import-instructions)。
+
+这条链路复用官方文件读取工具，不新增 MCP 服务或“导入”工具，也不自动安装客户端技能。只读连接可提取并输出待入库 Markdown；真正写回需要写连接、仓库权限与本次授权。没有运行环境时不能手写 catalog 冒充已通过入库检查。
+
 ## 图片传输
 
 仓库公开后，图片也可通过公开 raw 路径读取；GitHub MCP 连接仍要求登录认证。当前官方源码的 `get_file_contents` 对小于 1 MiB 的二进制文件返回带 MIME 和 blob 的 embedded resource，**并非保证返回顶层 ImageContent**；大文件可能只给资源链接。不同远程版本和客户端行为还需实测。SVG 可能被识别为文本，所以线框示例用于 Dashboard，不用于证明多模态传输成功。

@@ -90,7 +90,7 @@ X-MCP-Tools = "get_file_contents"
 - 正文：读取通道、是否成功、编号、版本、完整 commit。
 - 后续：网站版本、图片、Figma 哪些尚未验证。
 
-使用示例：“把上传的图片应用 Flicker + O1-A，输出可编辑 Figma 设计稿。”导入材料则按同 SHA 的 `skills/design-system-extractor/SKILL.md` 区分设计规范与模块规范。
+使用示例：“把上传的图片应用 Flicker + O1-A，输出可编辑 Figma 设计稿。”导入材料时，在同 SHA 的 catalog 查 `importSkills`：设计规范选择 `import-design-standard`，模块与变体选择 `import-module-variant`，读取条目的 `path`、`sharedRules` 和 `template` 后执行。旧版本没有该索引时使用该版本的 `skills/design-system-extractor/SKILL.md`，不能假定新 Skill 已发布。MCP 负责读取说明，不会自动安装 Skill 或授予写权限。
 
 凭据获取依据：`gh auth token` 官方手册（`https://cli.github.com/manual/gh_auth_token`）。
 

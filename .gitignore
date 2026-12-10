@@ -5,6 +5,8 @@ docs/.vitepress/release.json
 docs/public/catalog.json
 docs/public/release.json
 docs/public/extractor.md
+docs/public/import-design-standard.md
+docs/public/import-module-variant.md
 .wrangler/
 .env*
 work/
