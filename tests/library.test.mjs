@@ -130,7 +130,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['O1-A', 'O2-A', 'O3-A']);
+  assert.deepEqual(a.variants.map(v => v.code), ['B-A', 'O1-A', 'O2-A', 'O3-A']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -140,14 +140,16 @@ test('design standards index all nine parameter sections independently of varian
   edit(dir, path, 'status: draft', 'status: published');
   assert.throws(() => buildCatalog(dir), /real designer approval/);
 });
-test('three imported onboarding references are catalogued without a fabricated parent flow', () => {
+test('imported onboarding references are catalogued without a fabricated parent flow', () => {
   const { variants } = buildCatalog();
-  assert.deepEqual(variants.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
+  const onboarding = variants.filter(item => item.module.startsWith('onboarding-'));
+  assert.deepEqual(onboarding.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
   assert.ok(variants.every(item => !item.example && item.status === 'draft' && item.parentVariant === null));
 });
 test('standard codes resolve uniquely and stay stable across names, versions and new variants', t => {
   const { variants } = buildCatalog();
   assert.deepEqual(variants.map(v => [v.code, v.id]), [
+    ['B-A', 'benefits-variant-a'],
     ['O1-A', 'onboarding-login-variant-a'], ['O2-A', 'onboarding-name-variant-a'], ['O3-A', 'onboarding-photo-variant-a']
   ]);
   const dir = fixture(t);
