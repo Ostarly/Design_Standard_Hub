@@ -6,6 +6,8 @@
 
 请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。统一入口与共同规则由 Extractor 维护，两份专用 Skill 分别负责设计规范、模块与模块变体。网页与下载直接使用 Skill 源文；GitHub MCP 可从 catalog 的 `importSkills` 找到同版本 Skill、共同规则与模板，不需新增服务。
 
+设计师要导入并上线，按统一入口先核验本人仓库写权限、复用或首次 clone 本地仓库并准备运行环境，再提取、生成 catalog、检查和提交同步 `demo`。只读和应用已有规范无需 clone；本地 Git 发布不要求 MCP 写连接或 Cloudflare 账号。draft 可上线供审阅，正式审核与部署状态分别记录。
+
 规范仓库现已公开。普通用户完成 GitHub MCP 登录后可读取公开仓库，无需仓库邀请；设计师修改仍需仓库写权限，管理员为 Owner。网页继续保持静态，不承担注册或角色判断；连接与写权限设置见 [MCP 接入与权限](docs/guides/access-control.md)。
 
 首次连接可在接入页直接复制完整 Markdown 指引发给 Agent，由它在用户本地检查连接、配置官方 MCP 并引导授权；网页只保留基础接入与权限说明。
