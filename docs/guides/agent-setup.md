@@ -99,6 +99,8 @@ X-MCP-Tools = "get_file_contents"
 
 使用示例：“把上传的图片应用 Flicker + O1-A，输出可编辑 Figma 设计稿。”导入材料时，在同 SHA 的 catalog 查 `importSkills`：设计规范选择 `import-design-standard`，模块与变体选择 `import-module-variant`，读取条目的 `path`、`sharedRules` 和 `template` 后执行。旧版本没有该索引时使用该版本的 `skills/design-system-extractor/SKILL.md`，不能假定新 Skill 已发布。MCP 负责读取说明，不会自动安装 Skill 或授予写权限。
 
+导入开始时先给选项询问本次类型；模块再询问多张分别导入或提取模块共性。分别导入先给大模块和逐图小模块归属、建议名称与 Variant，等待用户审阅修改后再详细提取；本次已经明确的答案不重复询问。
+
 凭据获取依据：`gh auth token` 官方手册（`https://cli.github.com/manual/gh_auth_token`）。
 
 官方依据：GitHub 的 Codex 安装说明：`github/github-mcp-server/docs/installation-guides/install-codex.md`、[Codex MCP 配置](https://developers.openai.com/codex/mcp/)。2026-12-09 核对；宿主不兼容时报告具体字段错误，不猜配置。

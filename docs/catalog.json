@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "38a4a0892e2058f47e2bdf8d6065bb176afedcd70f548d4505182d6135af251a",
+  "contentRevision": "78812cf20045863911bab3179a85c3ab579a3c626dfd9894f69f0ae84c9c55d7",
   "importSkills": [
     {
       "id": "import-design-standard",
@@ -12,7 +12,7 @@
       "sharedRules": "skills/design-system-extractor/SKILL.md",
       "url": "/guides/import-design-standard",
       "download": "/import-design-standard.md",
-      "sha256": "f169901328aba3ca9c0753eef60794f279a0c9556515ac650c61e1cf52ad04e5"
+      "sha256": "dba50b54ecfb2272233d70c27b5e282d42c58b82698d6b59ab4f4934827908cd"
     },
     {
       "id": "import-module-variant",
@@ -22,7 +22,7 @@
       "sharedRules": "skills/design-system-extractor/SKILL.md",
       "url": "/guides/import-module-variant",
       "download": "/import-module-variant.md",
-      "sha256": "656b27e72f6654caa6dc687acb27bdf2a348c26cec8dccacf692caea92eb1afd"
+      "sha256": "a29267628b4ec7ba59c52d05dfef6c40a3a2b9b8b961c3fd8f90eb0af944f91f"
     }
   ],
   "designStandards": [
