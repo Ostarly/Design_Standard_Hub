@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "470c6b675124bc76e6242686a4c96ef5ce10ebf0b80458fdbe1b369595289d6b",
+  "contentRevision": "38a4a0892e2058f47e2bdf8d6065bb176afedcd70f548d4505182d6135af251a",
   "importSkills": [
     {
       "id": "import-design-standard",
@@ -44,6 +44,15 @@
   ],
   "modules": [
     {
+      "id": "benefits",
+      "code": "B",
+      "parent": null,
+      "name": "权益",
+      "summary": "会员与金币的权益总览、订阅套餐、钱包与充值、价格明细及付费挽留的布局与层级。",
+      "path": "docs/modules/benefits/index.md",
+      "url": "/modules/benefits/"
+    },
+    {
       "id": "onboarding",
       "code": "O",
       "parent": null,
@@ -81,6 +90,37 @@
     }
   ],
   "variants": [
+    {
+      "id": "benefits-variant-a",
+      "module": "benefits",
+      "variant": "A",
+      "name": "权益 A · 会员总览与订阅",
+      "summary": "顶栏 + 内容列（眉题 / 衬线大标题 / 正文 / 权益卡组）的纵向节奏；卡片固定 358 宽、圆角 14，三档套餐卡 110×126 横排，主按钮贴底固定 354×51。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "benefits",
+        "membership",
+        "coins",
+        "paywall"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/benefits/variant-a/index.md",
+      "url": "/modules/benefits/variant-a/",
+      "preview": {
+        "path": "docs/public/references/benefits-variant-a/preview.png",
+        "url": "/references/benefits-variant-a/preview.png",
+        "sha256": "91f3560dc539ce99e8d9e5f2f8ffcae348c4aad43f77289a975c8307bf8ab2f6"
+      },
+      "code": "B-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
     {
       "id": "onboarding-login-variant-a",
       "module": "onboarding-login",
