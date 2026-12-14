@@ -43,7 +43,7 @@ Token 从当前会话安全环境传递；固定验证过的镜像版本或 dige
 
 ## 设计师写连接
 
-导入并上线默认使用[规范导入指引](/guides/import-instructions#设计师首次准备导入与发布工作区)中的本地 Git 工作区流程；MCP 保持只读也可以，不要求额外配置本节的写连接。以下连接仅用于需要 MCP 远程写文件的场景，不能替代本地运行 catalog 和项目检查。
+导入并上线默认使用[共同规则](/guides/extractor#设计师首次准备导入与发布工作区)中的本地 Git 工作区流程；MCP 保持只读也可以，不要求额外配置本节的写连接。以下连接仅用于需要 MCP 远程写文件的场景，不能替代本地运行 catalog 和项目检查。
 
 上面的配置为读取用途。修改规范时，使用自己的兼容凭据与真实仓库写权限，单独启用以下远程连接参数：
 
@@ -73,7 +73,7 @@ catalog 的 `variants[].path`、`preview.path` 均为仓库路径。每次调用
 
 ## 通过 MCP 使用导入 Skill
 
-读取同 SHA 的 catalog，在 `importSkills` 选择 `import-design-standard`（视觉设计规范）或 `import-module-variant`（页面模块与变体）。用同一 `get_file_contents` 依次读取该条目的 `path`、`sharedRules`、`template`，再让 Agent 按正文执行；`sha256` 可用于核对专用 Skill 源文。两份 Skill 的网页见[规范导入](/guides/import-instructions)。
+读取同 SHA 的 catalog，在 `importSkills` 选择 `import-design-standard`（视觉设计规范）或 `import-module-variant`（页面模块与变体）。用同一 `get_file_contents` 依次读取该条目的 `path`、`sharedRules`、`template`，再让 Agent 按正文执行；`sha256` 可用于核对专用 Skill 源文。两份 Skill 的网页见[设计规范导入](/guides/import-design-standard)和[模块与模块变体导入](/guides/import-module-variant)。
 
 这条链路复用官方文件读取工具，不新增 MCP 服务或“导入”工具，也不自动安装客户端技能。只读连接可提取并输出待入库 Markdown；真正写回需要写连接、仓库权限与本次授权。没有运行环境时不能手写 catalog 冒充已通过入库检查。
 

@@ -17,7 +17,7 @@ export default defineConfig({
       }))] },
       { text: 'RESOURCES', items: [
         { text: '设计规范模板', link: '/templates/design-standard-template' }, { text: 'Variant Template', link: '/templates/variant-template' },
-        { text: '规范导入 / Skill', link: '/guides/import-instructions' }, { text: 'UI Agent Instructions', link: '/guides/ui-agent' }, { text: 'MCP 接入与权限', link: '/guides/access-control' },
+        { text: '规范导入', link: '/guides/import-instructions' }, { text: 'UI Agent Instructions', link: '/guides/ui-agent' }, { text: 'MCP 接入与权限', link: '/guides/access-control' },
         { text: '验证记录', link: '/guides/test-results' }, { text: '更新记录', link: '/changelog' }
       ] }
     ],
