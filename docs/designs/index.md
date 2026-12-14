@@ -28,7 +28,7 @@ title: 设计规范
 
 ## 导入与使用
 
-使用[设计规范模板](/templates/design-standard-template)整理参数，或把[规范导入指引](/guides/import-instructions)交给 Agent。来源包名不作为目标包绑定，不自动推断素材可跨产品使用的授权。
+使用[设计规范模板](/templates/design-standard-template)整理参数，或在[规范导入](/guides/import-instructions)复制链接，和素材一起发给 Agent。来源包名不作为目标包绑定，不自动推断素材可跨产品使用的授权。
 
 调用格式：**「应用〈已收录的设计规范名称〉 + O1-A 登录页变体，输出可编辑 Figma 稿。」**
 

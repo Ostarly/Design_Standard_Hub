@@ -4,7 +4,7 @@
 
 技术：VitePress / Vue 3 / TypeScript；公开 GitHub 仓库；Cloudflare Workers Static Assets Free。Onboarding 登录页 A、名称页 A、照片页 A 与 Flicker Design System 1.0 已在本地收录，全部保持 draft。生成示例已移除；公开 PoC 上的内容以对应线上版本为准，Access 尚未开通。
 
-请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。统一入口与共同规则由 Extractor 维护，两份专用 Skill 分别负责设计规范、模块与模块变体。网页与下载直接使用 Skill 源文；GitHub MCP 可从 catalog 的 `importSkills` 找到同版本 Skill、共同规则与模板，不需新增服务。
+请 Agent 整理、导入或修订规范时，从[规范导入 Instructions](IMPORT_INSTRUCTIONS.md) 开始。Dashboard 的「规范导入」页只介绍如何选择，按钮复制 `demo` 分支上 `IMPORT_INSTRUCTIONS.md` 的 GitHub 链接。Extractor 维护共同规则，两份专用 Skill 分别负责设计规范、模块与模块变体。详细指南与下载直接使用 Skill 源文；GitHub MCP 可从 catalog 的 `importSkills` 找到同版本 Skill、共同规则与模板。
 
 导入改为用户引导：先选择设计规范或模块与模块变体；模块再选择多张分别导入或提取模块共性。分别导入先提供大模块、逐图小模块归属与建议命名表，用户审阅后再提取；共性比较先确认范围，记录支持证据、差异和例外。
 

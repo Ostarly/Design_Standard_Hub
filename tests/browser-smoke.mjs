@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
-const publicOrigin = JSON.parse(readFileSync(new URL('../hub.config.json', import.meta.url), 'utf8')).publicOrigin;
+const { publicOrigin, repository } = JSON.parse(readFileSync(new URL('../hub.config.json', import.meta.url), 'utf8'));
+const library = JSON.parse(readFileSync('docs/catalog.json', 'utf8'));
+const allCards = `document.querySelectorAll(".variant-card").length === ${library.variants.length}`;
 
 // Connects to a supplied Chrome debugging session; the test does not install or launch Chrome.
 const debug = process.env.CHROME_DEBUG_ORIGIN || 'http://127.0.0.1:9222';
@@ -59,7 +61,7 @@ try {
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `Home overflow at ${width}`);
     if (width === 375 || width === 1440) await screenshot(`work/qa/home-${width}.png`);
     await navigate('/modules/');
-    await wait('document.querySelectorAll(".variant-card").length === 3');
+    await wait(allCards);
     assert.equal(await evaluate('document.querySelector(".module-disclosure").open'), false);
     assert.equal(await evaluate('document.querySelector(".variant-card").checkVisibility()'), false);
     await evaluate('document.querySelector(".module-disclosure summary").click()');
@@ -70,9 +72,9 @@ try {
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `Overflow at ${width}`);
     await evaluate('window.scrollTo(0,0)');
     if (width === 375 || width === 1440) await screenshot(`work/qa/dashboard-${width}.png`);
-    results.push({ width, overflow: false, cards: 3, imagesDecoded: true });
+    results.push({ width, overflow: false, cards: library.variants.length, imagesDecoded: true });
   }
-  assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 1);
+  assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), library.modules.filter(m => m.parent === null).length);
   await call('Page.bringToFront');
   await evaluate('document.querySelector(".module-disclosure summary").scrollIntoView(); document.querySelector(".module-disclosure summary").focus()');
   for (const type of ['keyDown', 'keyUp']) await call('Input.dispatchKeyEvent', { type, key: ' ', code: 'Space', windowsVirtualKeyCode: 32 });
@@ -83,7 +85,7 @@ try {
   await wait('document.querySelectorAll(".variant-card").length === 1');
   assert.ok(await evaluate('document.querySelector(".variant-card").textContent.includes("登录页 A")'));
   await input('.gallery-search input', '不存在的规范'); await wait('!!document.querySelector(".empty-state")');
-  await evaluate('document.querySelector(".empty-state button").click()'); await wait('document.querySelectorAll(".variant-card").length === 3');
+  await evaluate('document.querySelector(".empty-state button").click()'); await wait(allCards);
   await input('.gallery-search input', '名称页');
   await wait('document.querySelectorAll(".variant-card").length === 1');
   assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), '/modules/onboarding/name/variant-a/');
@@ -184,30 +186,32 @@ try {
   await navigate('/');
   await wait('document.querySelectorAll(".resource-strip a").length === 4');
   assert.ok(await evaluate('!!document.querySelector(".resource-strip a[href=\\"/guides/access-control\\"]")'));
-  await navigate('/guides/import-instructions');
-  await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则")');
-  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'Import guide overflows at 375px');
-  await screenshot('work/qa/import-instructions-375.png');
-  await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
-  let skillSections;
-  for (const path of ['/guides/import-instructions', '/guides/extractor']) {
-    await navigate(path);
-    await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则")');
-    const headings = await evaluate('[...document.querySelectorAll(".vp-doc h2")].map(heading=>heading.textContent)');
-    if (skillSections) assert.deepEqual(headings, skillSections, 'Import Instructions and Skill must render the same execution sections');
-    skillSections = headings;
-    assert.equal(await evaluate('document.querySelector(".vp-doc a[download]")?.pathname'), '/extractor.md');
-    if (path === '/guides/import-instructions') {
-      await screenshot('work/qa/import-instructions-1440.png');
-      await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("Clipboard unavailable in browser test")}}})');
-      const point = await evaluate('(()=>{const button=document.querySelector(".import-instructions-share button");button.scrollIntoView({block:"center"});const r=button.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
-      await call('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...point });
-      await call('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...point });
-      await wait('!!document.querySelector(".import-instructions-share [role=status]")?.textContent');
-      assert.equal(await evaluate('document.querySelector(".import-instructions-share a")?.href'), new URL('/guides/import-instructions', publicOrigin).href);
-    }
+  const importUrl = `${repository}/blob/demo/IMPORT_INSTRUCTIONS.md`;
+  for (const width of [375, 1440]) {
+    await call('Emulation.setDeviceMetricsOverride', { width, height: 850, deviceScaleFactor: 1, mobile: width < 600 });
+    await navigate('/guides/import-instructions');
+    await wait('!!document.querySelector(".import-instructions-share button")');
+    const guide = await evaluate('document.querySelector(".vp-doc").innerText');
+    assert.ok(['设计规范', '模块与模块变体', '多张分别导入', '提取模块共性'].every(choice => guide.includes(choice)));
+    assert.doesNotMatch(guide, /git clone|自适应布局必填规则|get_file_contents/);
+    assert.ok(await evaluate('document.querySelector(".import-instructions-share button").getBoundingClientRect().bottom <= innerHeight'));
+    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    await screenshot(`work/qa/import-instructions-${width}.png`);
+    await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__importCopied=text}}})');
+    await evaluate('document.querySelector(".import-instructions-share button").click()');
+    await wait('!!window.__importCopied');
+    assert.equal(await evaluate('window.__importCopied'), importUrl);
+    await evaluate('navigator.clipboard.writeText=async()=>{throw Error("Clipboard denied")}; void 0');
+    await evaluate('document.querySelector(".import-instructions-share button").click()');
+    await wait('!!document.querySelector(".import-instructions-share textarea[readonly]")');
+    assert.equal(await evaluate('document.querySelector(".import-instructions-share textarea").value'), importUrl);
+    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
   }
-  for (const skill of JSON.parse(readFileSync('docs/catalog.json', 'utf8')).importSkills) {
+  await navigate('/guides/extractor');
+  await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则") && !!document.getElementById("设计师首次准备导入与发布工作区")');
+  assert.equal(await evaluate('document.querySelector(".vp-doc a[download]")?.pathname'), '/extractor.md');
+  results.push({ importGuide: 'Compact guide, GitHub URL copy and manual fallback at 375/1440px; detailed guide anchors preserved' });
+  for (const skill of library.importSkills) {
     await navigate(skill.url);
     await wait('!!document.querySelector(".vp-doc a[download]")');
     assert.equal(await evaluate('document.querySelector(".vp-doc a[download]").pathname'), skill.download);
@@ -228,7 +232,7 @@ try {
   assert.ok(await evaluate('[...document.querySelectorAll(".VPLocalSearchBox a.result")].some(a=>a.pathname==="/modules/onboarding/login/variant-a/")'));
   await input('.VPLocalSearchBox input', 'Business Preservation');
   await wait('document.querySelectorAll(".VPLocalSearchBox .result").length > 0');
-  results.push({ search: 'full-text local search returned Markdown results', skill: 'Import Instructions and Skill render the same sections, layout anchor and download' });
+  results.push({ search: 'full-text local search returned Markdown results' });
   assert.equal(await evaluate(`(async()=>{const image=new Image();image.src='/references/access-canary.png';await image.decode();return image.naturalWidth===64&&image.naturalHeight===64})()`), true);
   results.push({ canary: 'public image transfer canary decodes as a 64x64 PNG' });
   const release = await (await fetch(`${site}/release.json`)).json();
