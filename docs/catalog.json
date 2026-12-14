@@ -2,7 +2,28 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "05d7d9ce4dcf173cb830c4010560e6c5053f119e2ed6d788affd207986f91fb4",
+  "contentRevision": "739fda6f7f3551e40a4abd0b2e99a696771f2b7c76059bb0b77e527931dbe011",
+  "agentWorkflow": {
+    "path": "docs/guides/agent-router.md",
+    "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
+    "routes": [
+      {
+        "id": "import",
+        "path": "skills/design-system-extractor/SKILL.md",
+        "sha256": "41ee96cab5c3a056bbace67fb91fa22c8ae149745c84677cb6760fc5837211bc"
+      },
+      {
+        "id": "apply",
+        "path": "docs/guides/ui-agent.md",
+        "sha256": "2545400a0cd4dcf32b2c362bea3fbbef518face18adadacb566be786ed45284b"
+      },
+      {
+        "id": "lookup",
+        "path": "docs/guides/agent-router.md",
+        "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e"
+      }
+    ]
+  },
   "importSkills": [
     {
       "id": "import-design-standard",

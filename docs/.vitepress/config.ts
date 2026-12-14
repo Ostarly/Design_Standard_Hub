@@ -8,16 +8,20 @@ export default defineConfig({
   head: [['meta', { name: 'robots', content: 'noindex,nofollow' }]],
   themeConfig: {
     siteTitle: 'Standard Hub', outline: { label: '本页内容', level: [2, 3] },
-    nav: [{ text: '设计规范', link: '/designs/' }, { text: '模块 & 模块变体', link: '/modules/' }, { text: 'Agent 工作流', link: '/guides/ui-agent' }, { text: '规范导入', link: '/guides/import-instructions' }],
+    nav: [{ text: '设计规范', link: '/designs/' }, { text: '模块 & 模块变体', link: '/modules/' }, { text: 'MCP 接入与使用', link: '/guides/access-control' }],
     sidebar: [
       { text: '设计规范', items: [{ text: '全部规范', link: '/designs/' }, ...(catalog.designStandards as DesignStandard[]).map(standard => ({ text: standard.name, link: standard.url }))] },
       { text: '模块 & 模块变体', items: [{ text: '全部模块', link: '/modules/' }, ...catalog.modules.filter(module => module.parent === null).map(module => ({
         text: `${module.code} · ${module.name}`, collapsed: true,
         items: [{ text: '模块概览', link: module.url }, ...catalog.modules.filter(child => child.parent === module.id).map(child => ({ text: `${child.code} · ${child.name}`, link: child.url }))]
       }))] },
+      { text: 'MCP 接入与使用', link: '/guides/access-control', items: [
+        { text: '接入说明与用户权限', link: '/guides/access-control' },
+        { text: '导入规范', link: '/guides/import-instructions' },
+        { text: '应用规范', link: '/guides/apply' }
+      ] },
       { text: 'RESOURCES', items: [
         { text: '设计规范模板', link: '/templates/design-standard-template' }, { text: 'Variant Template', link: '/templates/variant-template' },
-        { text: '规范导入', link: '/guides/import-instructions' }, { text: 'UI Agent Instructions', link: '/guides/ui-agent' }, { text: 'MCP 接入与权限', link: '/guides/access-control' },
         { text: '验证记录', link: '/guides/test-results' }, { text: '更新记录', link: '/changelog' }
       ] }
     ],

@@ -6,6 +6,9 @@ const dist = `${root}/docs/.vitepress/dist`;
 const catalog = JSON.parse(readFileSync(`${dist}/catalog.json`, 'utf8'));
 assert.equal(readFileSync(`${dist}/catalog.json`, 'utf8'), readFileSync(`${root}/docs/catalog.json`, 'utf8'));
 assert.equal(JSON.parse(readFileSync(`${dist}/release.json`)).contentRevision, catalog.contentRevision);
+for (const resource of [catalog.agentWorkflow, ...catalog.agentWorkflow.routes]) {
+  assert.equal(hash(readFileSync(`${root}/${resource.path}`)), resource.sha256, `Agent workflow hash differs: ${resource.path}`);
+}
 assert.equal(readFileSync(`${dist}/extractor.md`, 'utf8'), readFileSync(`${root}/skills/design-system-extractor/SKILL.md`, 'utf8'), 'Downloaded Skill differs from the maintained source');
 for (const skill of catalog.importSkills) {
   const bytes = readFileSync(`${dist}${skill.download}`);

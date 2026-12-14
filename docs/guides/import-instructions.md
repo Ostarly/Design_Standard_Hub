@@ -2,9 +2,11 @@
 outline: false
 ---
 
-# 规范导入
+# 导入规范
 
-把下方链接和截图或设计稿一起发给 Agent。它会先问你想导入哪类规范。
+[MCP 接入与使用](/guides/access-control) / 导入规范
+
+已经接入？把截图或设计稿发给 Agent，说「把这些素材导入规范库」。也可以复制下方指引链接单独使用。
 
 <ImportInstructionsShare />
 
