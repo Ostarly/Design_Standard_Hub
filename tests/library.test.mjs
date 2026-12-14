@@ -44,6 +44,21 @@ test('source edits change content revision and generated index', t => {
   assert.notEqual(before.contentRevision, after.contentRevision);
   assert.notEqual(serialize(before), serialize(after));
 });
+test('Agent workflow discovery pins routing and instructions to content hashes', t => {
+  const dir = fixture(t), before = buildCatalog(dir);
+  assert.deepEqual(before.agentWorkflow.routes.map(r => r.id), ['import', 'apply', 'lookup']);
+  for (const resource of [before.agentWorkflow, ...before.agentWorkflow.routes]) {
+    assert.equal(resource.sha256, hash(readFileSync(resolve(dir, resource.path))));
+  }
+  const path = resolve(dir, before.agentWorkflow.path);
+  writeFileSync(path, readFileSync(path, 'utf8') + '\n补充路由说明。\n');
+  const after = buildCatalog(dir);
+  assert.notEqual(before.agentWorkflow.sha256, after.agentWorkflow.sha256);
+  assert.notEqual(before.contentRevision, after.contentRevision);
+  const apply = after.agentWorkflow.routes.find(r => r.id === 'apply');
+  writeFileSync(resolve(dir, apply.path), '');
+  assert.throws(() => buildCatalog(dir), /Empty Agent workflow/);
+});
 test('MCP import Skill discovery resolves complete resources and tracks Skill and shared-rule revisions', t => {
   const dir = fixture(t), before = buildCatalog(dir);
   assert.deepEqual(before.importSkills.map(skill => skill.id), ['import-design-standard', 'import-module-variant']);

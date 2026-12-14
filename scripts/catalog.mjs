@@ -38,6 +38,19 @@ export function buildCatalog(base = root) {
     requireThat(data.name === skill.id && typeof data.description === 'string' && data.description.trim() && content.trim(), `Invalid import Skill: ${path}`);
     return { ...skill, path, sharedRules: 'skills/design-system-extractor/SKILL.md', url: `/guides/${skill.id}`, download: `/${skill.id}.md`, sha256: hash(bytes) };
   });
+  const workflowFile = path => {
+    const bytes = readFileSync(resolve(base, path));
+    requireThat(bytes.toString('utf8').trim(), `Empty Agent workflow: ${path}`);
+    return { path, sha256: hash(bytes) };
+  };
+  const agentWorkflow = {
+    ...workflowFile('docs/guides/agent-router.md'),
+    routes: [
+      { id: 'import', ...workflowFile('skills/design-system-extractor/SKILL.md') },
+      { id: 'apply', ...workflowFile('docs/guides/ui-agent.md') },
+      { id: 'lookup', ...workflowFile('docs/guides/agent-router.md') }
+    ]
+  };
   const modules = [], variants = [], designStandards = [], ids = new Set(), codes = new Set();
   for (const path of paths.filter(p => p.includes('/docs/designs/') && p.endsWith('.md') && p !== resolve(base, 'docs/designs/index.md'))) {
     const { data: d, content } = matter(readFileSync(path, 'utf8'));
@@ -126,7 +139,7 @@ export function buildCatalog(base = root) {
   }
   const digest = createHash('sha256');
   for (const path of paths) digest.update(relative(base, path)).update('\0').update(readFileSync(path)).update('\0');
-  return { schemaVersion: 2, libraryVersion: config.libraryVersion, repository: config.repository, contentRevision: digest.digest('hex'), importSkills, designStandards, modules, variants };
+  return { schemaVersion: 2, libraryVersion: config.libraryVersion, repository: config.repository, contentRevision: digest.digest('hex'), agentWorkflow, importSkills, designStandards, modules, variants };
 }
 export const serialize = catalog => JSON.stringify(catalog, null, 2) + '\n';
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -10,13 +10,15 @@
 
 设计师要导入并上线，按统一入口先核验本人仓库写权限、复用或首次 clone 本地仓库并准备运行环境，再提取、生成 catalog、检查和提交同步 `demo`。只读和应用已有规范无需 clone；本地 Git 发布不要求 MCP 写连接或 Cloudflare 账号。draft 可上线供审阅，正式审核与部署状态分别记录。
 
-规范仓库现已公开。普通用户完成 GitHub MCP 登录后可读取公开仓库，无需仓库邀请；设计师修改仍需仓库写权限，管理员为 Owner。网页继续保持静态，不承担注册或角色判断；连接与写权限设置见 [MCP 接入与权限](docs/guides/access-control.md)。
+规范仓库现已公开。普通用户完成 GitHub MCP 登录后可读取公开仓库，无需仓库邀请；设计师修改仍需仓库写权限，管理员为 Owner。网页继续保持静态，不承担注册或角色判断；连接与写权限设置见 [MCP 接入与使用](docs/guides/access-control.md)。
 
-首次连接时，从「MCP 接入与权限」复制 `demo` 分支上 [接入指引](docs/guides/agent-setup.md) 的 GitHub 链接发给 Agent。角色选择、授权与规范读取验证都在本地 Agent 中完成。
+首次连接时，从「MCP 接入与使用」复制 `demo` 分支上 [接入指引](docs/guides/agent-setup.md) 的 GitHub 链接发给 Agent。角色选择、授权与规范读取验证都在本地 Agent 中完成。
+
+接入后读取同 SHA 的 `docs/guides/agent-router.md`，按用户意图分流到导入、应用或只读查阅。catalog 的 `agentWorkflow` 提供指引路径与哈希；网页的导入和应用作为 MCP 入口下的二级页面。GitHub MCP 负责读取，意图判断由用户侧 Agent 执行。
 
 ## 按编号使用规范
 
-O1-A = Onboarding 登录页 Variant A，O2-A = 名称页 A，O3-A = 照片页 A。加载 UI Agent Instructions 后，可说「把上传的图片应用〈已收录的设计规范名称〉 + O1-A，输出可编辑 Figma 稿」。仍支持名称；编号固定，版本独立，当前三项均为 draft。详见[编号规则](docs/guides/contribution.md#规范编号)。v0.4.0 支持编号，公开站版本以 release.json 为准。
+O1-A = Onboarding 登录页 Variant A，O2-A = 名称页 A，O3-A = 照片页 A。接入并加载 Agent 工作入口后，可说「把上传的图片应用〈已收录的设计规范名称〉 + O1-A，输出可编辑 Figma 稿」。仍支持名称；编号固定，版本独立，当前三项均为 draft。详见[编号规则](docs/guides/contribution.md#规范编号)。v0.4.0 支持编号，公开站版本以 release.json 为准。
 
 ## 直接运行
 
@@ -77,7 +79,7 @@ npm run preview
 
 ## 当前交付与验证
 
-2026-12-10 新增两类导入 Skill：19 项测试、索引校验、类型检查及生产构建通过。浏览器在 375 / 768 / 1024 / 1440px 完成回归，包含两个新指南页面及与源文一致的下载文件。已同步 `main` 与 `demo` 并完成公开 PoC 部署；MCP 的同版本发现路径已通过本地 catalog 检查和线上回读，外部客户端读取并执行新 Skill 尚未验收。
+2026-12-14 统一 MCP 工作入口：20 项测试、索引校验、类型检查及生产构建通过。浏览器在 375 / 768 / 1024 / 1440px 完成回归，验证统一导航层级，接入、导入与应用页的 GitHub 链接复制和失败回退。外部客户端的新接入、意图分流及执行效果尚未端到端验收；线上版本以 `release.json` 回读为准。
 
 Flicker 源稿转录、目录、原图指纹及规范页面曾于 2026-12-09 验证。历史公开 PoC 与 GitHub MCP 读取记录见[验证记录](docs/guides/test-results.md)；线上内容以 `/release.json` 对应提交为准。
 

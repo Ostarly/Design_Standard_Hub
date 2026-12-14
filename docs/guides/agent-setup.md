@@ -77,7 +77,8 @@ X-MCP-Tools = "get_file_contents"
 
 1. 用 MCP 读取 `docs/catalog.json`，首次可用 `ref: demo` 解析分支；核对当前工具实际参数名。如果返回已解析的完整 commit，保存为 SHA。没有完整 commit 时，通过该宿主已有的 GitHub 元数据能力获取 `demo` 的 commit；缺少此能力时请用户提供 SHA，不拿文件 blob SHA 代替。
 2. 使用完整 SHA 作为工具的 `sha`，再次读取 catalog，按 `variants[].code` 定位 `O1-A`，在同 SHA 读取其 `path` 的完整 Markdown。工具报告 fallback 到默认分支则版本锁定失败。
-3. 报告“GitHub MCP 正文读取成功”、所用通道、编号、名称和 SHA；如果还缺凭据、工具或正文，报告实际阻碍。通过网页/raw 或 App 读取只能报告其对应通道成功。
+3. 通过同一 MCP 在同 SHA 读取 `docs/guides/agent-router.md`（catalog 的 `agentWorkflow.path`），作为后续任务入口。检查其中的导入、应用、查阅与澄清流程；详细 Skill 按任务加载，不要求首次全部读取。旧版本没有该文件时报告“正文已连通，路由指引尚未加载”，不假定已接入全部流程。
+4. 报告“GitHub MCP 正文读取成功”、所用通道、编号、名称和 SHA，以及路由指引是否已读取；如果还缺凭据、工具或正文，报告实际阻碍。通过网页/raw 或 App 读取只能报告其对应通道成功。
 
 生产站：`https://design-standard-hub.standard-demo.workers.dev`。基础接入不请求该站，也不以 Cloudflare 可达性判断 MCP 认证。后续改图时按同 SHA 读取 `docs/guides/ui-agent.md`、选定设计规范、模块变体和参考图；再核对站点 `/release.json`。站点不可达时可使用明确锁定的仓库 SHA，声明“仓库版本，未核对网站”，不能声称与 Dashboard 一致。
 
@@ -94,6 +95,7 @@ X-MCP-Tools = "get_file_contents"
 - 角色：用户选择的使用角色、实际权限是否验证、是否仍需 Owner 授权。
 - 连接：已复用 / 已配置待重启 / 等待本地凭据 / 失败原因；凭据来自获准复用的本人 gh 或单独 PAT，不展示凭据值。
 - 正文：读取通道、是否成功、编号、版本、完整 commit。
+- 工作入口：路由指引已读取 / 缺哪一步。接入不自动执行导入、改图或发布；后续按用户意图加载对应流程，新会话按需重新读取。
 - 后续：网站版本、图片、Figma 哪些尚未验证。
 - 设计师发布准备：本地工作区、运行环境和实际仓库写权限是否就绪；尚未准备时明确不能仅凭读取成功宣称可发布。
 

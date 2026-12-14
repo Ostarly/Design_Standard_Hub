@@ -125,6 +125,8 @@ try {
   assert.equal(await evaluate('[...document.links].some(link => /(^|\\.)github\\.com$/.test(link.hostname))'), false);
   await navigate('/guides/ui-agent');
   await wait('!!document.querySelector(".VPSidebar")');
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".VPNavBarMenu a.VPNavBarMenuLink")].map(a=>a.pathname)'), ['/designs/', '/modules/', '/guides/access-control']);
+  assert.deepEqual(await evaluate('(()=>{const group=[...document.querySelectorAll(".VPSidebar .group")].find(g=>g.textContent.includes("接入说明与用户权限"));return [...group.querySelectorAll("a")].map(a=>a.pathname).filter((v,i,a)=>a.indexOf(v)===i)})()'), ['/guides/access-control', '/guides/import-instructions', '/guides/apply']);
   assert.equal(await evaluate('[...document.querySelectorAll(".VPSidebar a")].some(link => ["/guides/mcp-setup", "/guides/contribution", "/guides/deployment", "/guides/service-verification"].includes(link.pathname))'), false);
   assert.ok(await evaluate('!!document.querySelector(".VPSidebar a[href=\\"/guides/access-control\\"]")'));
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 850, deviceScaleFactor: 1, mobile: true });
@@ -163,11 +165,12 @@ try {
   await screenshot('work/qa/designs-1440.png');
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/');
-  await wait('document.querySelectorAll(".resource-strip a").length === 4');
+  await wait('document.querySelectorAll(".resource-strip a").length === 3');
   assert.ok(await evaluate('!!document.querySelector(".resource-strip a[href=\\"/guides/access-control\\"]")'));
   for (const width of [375, 1440]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 850, deviceScaleFactor: 1, mobile: width < 600 });
     for (const [page, file, choices] of [
+      ['apply', 'docs/guides/ui-agent.md', ['应用规范', 'Flicker', 'O1-A', 'Figma']],
       ['access-control', 'docs/guides/agent-setup.md', ['普通用户', '设计师', '管理员', '无需仓库邀请', 'O1-A']],
       ['import-instructions', 'IMPORT_INSTRUCTIONS.md', ['设计规范', '模块与模块变体', '多张分别导入', '提取模块共性']]
     ]) {
@@ -191,7 +194,7 @@ try {
       assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
     }
   }
-  results.push({ guideLinks: 'MCP setup and import: correct distinct GitHub URLs, manual fallback and first-screen buttons at 375/1440px' });
+  results.push({ guideLinks: 'MCP setup, import and apply: correct distinct GitHub URLs, manual fallback and first-screen buttons at 375/1440px' });
   await navigate('/guides/extractor');
   await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则") && !!document.getElementById("设计师首次准备导入与发布工作区")');
   assert.equal(await evaluate('document.querySelector(".vp-doc a[download]")?.pathname'), '/extractor.md');

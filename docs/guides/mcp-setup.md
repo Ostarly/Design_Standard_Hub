@@ -1,10 +1,10 @@
 # GitHub MCP 与 Figma 接入
 
-角色如何映射到 GitHub Read / Write / Owner、首次连接和管理协作者的步骤见[MCP 接入与权限](/guides/access-control)。
+角色如何映射到 GitHub Read / Write / Owner、首次连接和按意图使用见[MCP 接入与使用](/guides/access-control)。接入后读取同 SHA 的 `docs/guides/agent-router.md`，按 catalog 的 `agentWorkflow` 加载任务指引；已有 MCP 不重复安装。
 
 ## 快速接入先看这里
 
-请从[MCP 接入与权限](/guides/access-control)复制接入指引的 GitHub 链接，发给 Agent。首次只验证连接和正文读取；以下为图片、版本与写连接的技术补充。网站不可达不阻塞 MCP 认证验证，后续可使用明确锁定的仓库 SHA 并说明未核对 Dashboard。
+请从[MCP 接入与使用](/guides/access-control)复制接入指引的 GitHub 链接，发给 Agent。首次验证连接、正文读取和路由指引加载；以下为图片、版本与写连接的技术补充。网站不可达不阻塞 MCP 认证验证，后续可使用明确锁定的仓库 SHA 并说明未核对 Dashboard。
 
 Codex 远程配置通过环境变量提供本人凭据：优先在用户同意后复用已核验账号的 `gh` Token，没有可用凭据时再创建 PAT。完整 TOML 见[本地接入指引](/guides/agent-setup)。不默认运行 GitHub OAuth，不混用其他客户端的 transport 字段。依据：`github/github-mcp-server/docs/installation-guides/install-codex.md`（2026-12-09 核对）。
 
