@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
-const { publicOrigin, repository } = JSON.parse(readFileSync(new URL('../hub.config.json', import.meta.url), 'utf8'));
+const { repository } = JSON.parse(readFileSync(new URL('../hub.config.json', import.meta.url), 'utf8'));
 const library = JSON.parse(readFileSync('docs/catalog.json', 'utf8'));
 const allCards = `document.querySelectorAll(".variant-card").length === ${library.variants.length}`;
 
@@ -157,28 +157,7 @@ try {
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await screenshot('work/qa/designs-375.png');
   results.push({ designStandards: 'Flicker and all nine parameter categories are visible' });
-  await navigate('/guides/access-control');
-  await wait('!!document.querySelector(".agent-setup-share button")');
-  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true, 'MCP access guide overflows at 375px');
-  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("普通用户") && document.querySelector(".vp-doc").textContent.includes("设计师") && document.querySelector(".vp-doc").textContent.includes("管理员")'));
-  assert.equal(await evaluate('document.querySelector(".agent-setup-share .setup-url").href'), new URL('/agent-setup.md', publicOrigin).href);
-  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__setupCopied=text}}})');
-  await evaluate('document.querySelector(".agent-setup-share button").click()');
-  await wait('!!window.__setupCopied');
-  assert.equal(await evaluate('window.__setupCopied'), readFileSync('docs/guides/agent-setup.md', 'utf8'));
-  assert.doesNotMatch(await evaluate('window.__setupCopied'), /127\.0\.0\.1|localhost/);
-  await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw Error("Clipboard denied")}}})');
-  await evaluate('document.querySelector(".agent-setup-share button").click()');
-  await wait('!!document.querySelector(".agent-setup-share textarea")');
-  assert.equal(await evaluate('document.querySelector(".agent-setup-share textarea").value'), await evaluate('window.__setupCopied'));
-  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-  await screenshot('work/qa/access-control-375.png');
-  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("读取规范不需要仓库邀请")'));
-  results.push({ access: 'Full Markdown copy + clipboard fallback + public repository access + 375px layout passed' });
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
-  await navigate('/guides/access-control');
-  await wait('!!document.querySelector(".agent-setup-share")');
-  await screenshot('work/qa/access-control-1440.png');
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');
   await screenshot('work/qa/designs-1440.png');
@@ -186,31 +165,37 @@ try {
   await navigate('/');
   await wait('document.querySelectorAll(".resource-strip a").length === 4');
   assert.ok(await evaluate('!!document.querySelector(".resource-strip a[href=\\"/guides/access-control\\"]")'));
-  const importUrl = `${repository}/blob/demo/IMPORT_INSTRUCTIONS.md`;
   for (const width of [375, 1440]) {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 850, deviceScaleFactor: 1, mobile: width < 600 });
-    await navigate('/guides/import-instructions');
-    await wait('!!document.querySelector(".import-instructions-share button")');
-    const guide = await evaluate('document.querySelector(".vp-doc").innerText');
-    assert.ok(['设计规范', '模块与模块变体', '多张分别导入', '提取模块共性'].every(choice => guide.includes(choice)));
-    assert.doesNotMatch(guide, /git clone|自适应布局必填规则|get_file_contents/);
-    assert.ok(await evaluate('document.querySelector(".import-instructions-share button").getBoundingClientRect().bottom <= innerHeight'));
-    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
-    await screenshot(`work/qa/import-instructions-${width}.png`);
-    await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__importCopied=text}}})');
-    await evaluate('document.querySelector(".import-instructions-share button").click()');
-    await wait('!!window.__importCopied');
-    assert.equal(await evaluate('window.__importCopied'), importUrl);
-    await evaluate('navigator.clipboard.writeText=async()=>{throw Error("Clipboard denied")}; void 0');
-    await evaluate('document.querySelector(".import-instructions-share button").click()');
-    await wait('!!document.querySelector(".import-instructions-share textarea[readonly]")');
-    assert.equal(await evaluate('document.querySelector(".import-instructions-share textarea").value'), importUrl);
-    assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    for (const [page, file, choices] of [
+      ['access-control', 'docs/guides/agent-setup.md', ['普通用户', '设计师', '管理员', '无需仓库邀请', 'O1-A']],
+      ['import-instructions', 'IMPORT_INSTRUCTIONS.md', ['设计规范', '模块与模块变体', '多张分别导入', '提取模块共性']]
+    ]) {
+      const expectedUrl = repository + '/blob/demo/' + file;
+      await navigate('/guides/' + page);
+      await wait('!!document.querySelector(".guide-link-share button")');
+      const guide = await evaluate('document.querySelector(".vp-doc").innerText');
+      assert.ok(choices.every(choice => guide.includes(choice)), page);
+      assert.doesNotMatch(guide, /复制完整 Markdown|git clone|自适应布局必填规则|get_file_contents/);
+      assert.ok(await evaluate('document.querySelector(".guide-link-share button").getBoundingClientRect().bottom <= innerHeight'));
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+      await screenshot(`work/qa/${page}-${width}.png`);
+      await evaluate('Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__linkCopied=text}}})');
+      await evaluate('document.querySelector(".guide-link-share button").click()');
+      await wait('!!window.__linkCopied');
+      assert.equal(await evaluate('window.__linkCopied'), expectedUrl);
+      await evaluate('navigator.clipboard.writeText=async()=>{throw Error("Clipboard denied")}; void 0');
+      await evaluate('document.querySelector(".guide-link-share button").click()');
+      await wait('!!document.querySelector(".guide-link-share textarea[readonly]")');
+      assert.equal(await evaluate('document.querySelector(".guide-link-share textarea").value'), expectedUrl);
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    }
   }
+  results.push({ guideLinks: 'MCP setup and import: correct distinct GitHub URLs, manual fallback and first-screen buttons at 375/1440px' });
   await navigate('/guides/extractor');
   await wait('!!document.getElementById("每份-variant-必须交代的五项布局信息") && !!document.getElementById("自适应布局必填规则") && !!document.getElementById("设计师首次准备导入与发布工作区")');
   assert.equal(await evaluate('document.querySelector(".vp-doc a[download]")?.pathname'), '/extractor.md');
-  results.push({ importGuide: 'Compact guide, GitHub URL copy and manual fallback at 375/1440px; detailed guide anchors preserved' });
+  results.push({ importGuide: 'Detailed guide anchors preserved' });
   for (const skill of library.importSkills) {
     await navigate(skill.url);
     await wait('!!document.querySelector(".vp-doc a[download]")');

@@ -12,7 +12,7 @@
 
 规范仓库现已公开。普通用户完成 GitHub MCP 登录后可读取公开仓库，无需仓库邀请；设计师修改仍需仓库写权限，管理员为 Owner。网页继续保持静态，不承担注册或角色判断；连接与写权限设置见 [MCP 接入与权限](docs/guides/access-control.md)。
 
-首次连接可在接入页直接复制完整 Markdown 指引发给 Agent，由它在用户本地检查连接、配置官方 MCP 并引导授权；网页只保留基础接入与权限说明。
+首次连接时，从「MCP 接入与权限」复制 `demo` 分支上 [接入指引](docs/guides/agent-setup.md) 的 GitHub 链接发给 Agent。角色选择、授权与规范读取验证都在本地 Agent 中完成。
 
 ## 按编号使用规范
 
