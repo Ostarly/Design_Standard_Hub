@@ -145,7 +145,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['B-A', 'CP1-A', 'CP1-B', 'CP2-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O2-A', 'O3-A']);
+  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O2-A', 'O3-A']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -164,7 +164,6 @@ test('imported onboarding references are catalogued without a fabricated parent 
 test('standard codes resolve uniquely and stay stable across names, versions and new variants', t => {
   const { variants } = buildCatalog();
   assert.deepEqual(variants.map(v => [v.code, v.id]), [
-    ['B-A', 'benefits-variant-a'],
     ['CP1-A', 'coin-purchase-recharge-variant-a'],
     ['CP1-B', 'coin-purchase-recharge-variant-b'],
     ['CP2-A', 'coin-purchase-retention-variant-a'],
