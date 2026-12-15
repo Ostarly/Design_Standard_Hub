@@ -8,6 +8,8 @@ const topLevelModules = catalog.modules.filter(m => m.parent === null);
 const moduleVariants = (moduleId: string) => catalog.variants.filter(variant =>
   variant.module === moduleId || catalog.modules.some(child => child.id === variant.module && child.parent === moduleId)
 );
+const requestedModule = computed(() => props.module ? catalog.modules.find(module => module.id === props.module) : undefined);
+const isSubpage = computed(() => Boolean(requestedModule.value?.parent));
 const filtered = computed(() => catalog.variants.filter(v =>
   (!props.module || moduleVariants(props.module).includes(v)) &&
   (status.value === 'all' || v.status === status.value) &&
@@ -26,16 +28,24 @@ const groups = computed(() => (props.module ? catalog.modules.filter(m => m.id =
       </div>
     </div>
     <p class="results-count" role="status">{{ filtered.length }} 个 Variant</p>
-    <details v-for="group in groups" :key="group.module.id" class="module-disclosure">
-      <summary><span><strong>{{ group.module.code }} · {{ group.module.name }}</strong><small>{{ group.module.summary }}</small></span><span class="disclosure-count">{{ group.variants.length }} 个 Variant <span class="disclosure-arrow" aria-hidden="true">⌄</span></span></summary>
-      <div class="module-overview"><a :href="group.module.url">查看模块概览 →</a></div>
-      <div class="variant-grid">
-      <a v-for="v in group.variants" :key="v.id" :href="v.url" class="variant-card">
+    <div v-if="isSubpage" class="variant-grid">
+      <a v-for="v in filtered" :key="v.id" :href="v.url" class="variant-card">
         <div class="variant-image"><img :src="v.preview.url" :alt="`${v.name} 参考图`" loading="lazy" width="360" height="476" /><span class="variant-letter">{{ v.code }}</span></div>
         <div class="variant-info"><div class="card-kicker"><span>{{ catalog.modules.find(m => m.id === v.module)?.name }}</span><span :class="['status-label', v.status]">{{ v.status }}</span></div><h3>{{ v.name }}</h3><p>{{ v.summary }}</p><div class="card-footer"><span>v{{ v.version }}</span><span>{{ v.example ? '示意图 · 未批准' : '查看规范' }}</span></div></div>
       </a>
-      </div>
-    </details>
+    </div>
+    <template v-else>
+      <details v-for="group in groups" :key="group.module.id" class="module-disclosure" open>
+        <summary><span><strong>{{ group.module.code }} · {{ group.module.name }}</strong><small>{{ group.module.summary }}</small></span><span class="disclosure-count">{{ group.variants.length }} 个 Variant <span class="disclosure-arrow" aria-hidden="true">⌄</span></span></summary>
+        <div class="module-overview"><a :href="group.module.url">查看模块概览 →</a></div>
+        <div class="variant-grid">
+        <a v-for="v in group.variants" :key="v.id" :href="v.url" class="variant-card">
+          <div class="variant-image"><img :src="v.preview.url" :alt="`${v.name} 参考图`" loading="lazy" width="360" height="476" /><span class="variant-letter">{{ v.code }}</span></div>
+          <div class="variant-info"><div class="card-kicker"><span>{{ catalog.modules.find(m => m.id === v.module)?.name }}</span><span :class="['status-label', v.status]">{{ v.status }}</span></div><h3>{{ v.name }}</h3><p>{{ v.summary }}</p><div class="card-footer"><span>v{{ v.version }}</span><span>{{ v.example ? '示意图 · 未批准' : '查看规范' }}</span></div></div>
+        </a>
+        </div>
+      </details>
+    </template>
     <div v-if="!filtered.length" class="empty-state"><h3>没有匹配的 Variant</h3><p>试试其他关键词、模块或状态。</p><button @click="query = ''; status = 'all'">清除筛选</button></div>
   </section>
 </template>

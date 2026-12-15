@@ -62,10 +62,8 @@ try {
     if (width === 375 || width === 1440) await screenshot(`work/qa/home-${width}.png`);
     await navigate('/modules/');
     await wait(allCards);
-    assert.equal(await evaluate('document.querySelector(".module-disclosure").open'), false);
-    assert.equal(await evaluate('document.querySelector(".variant-card").checkVisibility()'), false);
-    await evaluate('document.querySelector(".module-disclosure summary").click()');
-    await wait('document.querySelector(".module-disclosure").open');
+    assert.equal(await evaluate('document.querySelector(".module-disclosure").open'), true);
+    assert.equal(await evaluate('document.querySelector(".variant-card").checkVisibility()'), true);
     // Background tabs can defer lazy images indefinitely; explicit decode tests the actual image bytes.
     await evaluate(`Promise.all([...document.querySelectorAll('.variant-card img')].map(async image=>{image.loading='eager';await image.decode()}))`);
     await wait('[...document.querySelectorAll(".variant-card img")].every(i=>i.complete&&i.naturalWidth>0)');
@@ -134,6 +132,12 @@ try {
     await navigate(page);
     await wait(`document.querySelectorAll(".variant-card").length === ${count}`);
     if (count === 1) assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `${page}variant-a/`);
+    if (page === '/modules/onboarding/') {
+      assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 1);
+      assert.equal(await evaluate('document.querySelector(".module-disclosure").open'), true);
+    } else {
+      assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 0);
+    }
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   }
   await navigate('/modules/onboarding/login/variant-a/');

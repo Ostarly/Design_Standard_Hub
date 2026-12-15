@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "3ea5e1fb41ed91670df4f640cb2061057a6072a2e2887432ca16a27229acb4db",
+  "contentRevision": "6b048500221b672140349b4c92e0f43acbae35b6c82d7eed9e03206068fc0884",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
