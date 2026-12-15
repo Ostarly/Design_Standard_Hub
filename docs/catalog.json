@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "739fda6f7f3551e40a4abd0b2e99a696771f2b7c76059bb0b77e527931dbe011",
+  "contentRevision": "cf66495872838d8f953dd113b7d0506599d115f5f48028b61e52c6dfa80946d2",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -116,8 +116,8 @@
       "module": "benefits",
       "variant": "A",
       "name": "权益 A · 会员总览与订阅",
-      "summary": "顶栏 + 内容列（眉题 / 衬线大标题 / 正文 / 权益卡组）的纵向节奏；卡片固定 358 宽、圆角 14，三档套餐卡 110×126 横排，主按钮贴底固定 354×51。",
-      "version": "0.1.0",
+      "summary": "会员总览、订阅套餐、金币充值、每日奖励、挽留与价格明细共 11 屏；主内容列 16 边距，弹层使用 342 宽模态或全宽底部抽屉，会员订阅为整宽纵向套餐行。",
+      "version": "0.2.0",
       "status": "draft",
       "example": false,
       "tags": [
@@ -136,7 +136,7 @@
       "preview": {
         "path": "docs/public/references/benefits-variant-a/preview.png",
         "url": "/references/benefits-variant-a/preview.png",
-        "sha256": "91f3560dc539ce99e8d9e5f2f8ffcae348c4aad43f77289a975c8307bf8ab2f6"
+        "sha256": "392431b215d53c0b6f9be5c4364cca790368f20aca3250f530ebb17ae82339ba"
       },
       "code": "B-A",
       "parentVariant": null,
