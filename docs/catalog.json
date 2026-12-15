@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "cf66495872838d8f953dd113b7d0506599d115f5f48028b61e52c6dfa80946d2",
+  "contentRevision": "c7265789596633b17ae597cdc75ae3b94774600bd7e6c63a5c0ea63be00af12b",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -68,10 +68,91 @@
       "id": "benefits",
       "code": "B",
       "parent": null,
-      "name": "权益",
-      "summary": "会员与金币的权益总览、订阅套餐、钱包与充值、价格明细及付费挽留的布局与层级。",
+      "name": "权益（已停用）",
+      "summary": "已停用并拆分为会员订阅 M 与金币购买 CP；保留编号 B 的占位记录。",
       "path": "docs/modules/benefits/index.md",
       "url": "/modules/benefits/"
+    },
+    {
+      "id": "coin-purchase",
+      "code": "CP",
+      "parent": null,
+      "name": "金币购买",
+      "summary": "金币充值整页、聊天内充值抽屉与金币充值挽留弹窗的布局和支付状态。",
+      "path": "docs/modules/coin-purchase/index.md",
+      "url": "/modules/coin-purchase/"
+    },
+    {
+      "id": "coin-purchase-recharge",
+      "code": "CP1",
+      "parent": "coin-purchase",
+      "name": "金币充值",
+      "summary": "金币充值整页与聊天内充值抽屉的金币包、余额与支付入口。",
+      "path": "docs/modules/coin-purchase/recharge/index.md",
+      "url": "/modules/coin-purchase/recharge/"
+    },
+    {
+      "id": "coin-purchase-retention",
+      "code": "CP2",
+      "parent": "coin-purchase",
+      "name": "挽留弹窗",
+      "summary": "金币充值页的挽留模态框与促销金币包。",
+      "path": "docs/modules/coin-purchase/retention/index.md",
+      "url": "/modules/coin-purchase/retention/"
+    },
+    {
+      "id": "membership-active",
+      "code": "M2",
+      "parent": "membership",
+      "name": "已订阅会员",
+      "summary": "已订阅状态下的会员总览与聊天内订阅摘要。",
+      "path": "docs/modules/membership/active/index.md",
+      "url": "/modules/membership/active/"
+    },
+    {
+      "id": "membership-benefits",
+      "code": "M3",
+      "parent": "membership",
+      "name": "会员权益",
+      "summary": "会员权益展开抽屉的 7 项权益详情与确认操作。",
+      "path": "docs/modules/membership/benefits/index.md",
+      "url": "/modules/membership/benefits/"
+    },
+    {
+      "id": "membership-daily",
+      "code": "M4",
+      "parent": "membership",
+      "name": "每日金币",
+      "summary": "VIP 每日金币奖励弹窗的金额、余额与领取反馈。",
+      "path": "docs/modules/membership/daily/index.md",
+      "url": "/modules/membership/daily/"
+    },
+    {
+      "id": "membership",
+      "code": "M",
+      "parent": null,
+      "name": "会员订阅",
+      "summary": "会员订阅、已订阅会员、会员权益、每日金币与价格明细的布局与状态。",
+      "path": "docs/modules/membership/index.md",
+      "url": "/modules/membership/"
+    },
+    {
+      "id": "membership-price-details",
+      "code": "M5",
+      "parent": "membership",
+      "name": "价格明细",
+      "summary": "Weekly 与 6 Months 会员订阅价格及金币价值明细弹窗。",
+      "path": "docs/modules/membership/price-details/index.md",
+      "url": "/modules/membership/price-details/"
+    },
+    {
+      "id": "membership-subscription",
+      "code": "M1",
+      "parent": "membership",
+      "name": "订阅套餐",
+      "summary": "会员订阅页与聊天内订阅抽屉的套餐选择、权益列表与价格法务入口。",
+      "path": "docs/modules/membership/subscription/index.md",
+      "url": "/modules/membership/subscription/"
     },
     {
       "id": "onboarding",
@@ -118,7 +199,7 @@
       "name": "权益 A · 会员总览与订阅",
       "summary": "会员总览、订阅套餐、金币充值、每日奖励、挽留与价格明细共 11 屏；主内容列 16 边距，弹层使用 342 宽模态或全宽底部抽屉，会员订阅为整宽纵向套餐行。",
       "version": "0.2.0",
-      "status": "draft",
+      "status": "deprecated",
       "example": false,
       "tags": [
         "benefits",
@@ -139,6 +220,340 @@
         "sha256": "392431b215d53c0b6f9be5c4364cca790368f20aca3250f530ebb17ae82339ba"
       },
       "code": "B-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "coin-purchase-recharge-variant-a",
+      "module": "coin-purchase-recharge",
+      "variant": "A",
+      "name": "金币充值 A · 整页充值",
+      "summary": "金币充值整页：余额卡、2×3 金币包、说明、Continue 与 Continue with IAP 两个支付入口。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "coins",
+        "recharge",
+        "purchase"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/coin-purchase/recharge/variant-a/index.md",
+      "url": "/modules/coin-purchase/recharge/variant-a/",
+      "preview": {
+        "path": "docs/public/references/coin-purchase-recharge-variant-a/preview.png",
+        "url": "/references/coin-purchase-recharge-variant-a/preview.png",
+        "sha256": "61396d5a86a38399dd2d2e08d64df17bf8f28a95b430d79b6b85452ee52322cb"
+      },
+      "code": "CP1-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "coin-purchase-recharge-variant-b",
+      "module": "coin-purchase-recharge",
+      "variant": "B",
+      "name": "金币充值 B · 聊天内充值弹窗",
+      "summary": "聊天场景中的金币充值抽屉：Coins/Premium 分段、余额行、选择金币包提示、2×3 金币包、Got it 与支持说明。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "coins",
+        "recharge",
+        "sheet"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/coin-purchase/recharge/variant-b/index.md",
+      "url": "/modules/coin-purchase/recharge/variant-b/",
+      "preview": {
+        "path": "docs/public/references/coin-purchase-recharge-variant-b/preview.png",
+        "url": "/references/coin-purchase-recharge-variant-b/preview.png",
+        "sha256": "1dfeb5439d81c03430f9bf1ec314d17697cd7161ae22410ecfbe339810b4f9b0"
+      },
+      "code": "CP1-B",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "coin-purchase-retention-variant-a",
+      "module": "coin-purchase-retention",
+      "variant": "A",
+      "name": "挽留弹窗 A · 金币购买挽留",
+      "summary": "金币充值页上的挽留模态框：Please wait、促销金币包 1,250 coins、25% OFF 徽标、Weekly $18.99 主按钮与 Exit anyway。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "coins",
+        "retention",
+        "modal"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/coin-purchase/retention/variant-a/index.md",
+      "url": "/modules/coin-purchase/retention/variant-a/",
+      "preview": {
+        "path": "docs/public/references/coin-purchase-retention-variant-a/preview.png",
+        "url": "/references/coin-purchase-retention-variant-a/preview.png",
+        "sha256": "7178bbe4492eee1aab033c5d275c4fd23181b766d07a81b6941a5c41e5935816"
+      },
+      "code": "CP2-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-active-variant-a",
+      "module": "membership-active",
+      "variant": "A",
+      "name": "已订阅会员 A · 会员总览",
+      "summary": "已订阅状态下的会员总览：订阅卡、每日 VIP 金币卡、余额卡与两列权益网格；底部状态 pill 与 Manage Subscription。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "overview",
+        "active"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/active/variant-a/index.md",
+      "url": "/modules/membership/active/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-active-variant-a/preview.png",
+        "url": "/references/membership-active-variant-a/preview.png",
+        "sha256": "392431b215d53c0b6f9be5c4364cca790368f20aca3250f530ebb17ae82339ba"
+      },
+      "code": "M2-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-active-variant-b",
+      "module": "membership-active",
+      "variant": "B",
+      "name": "已订阅会员 B · 聊天内摘要弹窗",
+      "summary": "聊天场景中的已订阅摘要抽屉：Coins/Premium 分段、4 个权益 tile、Active Subscription 摘要卡、Manage Subscription 与脚注。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "active",
+        "sheet",
+        "summary"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/active/variant-b/index.md",
+      "url": "/modules/membership/active/variant-b/",
+      "preview": {
+        "path": "docs/public/references/membership-active-variant-b/preview.png",
+        "url": "/references/membership-active-variant-b/preview.png",
+        "sha256": "dac6d7702e0a3875091fa1e1202ecd8f828f5633d98ec9d0a6a79827795ac997"
+      },
+      "code": "M2-B",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-benefits-variant-a",
+      "module": "membership-benefits",
+      "variant": "A",
+      "name": "会员权益 A · 权益展开抽屉",
+      "summary": "会员权益展开底部抽屉：7 项权益详情、分隔线、说明与 Got it 主按钮；底层会员页面被遮罩覆盖。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "benefits",
+        "sheet"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/benefits/variant-a/index.md",
+      "url": "/modules/membership/benefits/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-benefits-variant-a/preview.png",
+        "url": "/references/membership-benefits-variant-a/preview.png",
+        "sha256": "55eadfb2ad9124475b3b4c0bdf66980f61eaeec9963ca1a82d6f9a47939651e4"
+      },
+      "code": "M3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-daily-variant-a",
+      "module": "membership-daily",
+      "variant": "A",
+      "name": "每日金币 A · 每日奖励弹窗",
+      "summary": "会员页面上的每日金币奖励模态框：金币图形、+100 coins、余额行、Got it 与明日再来脚注。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "daily-reward",
+        "modal"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/daily/variant-a/index.md",
+      "url": "/modules/membership/daily/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-daily-variant-a/preview.png",
+        "url": "/references/membership-daily-variant-a/preview.png",
+        "sha256": "c014b320d9edb42e107f4e0426d1be0ef1b8970c11a87cc0a50068619ad10941"
+      },
+      "code": "M4-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-price-details-variant-a",
+      "module": "membership-price-details",
+      "variant": "A",
+      "name": "价格明细 A · Weekly 金币价值",
+      "summary": "Weekly 订阅的金币价值明细模态框：付款后到账、7 天每日奖励、Total coins、Nominal coin value、折扣徽标、Legal 与 Got it。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "price-details",
+        "modal",
+        "weekly"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/price-details/variant-a/index.md",
+      "url": "/modules/membership/price-details/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-price-details-variant-a/preview.png",
+        "url": "/references/membership-price-details-variant-a/preview.png",
+        "sha256": "fc38d2537ba46ac8fc9b3285d60a0389011092c8ac78e4811f66ea5a9105734a"
+      },
+      "code": "M5-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-price-details-variant-b",
+      "module": "membership-price-details",
+      "variant": "B",
+      "name": "价格明细 B · 6 Months 金币价值",
+      "summary": "6 Months 订阅的金币价值明细模态框：付款后到账、180 天每日奖励、Total coins、名义价值、金币价值折扣与订阅价格折扣、Legal 与 Got it。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "price-details",
+        "modal",
+        "six-months"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/price-details/variant-b/index.md",
+      "url": "/modules/membership/price-details/variant-b/",
+      "preview": {
+        "path": "docs/public/references/membership-price-details-variant-b/preview.png",
+        "url": "/references/membership-price-details-variant-b/preview.png",
+        "sha256": "51d117cb90a629b3587139cc1a218f6f89c53b5e50bf8c803ae858b0ad44544f"
+      },
+      "code": "M5-B",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-subscription-variant-a",
+      "module": "membership-subscription",
+      "variant": "A",
+      "name": "订阅套餐 A · 整宽套餐行",
+      "summary": "会员订阅整页：5 行权益列表与 Weekly/Monthly/6 Months 三档整宽纵向套餐行；主按钮、法务与恢复购买位于底部区域。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "subscription",
+        "paywall"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/subscription/variant-a/index.md",
+      "url": "/modules/membership/subscription/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-subscription-variant-a/preview.png",
+        "url": "/references/membership-subscription-variant-a/preview.png",
+        "sha256": "f8f34976503fe9bb4eb9a20494673cf48e01de6bfa162383d5360d22348958b0"
+      },
+      "code": "M1-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-subscription-variant-b",
+      "module": "membership-subscription",
+      "variant": "B",
+      "name": "订阅套餐 B · 聊天内订阅弹窗",
+      "summary": "聊天钱包抽屉内的订阅套餐：Coins/Premium 分段、4 个权益 tile、钱包价值卡、三列套餐卡与 Get Premium 按钮。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "subscription",
+        "sheet",
+        "wallet"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership/subscription/variant-b/index.md",
+      "url": "/modules/membership/subscription/variant-b/",
+      "preview": {
+        "path": "docs/public/references/membership-subscription-variant-b/preview.png",
+        "url": "/references/membership-subscription-variant-b/preview.png",
+        "sha256": "b99cc01b2b564df3fe8eab28a475efcc463bce7f9b466d6b0cae5ba757d32986"
+      },
+      "code": "M1-B",
       "parentVariant": null,
       "childVariants": []
     },
