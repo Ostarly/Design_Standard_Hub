@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "c7265789596633b17ae597cdc75ae3b94774600bd7e6c63a5c0ea63be00af12b",
+  "contentRevision": "3ea5e1fb41ed91670df4f640cb2061057a6072a2e2887432ca16a27229acb4db",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -64,15 +64,6 @@
     }
   ],
   "modules": [
-    {
-      "id": "benefits",
-      "code": "B",
-      "parent": null,
-      "name": "权益（已停用）",
-      "summary": "已停用并拆分为会员订阅 M 与金币购买 CP；保留编号 B 的占位记录。",
-      "path": "docs/modules/benefits/index.md",
-      "url": "/modules/benefits/"
-    },
     {
       "id": "coin-purchase",
       "code": "CP",
@@ -192,37 +183,6 @@
     }
   ],
   "variants": [
-    {
-      "id": "benefits-variant-a",
-      "module": "benefits",
-      "variant": "A",
-      "name": "权益 A · 会员总览与订阅",
-      "summary": "会员总览、订阅套餐、金币充值、每日奖励、挽留与价格明细共 11 屏；主内容列 16 边距，弹层使用 342 宽模态或全宽底部抽屉，会员订阅为整宽纵向套餐行。",
-      "version": "0.2.0",
-      "status": "deprecated",
-      "example": false,
-      "tags": [
-        "benefits",
-        "membership",
-        "coins",
-        "paywall"
-      ],
-      "modes": [
-        "Enforce",
-        "Inherit",
-        "Adaptive"
-      ],
-      "path": "docs/modules/benefits/variant-a/index.md",
-      "url": "/modules/benefits/variant-a/",
-      "preview": {
-        "path": "docs/public/references/benefits-variant-a/preview.png",
-        "url": "/references/benefits-variant-a/preview.png",
-        "sha256": "392431b215d53c0b6f9be5c4364cca790368f20aca3250f530ebb17ae82339ba"
-      },
-      "code": "B-A",
-      "parentVariant": null,
-      "childVariants": []
-    },
     {
       "id": "coin-purchase-recharge-variant-a",
       "module": "coin-purchase-recharge",
