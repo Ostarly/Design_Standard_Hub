@@ -145,7 +145,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['B-A', 'O1-A', 'O2-A', 'O3-A']);
+  assert.deepEqual(a.variants.map(v => v.code), ['B-A', 'CP1-A', 'CP1-B', 'CP2-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O2-A', 'O3-A']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -159,12 +159,20 @@ test('imported onboarding references are catalogued without a fabricated parent 
   const { variants } = buildCatalog();
   const onboarding = variants.filter(item => item.module.startsWith('onboarding-'));
   assert.deepEqual(onboarding.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
-  assert.ok(variants.every(item => !item.example && item.status === 'draft' && item.parentVariant === null));
+  assert.ok(onboarding.every(item => !item.example && item.status === 'draft' && item.parentVariant === null));
 });
 test('standard codes resolve uniquely and stay stable across names, versions and new variants', t => {
   const { variants } = buildCatalog();
   assert.deepEqual(variants.map(v => [v.code, v.id]), [
     ['B-A', 'benefits-variant-a'],
+    ['CP1-A', 'coin-purchase-recharge-variant-a'],
+    ['CP1-B', 'coin-purchase-recharge-variant-b'],
+    ['CP2-A', 'coin-purchase-retention-variant-a'],
+    ['M2-A', 'membership-active-variant-a'], ['M2-B', 'membership-active-variant-b'],
+    ['M3-A', 'membership-benefits-variant-a'],
+    ['M4-A', 'membership-daily-variant-a'],
+    ['M5-A', 'membership-price-details-variant-a'], ['M5-B', 'membership-price-details-variant-b'],
+    ['M1-A', 'membership-subscription-variant-a'], ['M1-B', 'membership-subscription-variant-b'],
     ['O1-A', 'onboarding-login-variant-a'], ['O2-A', 'onboarding-name-variant-a'], ['O3-A', 'onboarding-photo-variant-a']
   ]);
   const dir = fixture(t);
