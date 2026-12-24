@@ -98,10 +98,17 @@ try {
     assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `/modules/onboarding/${page}/variant-a/`);
     assert.equal(await evaluate('document.querySelector(".variant-letter").textContent'), code.trim().toUpperCase());
   }
-  await input('.gallery-search input', 'O1-B'); await wait('!!document.querySelector(".empty-state")');
+  await input('.gallery-search input', 'O1-B');
+  await wait('document.querySelectorAll(".variant-card").length === 1');
+  assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), '/modules/onboarding/login/variant-b/');
+  assert.equal(await evaluate('document.querySelector(".variant-letter").textContent'), 'O1-B');
+  assert.ok(await evaluate('document.querySelector(".variant-card").textContent.includes("02-A")'));
+  await input('.gallery-search input', '02-A');
+  await wait('document.querySelectorAll(".variant-card").length === 1');
+  assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), '/modules/onboarding/login/variant-b/');
   await input('.gallery-search input', '');
   await input('.search-controls select', 'published'); await wait('!!document.querySelector(".empty-state")');
-  results.push({ filters: 'disclosure click + keyboard + tag + names + standard codes (case/whitespace) + unknown code + no-results + clear + published-empty passed' });
+  results.push({ filters: 'disclosure click + keyboard + tag + names + standard codes (case/whitespace) + new code + source name + no-results + clear + published-empty passed' });
   await navigate('/modules/onboarding/login/variant-a/');
   await wait('!!document.querySelector(".reference-open")');
   assert.ok(await evaluate('document.querySelector(".variant-meta").textContent.includes("0.4.0")'));
@@ -128,10 +135,11 @@ try {
   assert.equal(await evaluate('[...document.querySelectorAll(".VPSidebar a")].some(link => ["/guides/mcp-setup", "/guides/contribution", "/guides/deployment", "/guides/service-verification"].includes(link.pathname))'), false);
   assert.ok(await evaluate('!!document.querySelector(".VPSidebar a[href=\\"/guides/access-control\\"]")'));
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 850, deviceScaleFactor: 1, mobile: true });
-  for (const [page, count] of [['/modules/onboarding/', 3], ['/modules/onboarding/login/', 1], ['/modules/onboarding/name/', 1], ['/modules/onboarding/photo/', 1]]) {
+  for (const [page, count] of [['/modules/onboarding/', 4], ['/modules/onboarding/login/', 2], ['/modules/onboarding/name/', 1], ['/modules/onboarding/photo/', 1]]) {
     await navigate(page);
     await wait(`document.querySelectorAll(".variant-card").length === ${count}`);
     if (count === 1) assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `${page}variant-a/`);
+    if (page === '/modules/onboarding/login/') assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-card")].map(a=>a.pathname)'), ['/modules/onboarding/login/variant-a/', '/modules/onboarding/login/variant-b/']);
     if (page === '/modules/onboarding/') {
       assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 1);
       assert.equal(await evaluate('document.querySelector(".module-disclosure").open'), true);
@@ -144,6 +152,14 @@ try {
   await wait('!!document.querySelector(".variant-meta")');
   assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===850&&img.naturalHeight===1850})()`));
   assert.equal(await evaluate('document.querySelector(".vp-doc").textContent.includes("继承自")'), false);
+  await navigate('/modules/onboarding/login/variant-b/');
+  await wait('!!document.querySelector(".variant-meta")');
+  assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===1392&&img.naturalHeight===3012})()`));
+  assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), 'O1-B');
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("02-A")'));
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Business Preservation")'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  await screenshot('work/qa/variant-b-375.png');
   await navigate('/modules/onboarding/name/variant-a/');
   await wait('!!document.querySelector(".variant-meta")');
   assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===390&&img.naturalHeight===844})()`));
@@ -154,7 +170,7 @@ try {
   assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===360&&img.naturalHeight===776})()`));
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("两段进度均为强调色")'));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-  results.push({ onboarding: 'Three real references render; parent flow, name entry and photo step inconsistencies remain explicit' });
+  results.push({ onboarding: 'Four onboarding references render; parent flow, name entry and photo step inconsistencies remain explicit' });
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');
