@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "6b048500221b672140349b4c92e0f43acbae35b6c82d7eed9e03206068fc0884",
+  "contentRevision": "20164d472fce8c9624e45793032b78b852bc639adfa954b1492b6814b1a266c4",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -543,6 +543,35 @@
         "sha256": "36b111f4175d855f316c689e069fab3b5d145794d3815eed8418e0228709a19e"
       },
       "code": "O1-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "onboarding-login-variant-b",
+      "module": "onboarding-login",
+      "variant": "B",
+      "name": "登录页 02-A · 照片背景与左对齐欢迎",
+      "summary": "全出血照片背景叠加白色渐变；衬线字标与说明左对齐，主按钮和协议组成靠下的操作组；主按钮为内容列通栏、高约 62，协议居中换行。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "onboarding",
+        "login"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/onboarding/login/variant-b/index.md",
+      "url": "/modules/onboarding/login/variant-b/",
+      "preview": {
+        "path": "docs/public/references/onboarding-login-variant-b/reference.webp",
+        "url": "/references/onboarding-login-variant-b/reference.webp",
+        "sha256": "cc92e5d2e145fe5838ab5df3e774253b64a10afd70a201601a2fae563b8bc9fb"
+      },
+      "code": "O1-B",
       "parentVariant": null,
       "childVariants": []
     },

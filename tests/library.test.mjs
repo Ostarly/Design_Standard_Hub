@@ -145,7 +145,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O2-A', 'O3-A']);
+  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -158,7 +158,7 @@ test('design standards index all nine parameter sections independently of varian
 test('imported onboarding references are catalogued without a fabricated parent flow', () => {
   const { variants } = buildCatalog();
   const onboarding = variants.filter(item => item.module.startsWith('onboarding-'));
-  assert.deepEqual(onboarding.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
+  assert.deepEqual(onboarding.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-login-variant-b', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
   assert.ok(onboarding.every(item => !item.example && item.status === 'draft' && item.parentVariant === null));
 });
 test('standard codes resolve uniquely and stay stable across names, versions and new variants', t => {
@@ -172,7 +172,7 @@ test('standard codes resolve uniquely and stay stable across names, versions and
     ['M4-A', 'membership-daily-variant-a'],
     ['M5-A', 'membership-price-details-variant-a'], ['M5-B', 'membership-price-details-variant-b'],
     ['M1-A', 'membership-subscription-variant-a'], ['M1-B', 'membership-subscription-variant-b'],
-    ['O1-A', 'onboarding-login-variant-a'], ['O2-A', 'onboarding-name-variant-a'], ['O3-A', 'onboarding-photo-variant-a']
+    ['O1-A', 'onboarding-login-variant-a'], ['O1-B', 'onboarding-login-variant-b'], ['O2-A', 'onboarding-name-variant-a'], ['O3-A', 'onboarding-photo-variant-a']
   ]);
   const dir = fixture(t);
   edit(dir, variant, '欢迎与认证', '新版欢迎');
@@ -221,7 +221,7 @@ test('a parent flow only resolves same-letter children and rejects missing match
   assert.deepEqual(variants.find(item => item.id === 'onboarding-variant-a').childVariants, ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
   for (const id of ['onboarding-login-variant-a', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']) assert.equal(variants.find(item => item.id === id).parentVariant, 'onboarding-variant-a');
   addParent(dir, 'B');
-  assert.throws(() => buildCatalog(dir), /Missing child variant onboarding-login-variant-b/);
+  assert.throws(() => buildCatalog(dir), /Missing child variant onboarding-name-variant-b/);
 });
 test('a flow cannot be published while a linked submodule is still draft', t => {
   const dir = fixture(t);
