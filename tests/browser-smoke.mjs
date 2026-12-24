@@ -171,6 +171,28 @@ try {
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("两段进度均为强调色")'));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   results.push({ onboarding: 'Four onboarding references render; parent flow, name entry and photo step inconsistencies remain explicit' });
+  await navigate('/modules/');
+  await wait(allCards);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面']);
+  await navigate('/modules/open-red-l3/');
+  await wait('document.querySelectorAll(".variant-card").length === 3');
+  assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("L3开红界面")'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  await navigate('/modules/open-red-l3/settings/');
+  await wait('document.querySelectorAll(".variant-card").length === 3');
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-card")].map(a=>a.pathname)'), ['/modules/open-red-l3/settings/variant-a/', '/modules/open-red-l3/settings/variant-b/', '/modules/open-red-l3/settings/variant-c/']);
+  assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 0);
+  for (const [letter, label] of [['a', 'Variant A（People）'], ['b', 'Variant B（Perspectives）'], ['c', 'Variant C（Discovery）']]) {
+    await navigate(`/modules/open-red-l3/settings/variant-${letter}/`);
+    await wait('!!document.querySelector(".variant-meta")');
+    assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), `L3-${letter.toUpperCase()}`);
+    assert.ok(await evaluate(`document.querySelector(".vp-doc").textContent.includes(${JSON.stringify(label)})`));
+    assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===780&&img.naturalHeight===1688})()`));
+    assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Business Preservation")'));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    if (letter === 'c') await screenshot('work/qa/variant-l3-c-375.png');
+  }
+  results.push({ l3: 'L3 module appears after O; three Setting state variants render 780x1688 references without overflow' });
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "20164d472fce8c9624e45793032b78b852bc639adfa954b1492b6814b1a266c4",
+  "contentRevision": "2cb46ab85e71cd647d069ac86eb67391e2737cf78fe79313dd9a78cd24cbc38e",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -180,6 +180,24 @@
       "summary": "可选照片说明、方形添加区域与继续操作；照片选择、上传及步骤计数待确认。",
       "path": "docs/modules/onboarding/photo/index.md",
       "url": "/modules/onboarding/photo/"
+    },
+    {
+      "id": "open-red-l3",
+      "code": "L",
+      "parent": null,
+      "name": "L3开红界面",
+      "summary": "L3 全量模式下 Setting 抽屉的三个状态：People、Perspectives 与 Discovery。",
+      "path": "docs/modules/open-red-l3/index.md",
+      "url": "/modules/open-red-l3/"
+    },
+    {
+      "id": "open-red-l3-settings",
+      "code": "L3",
+      "parent": "open-red-l3",
+      "name": "设置",
+      "summary": "L3 全量模式的 Setting 抽屉：People 性别与可见项、Perspectives 卡片预览、Discovery 动态预览。",
+      "path": "docs/modules/open-red-l3/settings/index.md",
+      "url": "/modules/open-red-l3/settings/"
     }
   ],
   "variants": [
@@ -634,6 +652,99 @@
         "sha256": "21611eaa0b21653410f62f7015d901e5006826def48d2cd7610fb42dafa8c1b1"
       },
       "code": "O3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "open-red-l3-settings-variant-a",
+      "module": "open-red-l3-settings",
+      "variant": "A",
+      "name": "People · 性别与可见项",
+      "summary": "L3 Setting 抽屉的 People 状态：性别分段（示例 Female）与可见项开关列表；底部固定 Reset all / Save，列表内容在底部被裁切并可滚动。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "l3",
+        "settings",
+        "people",
+        "sheet"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/open-red-l3/settings/variant-a/index.md",
+      "url": "/modules/open-red-l3/settings/variant-a/",
+      "preview": {
+        "path": "docs/public/references/open-red-l3-settings-variant-a/reference.png",
+        "url": "/references/open-red-l3-settings-variant-a/reference.png",
+        "sha256": "5a65943eaa12ff5742936244bc4fb6b723c6d22c123dbddc7f429ac49eb17e49"
+      },
+      "code": "L3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "open-red-l3-settings-variant-b",
+      "module": "open-red-l3-settings",
+      "variant": "B",
+      "name": "Perspectives · L3 卡片预览",
+      "summary": "L3 Setting 抽屉的 Perspectives 状态：L1 / L2 / L3 三档模式卡（示例选中 L3·Full）、Discover 资料卡预览与 Location / Set ZIP code；底部固定 Reset all / Save。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "l3",
+        "settings",
+        "perspectives",
+        "preview"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/open-red-l3/settings/variant-b/index.md",
+      "url": "/modules/open-red-l3/settings/variant-b/",
+      "preview": {
+        "path": "docs/public/references/open-red-l3-settings-variant-b/reference.png",
+        "url": "/references/open-red-l3-settings-variant-b/reference.png",
+        "sha256": "37954652d5686e8d8635bc76fe2e211b801c3546970f256dceeec004a380b5ba"
+      },
+      "code": "L3-B",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "open-red-l3-settings-variant-c",
+      "module": "open-red-l3-settings",
+      "variant": "C",
+      "name": "Discovery · L3 动态预览",
+      "summary": "L3 Setting 抽屉的 Discovery 状态：L1 / L2 / L3 模式卡、Discovery 动态预览（头像/距离/动态正文/图片/56、23、Say hi）；与 B 不同，没有 Location 行与 Preview 标签。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "l3",
+        "settings",
+        "discovery",
+        "feed"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/open-red-l3/settings/variant-c/index.md",
+      "url": "/modules/open-red-l3/settings/variant-c/",
+      "preview": {
+        "path": "docs/public/references/open-red-l3-settings-variant-c/reference.png",
+        "url": "/references/open-red-l3-settings-variant-c/reference.png",
+        "sha256": "59f69a55039907c2f1b153e8687e69fc186a9c75744d3fdf2c2ec3c6806910f4"
+      },
+      "code": "L3-C",
       "parentVariant": null,
       "childVariants": []
     }
