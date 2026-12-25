@@ -173,7 +173,7 @@ try {
   results.push({ onboarding: 'Four onboarding references render; parent flow, name entry and photo step inconsistencies remain explicit' });
   await navigate('/modules/');
   await wait(allCards);
-  assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面']);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'F · Feed页面', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面']);
   await navigate('/modules/open-red-l3/');
   await wait('document.querySelectorAll(".variant-card").length === 3');
   assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("L3开红界面")'));
@@ -193,6 +193,37 @@ try {
     if (letter === 'c') await screenshot('work/qa/variant-l3-c-375.png');
   }
   results.push({ l3: 'L3 module appears after O; three Setting state variants render 780x1688 references without overflow' });
+  await navigate('/modules/feed/');
+  await wait('document.querySelectorAll(".variant-card").length === 7');
+  assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 1);
+  assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("Feed页面")'));
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-card")].map(a=>a.pathname)'), [
+    '/modules/feed/feed-1/variant-a/', '/modules/feed/feed-2/variant-a/', '/modules/feed/feed-3/variant-a/',
+    '/modules/feed/feed-4/variant-a/', '/modules/feed/feed-5/variant-a/', '/modules/feed/feed-6/variant-a/',
+    '/modules/feed/feed-7/variant-a/'
+  ]);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-card .card-kicker > span:first-child")].map(e=>e.textContent)'), [
+    'Feed-1', 'Feed-2', 'Feed-3', 'Feed-4', 'Feed-5', 'Feed-6', 'Feed-7'
+  ]);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  for (const [n, code, name] of [
+    ['1', 'F1-A', 'Feed-1 · Notes'], ['2', 'F2-A', 'Feed-2 · Perspectives'], ['3', 'F3-A', 'Feed-3 · Feed 动态'],
+    ['4', 'F4-A', 'Feed-4 · Me'], ['5', 'F5-A', 'Feed-5 · feeds'], ['6', 'F6-A', 'Feed-6 · Feed result'],
+    ['7', 'F7-A', 'Feed-7 · Feed · Done']
+  ]) {
+    await navigate(`/modules/feed/feed-${n}/`);
+    await wait('document.querySelectorAll(".variant-card").length === 1');
+    assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `/modules/feed/feed-${n}/variant-a/`);
+    assert.equal(await evaluate('document.querySelector(".module-disclosure") === null'), true);
+    await navigate(`/modules/feed/feed-${n}/variant-a/`);
+    await wait('!!document.querySelector(".variant-meta")');
+    assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), code);
+    assert.ok(await evaluate(`document.querySelector(".vp-doc").textContent.includes(${JSON.stringify(name)})`));
+    assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===780&&img.naturalHeight===1688})()`));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    if (n === '1') await screenshot('work/qa/feed-1-375.png');
+  }
+  results.push({ feed: 'Feed页面 groups seven labelled second-level pages; F1-A…F7-A render 780x1688 references without overflow' });
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "be3e69ef489c19a6d7d0af8e90689ac55e801c4e4d4b5370df1c4ea9729d86fa",
+  "contentRevision": "3943e2179c51e3cbd66b38fc3da71ce7fde3e945e1a55bd342706b37b5088631",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -135,6 +135,78 @@
       "summary": "金币充值页的挽留模态框与促销金币包。",
       "path": "docs/modules/coin-purchase/retention/index.md",
       "url": "/modules/coin-purchase/retention/"
+    },
+    {
+      "id": "feed-feed-1",
+      "code": "F1",
+      "parent": "feed",
+      "name": "Feed-1",
+      "summary": "Notes · 笔记流页面：顶部 Notes 标题与筛选入口、笔记列表、右下编辑 FAB 与底部导航。",
+      "path": "docs/modules/feed/feed-1/index.md",
+      "url": "/modules/feed/feed-1/"
+    },
+    {
+      "id": "feed-feed-2",
+      "code": "F2",
+      "parent": "feed",
+      "name": "Feed-2",
+      "summary": "Perspectives · 观点流页面：左对齐标题、单列观点帖、绿色编辑 FAB 与底部导航。",
+      "path": "docs/modules/feed/feed-2/index.md",
+      "url": "/modules/feed/feed-2/"
+    },
+    {
+      "id": "feed-feed-3",
+      "code": "F3",
+      "parent": "feed",
+      "name": "Feed-3",
+      "summary": "Feed 动态 · 卡片列表页面：Feed 标题、白色圆角帖子卡、照片组与 5 项文字底栏。",
+      "path": "docs/modules/feed/feed-3/index.md",
+      "url": "/modules/feed/feed-3/"
+    },
+    {
+      "id": "feed-feed-4",
+      "code": "F4",
+      "parent": "feed",
+      "name": "Feed-4",
+      "summary": "Me · FEED 品牌头部、Loading 状态、帖子列表、青色 FAB 与无文字底栏。",
+      "path": "docs/modules/feed/feed-4/index.md",
+      "url": "/modules/feed/feed-4/"
+    },
+    {
+      "id": "feed-feed-5",
+      "code": "F5",
+      "parent": "feed",
+      "name": "Feed-5",
+      "summary": "feeds · 图文流页面：全宽图片帖子、分隔条、深色底栏与紫色编辑 FAB。",
+      "path": "docs/modules/feed/feed-5/index.md",
+      "url": "/modules/feed/feed-5/"
+    },
+    {
+      "id": "feed-feed-6",
+      "code": "F6",
+      "parent": "feed",
+      "name": "Feed-6",
+      "summary": "Feed result · 深色 Discover、Feed/video 分段、帖子列表与底部 Moment Card 露出层。",
+      "path": "docs/modules/feed/feed-6/index.md",
+      "url": "/modules/feed/feed-6/"
+    },
+    {
+      "id": "feed-feed-7",
+      "code": "F7",
+      "parent": "feed",
+      "name": "Feed-7",
+      "summary": "Feed · Done · 发布完成：Discover、Nearby/Feed 标签、Posted to Feed 进度、帖子卡与蓝色 FAB。",
+      "path": "docs/modules/feed/feed-7/index.md",
+      "url": "/modules/feed/feed-7/"
+    },
+    {
+      "id": "feed",
+      "code": "F",
+      "parent": null,
+      "name": "Feed页面",
+      "summary": "Feed 的 7 个界面样本：Notes、Perspectives、Feed 动态、Me、feeds、Feed result、Feed · Done。",
+      "path": "docs/modules/feed/index.md",
+      "url": "/modules/feed/"
     },
     {
       "id": "membership-active",
@@ -333,6 +405,217 @@
         "sha256": "7178bbe4492eee1aab033c5d275c4fd23181b766d07a81b6941a5c41e5935816"
       },
       "code": "CP2-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "feed-feed-1-variant-a",
+      "module": "feed-feed-1",
+      "variant": "A",
+      "name": "Feed-1 · Notes",
+      "summary": "Notes 笔记流：居中标题与筛选入口、单列笔记（头像/文本/配图/点赞/更多）、右下编辑 FAB 与底部导航。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "feed",
+        "notes",
+        "notes-list"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/feed/feed-1/variant-a/index.md",
+      "url": "/modules/feed/feed-1/variant-a/",
+      "preview": {
+        "path": "docs/public/references/feed-feed-1-variant-a/reference.webp",
+        "url": "/references/feed-feed-1-variant-a/reference.webp",
+        "sha256": "0c176fa248abae89c078527fe735e5c7d3d8d33bd7531ac8e3b998092abc3973"
+      },
+      "code": "F1-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "feed-feed-2-variant-a",
+      "module": "feed-feed-2",
+      "variant": "A",
+      "name": "Feed-2 · Perspectives",
+      "summary": "Perspectives 观点流：左对齐标题与筛选/通知入口、单列观点帖、图片与 Say Hi、绿色编辑 FAB 及底部导航。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "feed",
+        "perspectives",
+        "feed-list"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/feed/feed-2/variant-a/index.md",
+      "url": "/modules/feed/feed-2/variant-a/",
+      "preview": {
+        "path": "docs/public/references/feed-feed-2-variant-a/reference.webp",
+        "url": "/references/feed-feed-2-variant-a/reference.webp",
+        "sha256": "2efc04d5fc569f14a9ce011229cc7ca23c1a5a6b253cf742c545b90ed0b94bc1"
+      },
+      "code": "F2-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "feed-feed-3-variant-a",
+      "module": "feed-feed-3",
+      "variant": "A",
+      "name": "Feed-3 · Feed 动态",
+      "summary": "Feed 动态：左对齐 Feed 标题、右上发布按钮、白色圆角帖子卡与三图照片组，底部 5 项文字导航（Feed 激活）。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "feed",
+        "feed-list",
+        "cards"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/feed/feed-3/variant-a/index.md",
+      "url": "/modules/feed/feed-3/variant-a/",
+      "preview": {
+        "path": "docs/public/references/feed-feed-3-variant-a/reference.webp",
+        "url": "/references/feed-feed-3-variant-a/reference.webp",
+        "sha256": "72140c4fc41a1c83171e80008644a6d15493bb24582551e62ad8fee2322dd2bf"
+      },
+      "code": "F3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "feed-feed-4-variant-a",
+      "module": "feed-feed-4",
+      "variant": "A",
+      "name": "Feed-4 · Me",
+      "summary": "Me 视角的 Feed：FEED 品牌头部与通知、Loading 行、帖子列表、青色 FAB 与无文字底部导航。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "feed",
+        "me",
+        "loading"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/feed/feed-4/variant-a/index.md",
+      "url": "/modules/feed/feed-4/variant-a/",
+      "preview": {
+        "path": "docs/public/references/feed-feed-4-variant-a/reference.webp",
+        "url": "/references/feed-feed-4-variant-a/reference.webp",
+        "sha256": "e2bc4f74e5d45817390d89986ff6bb87790aecf682bde4c8b0a16b66e04d42ba"
+      },
+      "code": "F4-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "feed-feed-5-variant-a",
+      "module": "feed-feed-5",
+      "variant": "A",
+      "name": "Feed-5 · feeds",
+      "summary": "feeds 图文流：Feed 标题与通知、文字与全宽/双列图片帖子、6px 分隔条、深色底栏及紫色 FAB。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "feed",
+        "feeds",
+        "full-bleed"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/feed/feed-5/variant-a/index.md",
+      "url": "/modules/feed/feed-5/variant-a/",
+      "preview": {
+        "path": "docs/public/references/feed-feed-5-variant-a/reference.webp",
+        "url": "/references/feed-feed-5-variant-a/reference.webp",
+        "sha256": "4d77c6701232a38bdfc4befd32672a5377648aff70c53251370b25d7c4e7acc4"
+      },
+      "code": "F5-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "feed-feed-6-variant-a",
+      "module": "feed-feed-6",
+      "variant": "A",
+      "name": "Feed-6 · Feed result",
+      "summary": "Feed result：深色 Discover 页、毛玻璃 Feed/video 分段、帖子列表、深色底栏与从底部露出的 Moment Card。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "feed",
+        "discover",
+        "dark",
+        "moment-card"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/feed/feed-6/variant-a/index.md",
+      "url": "/modules/feed/feed-6/variant-a/",
+      "preview": {
+        "path": "docs/public/references/feed-feed-6-variant-a/reference.webp",
+        "url": "/references/feed-feed-6-variant-a/reference.webp",
+        "sha256": "df76689ce84b7f8d3f8a71b67fa7fe7679507dc5d16723ae9454892ebf0c5c06"
+      },
+      "code": "F6-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "feed-feed-7-variant-a",
+      "module": "feed-feed-7",
+      "variant": "A",
+      "name": "Feed-7 · Feed · Done",
+      "summary": "Feed · Done：暖白 Discover 页面、Nearby/Feed 标签、Posted to Feed 进度、白色帖子卡、蓝色 FAB 与底部图标导航。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "feed",
+        "done",
+        "discover"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/feed/feed-7/variant-a/index.md",
+      "url": "/modules/feed/feed-7/variant-a/",
+      "preview": {
+        "path": "docs/public/references/feed-feed-7-variant-a/reference.webp",
+        "url": "/references/feed-feed-7-variant-a/reference.webp",
+        "sha256": "0294c79ef5b2418269886cdcd2b0016d80ce2bcbe928a44ea89924a3553a3006"
+      },
+      "code": "F7-A",
       "parentVariant": null,
       "childVariants": []
     },

@@ -165,7 +165,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L3-A', 'L3-B', 'L3-C']);
+  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'F1-A', 'F2-A', 'F3-A', 'F4-A', 'F5-A', 'F6-A', 'F7-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L3-A', 'L3-B', 'L3-C']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -181,13 +181,41 @@ test('imported onboarding references are catalogued without a fabricated parent 
   assert.deepEqual(onboarding.map(item => item.id), ['onboarding-login-variant-a', 'onboarding-login-variant-b', 'onboarding-name-variant-a', 'onboarding-photo-variant-a']);
   assert.ok(onboarding.every(item => !item.example && item.status === 'draft' && item.parentVariant === null));
 });
+test('Feed页面 exposes seven numbered second-level pages with one labelled variant each', () => {
+  const { modules, variants } = buildCatalog();
+  const top = modules.find(m => m.id === 'feed');
+  assert.deepEqual({ code: top.code, name: top.name, parent: top.parent }, { code: 'F', name: 'Feed页面', parent: null });
+  const children = modules.filter(m => m.parent === 'feed').sort((a, b) => a.code.localeCompare(b.code));
+  assert.deepEqual(children.map(m => [m.code, m.name, m.id, m.url]), [
+    ['F1', 'Feed-1', 'feed-feed-1', '/modules/feed/feed-1/'],
+    ['F2', 'Feed-2', 'feed-feed-2', '/modules/feed/feed-2/'],
+    ['F3', 'Feed-3', 'feed-feed-3', '/modules/feed/feed-3/'],
+    ['F4', 'Feed-4', 'feed-feed-4', '/modules/feed/feed-4/'],
+    ['F5', 'Feed-5', 'feed-feed-5', '/modules/feed/feed-5/'],
+    ['F6', 'Feed-6', 'feed-feed-6', '/modules/feed/feed-6/'],
+    ['F7', 'Feed-7', 'feed-feed-7', '/modules/feed/feed-7/']
+  ]);
+  const feedVariants = variants.filter(v => children.some(m => m.id === v.module)).sort((a, b) => a.code.localeCompare(b.code));
+  assert.deepEqual(feedVariants.map(v => [v.code, v.name, v.id]), [
+    ['F1-A', 'Feed-1 · Notes', 'feed-feed-1-variant-a'],
+    ['F2-A', 'Feed-2 · Perspectives', 'feed-feed-2-variant-a'],
+    ['F3-A', 'Feed-3 · Feed 动态', 'feed-feed-3-variant-a'],
+    ['F4-A', 'Feed-4 · Me', 'feed-feed-4-variant-a'],
+    ['F5-A', 'Feed-5 · feeds', 'feed-feed-5-variant-a'],
+    ['F6-A', 'Feed-6 · Feed result', 'feed-feed-6-variant-a'],
+    ['F7-A', 'Feed-7 · Feed · Done', 'feed-feed-7-variant-a']
+  ]);
+  assert.ok(children.every(m => variants.filter(v => v.module === m.id).length === 1));
+  assert.ok(feedVariants.every(v => v.variant === 'A' && v.status === 'draft' && !v.example && v.parentVariant === null && v.childVariants.length === 0));
+  assert.ok(feedVariants.every(v => v.preview.path.endsWith('/reference.webp')));
+});
 test('L3 setting states are one new top-level module and one submodule, ordered after onboarding', () => {
   const { modules, variants } = buildCatalog();
   const top = modules.find(m => m.id === 'open-red-l3');
   assert.deepEqual({ code: top.code, name: top.name, parent: top.parent }, { code: 'L', name: 'L3开红界面', parent: null });
   const sub = modules.find(m => m.id === 'open-red-l3-settings');
   assert.deepEqual({ code: sub.code, name: sub.name, parent: sub.parent }, { code: 'L3', name: '设置', parent: 'open-red-l3' });
-  assert.deepEqual(modules.filter(m => m.parent === null).map(m => m.code), ['CP', 'M', 'O', 'L']);
+  assert.deepEqual(modules.filter(m => m.parent === null).map(m => m.code), ['CP', 'F', 'M', 'O', 'L']);
   const states = variants.filter(v => v.module === 'open-red-l3-settings');
   assert.deepEqual(states.map(v => [v.code, v.variant, v.name]), [
     ['L3-A', 'A', 'People · 性别与可见项'],
@@ -202,6 +230,8 @@ test('standard codes resolve uniquely and stay stable across names, versions and
     ['CP1-A', 'coin-purchase-recharge-variant-a'],
     ['CP1-B', 'coin-purchase-recharge-variant-b'],
     ['CP2-A', 'coin-purchase-retention-variant-a'],
+    ['F1-A', 'feed-feed-1-variant-a'], ['F2-A', 'feed-feed-2-variant-a'], ['F3-A', 'feed-feed-3-variant-a'],
+    ['F4-A', 'feed-feed-4-variant-a'], ['F5-A', 'feed-feed-5-variant-a'], ['F6-A', 'feed-feed-6-variant-a'], ['F7-A', 'feed-feed-7-variant-a'],
     ['M2-A', 'membership-active-variant-a'], ['M2-B', 'membership-active-variant-b'],
     ['M3-A', 'membership-benefits-variant-a'],
     ['M4-A', 'membership-daily-variant-a'],
