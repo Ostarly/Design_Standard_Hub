@@ -165,7 +165,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'F1-A', 'F2-A', 'F3-A', 'F4-A', 'F5-A', 'F6-A', 'F7-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L3-A', 'L3-B', 'L3-C', 'P1-A', 'P2-A', 'P3-A', 'P4-A', 'P5-A', 'P6-A']);
+  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'CUI4-A', 'CUI6-A', 'CUI7-A', 'CUI29-A', 'CUI33-A', 'CUI9-A', 'CUI2-A', 'CUI11-A', 'CUI18-A', 'CUI15-A', 'CUI12-A', 'CUI32-A', 'CUI21-A', 'CUI28-A', 'CUI10-A', 'CUI19-A', 'CUI3-A', 'CUI1-A', 'CUI13-A', 'CUI26-A', 'CUI8-A', 'CUI24-A', 'CUI20-A', 'CUI23-A', 'CUI17-A', 'CUI16-A', 'CUI22-A', 'CUI31-A', 'CUI30-A', 'CUI14-A', 'CUI25-A', 'CUI27-A', 'CUI5-A', 'F1-A', 'F2-A', 'F3-A', 'F4-A', 'F5-A', 'F6-A', 'F7-A', 'MB7-A', 'MB2-A', 'MB6-A', 'MB11-A', 'MB10-A', 'MB9-A', 'MB8-A', 'MB4-A', 'MB3-A', 'MB5-A', 'MB1-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L3-A', 'L3-B', 'L3-C', 'P1-A', 'P2-A', 'P3-A', 'P4-A', 'P5-A', 'P6-A']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -243,13 +243,45 @@ test('Profile页面 exposes six numbered second-level pages with one labelled va
   assert.ok(profileVariants.every(v => v.variant === 'A' && v.status === 'draft' && !v.example && v.parentVariant === null && v.childVariants.length === 0));
   assert.ok(profileVariants.every(v => v.preview.path.endsWith('/reference.webp')));
 });
+test('竞品ui色彩搭配组件 classifies 33 products as second-level modules with one palette variant each', () => {
+  const { modules, variants } = buildCatalog();
+  const top = modules.find(m => m.id === 'competitor-ui-colors');
+  assert.deepEqual({ code: top.code, name: top.name, parent: top.parent }, { code: 'CUI', name: '竞品ui色彩搭配组件', parent: null });
+  const children = modules.filter(m => m.parent === 'competitor-ui-colors');
+  assert.equal(children.length, 33);
+  assert.deepEqual(children.map(m => m.name).sort(), [
+    'OmeTV', 'Chatroulette', 'Monkey', 'Azar', 'Yubo', 'Badoo', 'BIGO Live', 'Poppo Live', 'Camfrog',
+    'LiveJasmin', 'Chaturbate', 'Flirt4Free', 'OnlyFans', 'WhatsApp', 'Facebook', 'Threads', 'Telegram',
+    'Discord', 'Messenger', 'Signal', 'Instagram', 'TikTok', 'Snapchat', 'Reddit', 'X', 'Pinterest',
+    'YouTube', 'LinkedIn', 'Bluesky', 'Twitch', 'Tinder', 'Hinge', 'Bumble'
+  ].sort());
+  assert.ok(children.every(m => variants.filter(v => v.module === m.id).length === 1));
+  const colors = variants.filter(v => children.some(m => m.id === v.module));
+  assert.ok(colors.every(v => v.variant === 'A' && v.status === 'draft' && !v.example && v.preview.path.endsWith('/reference.webp')));
+  const ometv = colors.find(v => v.module === 'competitor-ui-colors-ometv');
+  assert.match(ometv.preview.sha256, /^[a-f0-9]{64}$/);
+});
+test('会员订阅B classifies eleven membership screens as second-level modules with one variant each', () => {
+  const { modules, variants } = buildCatalog();
+  const top = modules.find(m => m.id === 'membership-b');
+  assert.deepEqual({ code: top.code, name: top.name, parent: top.parent }, { code: 'MB', name: '会员订阅B', parent: null });
+  const children = modules.filter(m => m.parent === 'membership-b').sort((a, b) => Number(a.code.slice(2)) - Number(b.code.slice(2)));
+  assert.deepEqual(children.map(m => [m.code, m.name]), [
+    ['MB1', '会员订阅'], ['MB2', '已订阅的会员界面'], ['MB3', '挽留弹窗'], ['MB4', '金币充值'],
+    ['MB5', '会员订阅底部弹窗'], ['MB6', '会员权益'], ['MB7', '已订阅会员底部弹窗'],
+    ['MB8', '金币充值底部弹窗'], ['MB9', '每日金币弹窗'], ['MB10', '金币价值详情'], ['MB11', '金币价值详情-2']
+  ]);
+  assert.ok(children.every(m => variants.filter(v => v.module === m.id).length === 1));
+  const membershipB = variants.filter(v => children.some(m => m.id === v.module));
+  assert.ok(membershipB.every(v => v.variant === 'A' && v.status === 'draft' && !v.example && v.preview.path.endsWith('/preview.png')));
+});
 test('L3 setting states are one new top-level module and one submodule, ordered after onboarding', () => {
   const { modules, variants } = buildCatalog();
   const top = modules.find(m => m.id === 'open-red-l3');
   assert.deepEqual({ code: top.code, name: top.name, parent: top.parent }, { code: 'L', name: 'L3开红界面', parent: null });
   const sub = modules.find(m => m.id === 'open-red-l3-settings');
   assert.deepEqual({ code: sub.code, name: sub.name, parent: sub.parent }, { code: 'L3', name: '设置', parent: 'open-red-l3' });
-  assert.deepEqual(modules.filter(m => m.parent === null).map(m => m.code), ['CP', 'F', 'M', 'O', 'L', 'P']);
+  assert.deepEqual(modules.filter(m => m.parent === null).map(m => m.code), ['CP', 'CUI', 'F', 'MB', 'M', 'O', 'L', 'P']);
   const states = variants.filter(v => v.module === 'open-red-l3-settings');
   assert.deepEqual(states.map(v => [v.code, v.variant, v.name]), [
     ['L3-A', 'A', 'People · 性别与可见项'],
@@ -264,17 +296,78 @@ test('standard codes resolve uniquely and stay stable across names, versions and
     ['CP1-A', 'coin-purchase-recharge-variant-a'],
     ['CP1-B', 'coin-purchase-recharge-variant-b'],
     ['CP2-A', 'coin-purchase-retention-variant-a'],
-    ['F1-A', 'feed-feed-1-variant-a'], ['F2-A', 'feed-feed-2-variant-a'], ['F3-A', 'feed-feed-3-variant-a'],
-    ['F4-A', 'feed-feed-4-variant-a'], ['F5-A', 'feed-feed-5-variant-a'], ['F6-A', 'feed-feed-6-variant-a'], ['F7-A', 'feed-feed-7-variant-a'],
-    ['M2-A', 'membership-active-variant-a'], ['M2-B', 'membership-active-variant-b'],
+    ['CUI4-A', 'competitor-ui-colors-azar-variant-a'],
+    ['CUI6-A', 'competitor-ui-colors-badoo-variant-a'],
+    ['CUI7-A', 'competitor-ui-colors-bigo-live-variant-a'],
+    ['CUI29-A', 'competitor-ui-colors-bluesky-variant-a'],
+    ['CUI33-A', 'competitor-ui-colors-bumble-variant-a'],
+    ['CUI9-A', 'competitor-ui-colors-camfrog-variant-a'],
+    ['CUI2-A', 'competitor-ui-colors-chatroulette-variant-a'],
+    ['CUI11-A', 'competitor-ui-colors-chaturbate-variant-a'],
+    ['CUI18-A', 'competitor-ui-colors-discord-variant-a'],
+    ['CUI15-A', 'competitor-ui-colors-facebook-variant-a'],
+    ['CUI12-A', 'competitor-ui-colors-flirt4free-variant-a'],
+    ['CUI32-A', 'competitor-ui-colors-hinge-variant-a'],
+    ['CUI21-A', 'competitor-ui-colors-instagram-variant-a'],
+    ['CUI28-A', 'competitor-ui-colors-linkedin-variant-a'],
+    ['CUI10-A', 'competitor-ui-colors-livejasmin-variant-a'],
+    ['CUI19-A', 'competitor-ui-colors-messenger-variant-a'],
+    ['CUI3-A', 'competitor-ui-colors-monkey-variant-a'],
+    ['CUI1-A', 'competitor-ui-colors-ometv-variant-a'],
+    ['CUI13-A', 'competitor-ui-colors-onlyfans-variant-a'],
+    ['CUI26-A', 'competitor-ui-colors-pinterest-variant-a'],
+    ['CUI8-A', 'competitor-ui-colors-poppo-live-variant-a'],
+    ['CUI24-A', 'competitor-ui-colors-reddit-variant-a'],
+    ['CUI20-A', 'competitor-ui-colors-signal-variant-a'],
+    ['CUI23-A', 'competitor-ui-colors-snapchat-variant-a'],
+    ['CUI17-A', 'competitor-ui-colors-telegram-variant-a'],
+    ['CUI16-A', 'competitor-ui-colors-threads-variant-a'],
+    ['CUI22-A', 'competitor-ui-colors-tiktok-variant-a'],
+    ['CUI31-A', 'competitor-ui-colors-tinder-variant-a'],
+    ['CUI30-A', 'competitor-ui-colors-twitch-variant-a'],
+    ['CUI14-A', 'competitor-ui-colors-whatsapp-variant-a'],
+    ['CUI25-A', 'competitor-ui-colors-x-variant-a'],
+    ['CUI27-A', 'competitor-ui-colors-youtube-variant-a'],
+    ['CUI5-A', 'competitor-ui-colors-yubo-variant-a'],
+    ['F1-A', 'feed-feed-1-variant-a'],
+    ['F2-A', 'feed-feed-2-variant-a'],
+    ['F3-A', 'feed-feed-3-variant-a'],
+    ['F4-A', 'feed-feed-4-variant-a'],
+    ['F5-A', 'feed-feed-5-variant-a'],
+    ['F6-A', 'feed-feed-6-variant-a'],
+    ['F7-A', 'feed-feed-7-variant-a'],
+    ['MB7-A', 'membership-b-active-sheet-variant-a'],
+    ['MB2-A', 'membership-b-active-variant-a'],
+    ['MB6-A', 'membership-b-benefits-variant-a'],
+    ['MB11-A', 'membership-b-coin-details-2-variant-a'],
+    ['MB10-A', 'membership-b-coin-details-variant-a'],
+    ['MB9-A', 'membership-b-daily-variant-a'],
+    ['MB8-A', 'membership-b-recharge-sheet-variant-a'],
+    ['MB4-A', 'membership-b-recharge-variant-a'],
+    ['MB3-A', 'membership-b-retention-variant-a'],
+    ['MB5-A', 'membership-b-subscription-sheet-variant-a'],
+    ['MB1-A', 'membership-b-subscription-variant-a'],
+    ['M2-A', 'membership-active-variant-a'],
+    ['M2-B', 'membership-active-variant-b'],
     ['M3-A', 'membership-benefits-variant-a'],
     ['M4-A', 'membership-daily-variant-a'],
-    ['M5-A', 'membership-price-details-variant-a'], ['M5-B', 'membership-price-details-variant-b'],
-    ['M1-A', 'membership-subscription-variant-a'], ['M1-B', 'membership-subscription-variant-b'],
-    ['O1-A', 'onboarding-login-variant-a'], ['O1-B', 'onboarding-login-variant-b'], ['O2-A', 'onboarding-name-variant-a'], ['O3-A', 'onboarding-photo-variant-a'],
-    ['L3-A', 'open-red-l3-settings-variant-a'], ['L3-B', 'open-red-l3-settings-variant-b'], ['L3-C', 'open-red-l3-settings-variant-c'],
-    ['P1-A', 'profile-profile-1-variant-a'], ['P2-A', 'profile-profile-2-variant-a'], ['P3-A', 'profile-profile-3-variant-a'],
-    ['P4-A', 'profile-profile-4-variant-a'], ['P5-A', 'profile-profile-5-variant-a'], ['P6-A', 'profile-profile-6-variant-a']
+    ['M5-A', 'membership-price-details-variant-a'],
+    ['M5-B', 'membership-price-details-variant-b'],
+    ['M1-A', 'membership-subscription-variant-a'],
+    ['M1-B', 'membership-subscription-variant-b'],
+    ['O1-A', 'onboarding-login-variant-a'],
+    ['O1-B', 'onboarding-login-variant-b'],
+    ['O2-A', 'onboarding-name-variant-a'],
+    ['O3-A', 'onboarding-photo-variant-a'],
+    ['L3-A', 'open-red-l3-settings-variant-a'],
+    ['L3-B', 'open-red-l3-settings-variant-b'],
+    ['L3-C', 'open-red-l3-settings-variant-c'],
+    ['P1-A', 'profile-profile-1-variant-a'],
+    ['P2-A', 'profile-profile-2-variant-a'],
+    ['P3-A', 'profile-profile-3-variant-a'],
+    ['P4-A', 'profile-profile-4-variant-a'],
+    ['P5-A', 'profile-profile-5-variant-a'],
+    ['P6-A', 'profile-profile-6-variant-a'],
   ]);
   const dir = fixture(t);
   edit(dir, variant, '欢迎与认证', '新版欢迎');
