@@ -173,7 +173,7 @@ try {
   results.push({ onboarding: 'Four onboarding references render; parent flow, name entry and photo step inconsistencies remain explicit' });
   await navigate('/modules/');
   await wait(allCards);
-  assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'F · Feed页面', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面']);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'F · Feed页面', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面', 'P · Profile页面']);
   await navigate('/modules/open-red-l3/');
   await wait('document.querySelectorAll(".variant-card").length === 3');
   assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("L3开红界面")'));
@@ -224,6 +224,39 @@ try {
     if (n === '1') await screenshot('work/qa/feed-1-375.png');
   }
   results.push({ feed: 'Feed页面 groups seven labelled second-level pages; F1-A…F7-A render 780x1688 references without overflow' });
+  await navigate('/modules/profile/');
+  await wait('document.querySelectorAll(".variant-card").length === 6');
+  assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 1);
+  assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("Profile页面")'));
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-card")].map(a=>a.pathname)'), [
+    '/modules/profile/profile-1/variant-a/', '/modules/profile/profile-2/variant-a/', '/modules/profile/profile-3/variant-a/',
+    '/modules/profile/profile-4/variant-a/', '/modules/profile/profile-5/variant-a/', '/modules/profile/profile-6/variant-a/'
+  ]);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-card .card-kicker > span:first-child")].map(e=>e.textContent)'), [
+    'profile-1', 'profile-2', 'profile-3', 'profile-4', 'profile-5', 'profile-6'
+  ]);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  for (const [n, code, name, width, height] of [
+    ['1', 'P1-A', 'profile-1 · xuanyu/Me', 750, 2130],
+    ['2', 'P2-A', 'profile-2 · Me · 个人中心', 780, 1972],
+    ['3', 'P3-A', 'profile-3 · 我的', 780, 1896],
+    ['4', 'P4-A', 'profile-4 · 我的-未签到', 780, 1688],
+    ['5', 'P5-A', 'profile-5 · Me', 780, 1698],
+    ['6', 'P6-A', 'profile-6 · 34 · Me 个人中心', 780, 1688]
+  ]) {
+    await navigate(`/modules/profile/profile-${n}/`);
+    await wait('document.querySelectorAll(".variant-card").length === 1');
+    assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `/modules/profile/profile-${n}/variant-a/`);
+    assert.equal(await evaluate('document.querySelector(".module-disclosure") === null'), true);
+    await navigate(`/modules/profile/profile-${n}/variant-a/`);
+    await wait('!!document.querySelector(".variant-meta")');
+    assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), code);
+    assert.ok(await evaluate(`document.querySelector(".vp-doc").textContent.includes(${JSON.stringify(name)})`));
+    assert.ok(await evaluate(`(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===${width}&&img.naturalHeight===${height}})()`));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    if (n === '1') await screenshot('work/qa/profile-1-375.png');
+  }
+  results.push({ profile: 'Profile页面 groups six labelled second-level pages; P1-A…P6-A render their native 2x reference sizes without overflow' });
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');
