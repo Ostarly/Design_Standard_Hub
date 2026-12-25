@@ -126,7 +126,7 @@ test('Chinese section names and existing English section names are both supporte
 });
 test('design standards index all nine parameter sections independently of variants', t => {
   const dir = fixture(t);
-  assert.deepEqual(buildCatalog(dir).designStandards.map(standard => standard.id), ['buzzme', 'dora', 'flicker']);
+  assert.deepEqual(buildCatalog(dir).designStandards.map(standard => standard.id), ['buzzme', 'dora', 'flicker', 'leno']);
   const flicker = readFileSync(resolve(root, 'docs/designs/flicker/index.md'), 'utf8');
   assert.match(flicker, /status: draft/);
   assert.match(flicker, /#FF7039/);
@@ -147,6 +147,13 @@ test('design standards index all nine parameter sections independently of varian
   assert.match(buzzme, /Warm faces\. Blue talk\./);
   assert.match(buzzme, /19 screens/);
   assert.equal(buildCatalog(dir).designStandards.find(standard => standard.id === 'buzzme').preview.sha256, '2d7976ec38cface83b7f8920044b709de7911e07e077ec93f47391c09d181b83');
+  const leno = readFileSync(resolve(root, 'docs/designs/leno/index.md'), 'utf8');
+  assert.match(leno, /status: draft/);
+  assert.match(leno, /#C3FE2A/);
+  assert.match(leno, /Poppins/);
+  assert.match(leno, /Dark social discovery/);
+  assert.match(leno, /该 Section 没有应用画面/);
+  assert.equal(buildCatalog(dir).designStandards.find(standard => standard.id === 'leno').preview.sha256, 'c182b8d3edc6d91fbf0984202e33fa6eaf994945cb2b4933b9609b8a338301ee');
   const path = 'docs/designs/test-language/index.md';
   mkdirSync(resolve(dir, 'docs/designs/test-language'), { recursive: true });
   writeFileSync(resolve(dir, path), `---\nkind: design-standard\nid: test-language\nname: Test language\nsummary: Fixture only\nsource: Test fixture\nversion: 0.1.0\nstatus: draft\npreview: /references/access-canary.png\n---\n# Test language\n\n${[...designSections, '来源与待确认'].map(section => `## ${section}\n待确认\n`).join('\n')}`);
