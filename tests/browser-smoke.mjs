@@ -260,8 +260,9 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');
-  assert.equal(await evaluate('document.querySelectorAll(".design-card").length'), 4);
+  assert.equal(await evaluate('document.querySelectorAll(".design-card").length'), 5);
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("AI 助手提示指南")'));
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("ROMI")'));
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Kiki Buzzme")'));
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Dora")'));
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Leno")'));
@@ -270,7 +271,8 @@ try {
   for (const [slug, imageWidth, imageHeight, terms] of [
     ['buzzme', 1280, 5412, ['Kiki Buzzme', '#007AFF', 'SF Pro', 'AI 助手提示指南']],
     ['dora', 1600, 4080, ['Dora', '#8B5AFF', 'Poppins', 'AI 助手提示指南']],
-    ['leno', 1568, 4552, ['Leno', '#C3FE2A', 'Poppins', 'Dark social discovery']]
+    ['leno', 1568, 4552, ['Leno', '#C3FE2A', 'Poppins', 'Dark social discovery']],
+    ['romi', 1680, 14520, ['ROMI Design System v2.0', '#8CE7FF', 'Neue Reman Gt', 'Euclid Circular A', 'AI 助手提示指南']]
   ]) {
     await navigate(`/designs/${slug}/`);
     await wait('!!document.querySelector(".design-reference-cover img")');
@@ -285,7 +287,7 @@ try {
     assert.ok(detail, slug);
     await screenshot(`work/qa/design-${slug}-375.png`);
   }
-  results.push({ designStandards: 'Flicker, Kiki Buzzme, Dora and Leno and all nine parameter categories are visible' });
+  results.push({ designStandards: 'Flicker, Kiki Buzzme, Dora, Leno and ROMI and all nine parameter categories are visible' });
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');

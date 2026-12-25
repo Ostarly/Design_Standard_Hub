@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "c6270167051ed421abd0ab1ed9b383ec78038baf01f8d4c05cd908d4aa05ddd1",
+  "contentRevision": "914e5ae0cf622780ce9a0d1832ee78e0bada0fa87b8f07cd5acae907901e8361",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -105,6 +105,21 @@
         "path": "docs/public/references/leno-design-system/reference.png",
         "url": "/references/leno-design-system/reference.png",
         "sha256": "c182b8d3edc6d91fbf0984202e33fa6eaf994945cb2b4933b9609b8a338301ee"
+      }
+    },
+    {
+      "id": "romi",
+      "name": "ROMI",
+      "summary": "亮青主行动、黑白中性文字层级、Neue Reman Gt 标题与 Euclid Circular A 正文构成的 iOS 社交视觉系统；全浅色、390×844 基准，DRAFT。",
+      "source": "Figma 文件「ROMI (Copy)」(goa1QTFmQsW9lYnp0qPQaB) 的 Section 1（节点 13251:15）内 ROMI Design System v2.0 证据版规范板，用户于 2026-12-25 提供；规范板记录读取 UI + 💻设计中，未附设计审批或素材授权。",
+      "version": "2.0.0",
+      "status": "draft",
+      "path": "docs/designs/romi/index.md",
+      "url": "/designs/romi/",
+      "preview": {
+        "path": "docs/public/references/romi-design-system/reference.webp",
+        "url": "/references/romi-design-system/reference.webp",
+        "sha256": "a2609f25424e3c82c00b26ffefaf48040a715b02e7412a605da9199a9926d915"
       }
     }
   ],
