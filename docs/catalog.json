@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "0638032b2428642c0f0b83c7f027329a43ed622e6bc4605bcad4da6b07890b7e",
+  "contentRevision": "03ab3d1422a0762acbc0e5f6fd19961c0feaadad707939918209f95a1d15bb7c",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -732,9 +732,18 @@
       "code": "L",
       "parent": null,
       "name": "L3开红界面",
-      "summary": "L3 全量模式下 Setting 抽屉的三个状态：People、Perspectives 与 Discovery。",
+      "summary": "L3 全量模式下 Setting 抽屉的三个状态，以及 People · Discover 的两种界面变体（红面）。",
       "path": "docs/modules/open-red-l3/index.md",
       "url": "/modules/open-red-l3/"
+    },
+    {
+      "id": "open-red-l3-red-face",
+      "code": "L4",
+      "parent": "open-red-l3",
+      "name": "红面",
+      "summary": "People · Discover 的两种界面变体：青柠卡片版与紫罗兰版；包含顶部标题、Discover / Friends 分段、全幅资料卡与底部五项导航。",
+      "path": "docs/modules/open-red-l3/red-face/index.md",
+      "url": "/modules/open-red-l3/red-face/"
     },
     {
       "id": "open-red-l3-settings",
@@ -2868,6 +2877,71 @@
         "sha256": "21611eaa0b21653410f62f7015d901e5006826def48d2cd7610fb42dafa8c1b1"
       },
       "code": "O3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "open-red-l3-red-face-variant-a",
+      "module": "open-red-l3-red-face",
+      "variant": "A",
+      "name": "People · Discover · 青柠卡片",
+      "summary": "青柠风格 People · Discover：左对齐标题、筛选/通知入口、四段照片进度条、青柠主按钮与选中导航、描边标签和全幅资料卡。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "l3",
+        "red-face",
+        "people",
+        "discover",
+        "lime",
+        "card"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/open-red-l3/red-face/variant-a/index.md",
+      "url": "/modules/open-red-l3/red-face/variant-a/",
+      "preview": {
+        "path": "docs/public/references/open-red-l3-red-face-variant-a/reference.webp",
+        "url": "/references/open-red-l3-red-face-variant-a/reference.webp",
+        "sha256": "7c15c5719d78a2ab7f30fba795498bedb53cb92ca7d9553cca86638309e9ed06"
+      },
+      "code": "L4-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "open-red-l3-red-face-variant-b",
+      "module": "open-red-l3-red-face",
+      "variant": "B",
+      "name": "People · Discover · 紫罗兰",
+      "summary": "紫罗兰风格 People · Discover：居中标题、圆形筛选按钮、全幅照片卡、紫色胶囊标签与紫罗兰主按钮、深梅紫选中导航。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "l3",
+        "red-face",
+        "people",
+        "discover",
+        "purple"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/open-red-l3/red-face/variant-b/index.md",
+      "url": "/modules/open-red-l3/red-face/variant-b/",
+      "preview": {
+        "path": "docs/public/references/open-red-l3-red-face-variant-b/reference.webp",
+        "url": "/references/open-red-l3-red-face-variant-b/reference.webp",
+        "sha256": "42b4ef574ab75d8c63c664cbbf544f0f35d4bfd720c7fda1c69e81ee95287ad6"
+      },
+      "code": "L4-B",
       "parentVariant": null,
       "childVariants": []
     },
