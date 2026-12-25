@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "482e3942a7968f4c5dc3c6f66993d7194040a8e99e286d0c5cc9f60c8dbc9450",
+  "contentRevision": "be3e69ef489c19a6d7d0af8e90689ac55e801c4e4d4b5370df1c4ea9729d86fa",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -90,6 +90,21 @@
         "path": "docs/public/references/flicker-design-system/reference.png",
         "url": "/references/flicker-design-system/reference.png",
         "sha256": "b2cb49bf1afa99d95531fb12bdb7b3ad3b463a491a6e3a95904f72e01556e328"
+      }
+    },
+    {
+      "id": "leno",
+      "name": "Leno",
+      "summary": "暗色社交发现界面：荧光青柠品牌、近黑表面、Boost 紫粉渐变、Poppins 字体，以及照片滑卡、匹配、资格与网络错误状态组件。",
+      "source": "Figma 文件「Leno」Page 1，Section「🎨 Leno Design System / 设计规范」（节点 171:1185），由用户于 2026-12-25 提供；该 Section 为 1680 × 4680 的规范板，未含应用画面。",
+      "version": "0.1.0",
+      "status": "draft",
+      "path": "docs/designs/leno/index.md",
+      "url": "/designs/leno/",
+      "preview": {
+        "path": "docs/public/references/leno-design-system/reference.png",
+        "url": "/references/leno-design-system/reference.png",
+        "sha256": "c182b8d3edc6d91fbf0984202e33fa6eaf994945cb2b4933b9609b8a338301ee"
       }
     }
   ],
