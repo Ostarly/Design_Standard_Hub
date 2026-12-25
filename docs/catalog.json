@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "3943e2179c51e3cbd66b38fc3da71ce7fde3e945e1a55bd342706b37b5088631",
+  "contentRevision": "c6270167051ed421abd0ab1ed9b383ec78038baf01f8d4c05cd908d4aa05ddd1",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -315,6 +315,69 @@
       "summary": "L3 全量模式的 Setting 抽屉：People 性别与可见项、Perspectives 卡片预览、Discovery 动态预览。",
       "path": "docs/modules/open-red-l3/settings/index.md",
       "url": "/modules/open-red-l3/settings/"
+    },
+    {
+      "id": "profile",
+      "code": "P",
+      "parent": null,
+      "name": "Profile页面",
+      "summary": "Profile / Me 的 6 个界面样本：xuanyu/Me、Me · 个人中心、我的、我的-未签到、Me、34 · Me 个人中心。",
+      "path": "docs/modules/profile/index.md",
+      "url": "/modules/profile/"
+    },
+    {
+      "id": "profile-profile-1",
+      "code": "P1",
+      "parent": "profile",
+      "name": "profile-1",
+      "summary": "xuanyu/Me · 个人资料总览：头像、Daily Bonus、Intro Premium、My Feed 三图与设置列表。",
+      "path": "docs/modules/profile/profile-1/index.md",
+      "url": "/modules/profile/profile-1/"
+    },
+    {
+      "id": "profile-profile-2",
+      "code": "P2",
+      "parent": "profile",
+      "name": "profile-2",
+      "summary": "Me · 个人中心：暖暗色页面、资料统计、资料完成度、Daily Bonus、Wallet 与底部导航。",
+      "path": "docs/modules/profile/profile-2/index.md",
+      "url": "/modules/profile/profile-2/"
+    },
+    {
+      "id": "profile-profile-3",
+      "code": "P3",
+      "parent": "profile",
+      "name": "profile-3",
+      "summary": "我的 · 深色 Profile：头像与统计、Daily Bonus 日历、Premium 与 Your Feed。",
+      "path": "docs/modules/profile/profile-3/index.md",
+      "url": "/modules/profile/profile-3/"
+    },
+    {
+      "id": "profile-profile-4",
+      "code": "P4",
+      "parent": "profile",
+      "name": "profile-4",
+      "summary": "我的-未签到 · 浅色 Profile：资料完成度、奖励三卡、Daily Bonus 与底部导航。",
+      "path": "docs/modules/profile/profile-4/index.md",
+      "url": "/modules/profile/profile-4/"
+    },
+    {
+      "id": "profile-profile-5",
+      "code": "P5",
+      "parent": "profile",
+      "name": "profile-5",
+      "summary": "Me · 浅色 Profile：圆环头像与完成度、Get more / My feeds、余额卡与 Premium。",
+      "path": "docs/modules/profile/profile-5/index.md",
+      "url": "/modules/profile/profile-5/"
+    },
+    {
+      "id": "profile-profile-6",
+      "code": "P6",
+      "parent": "profile",
+      "name": "profile-6",
+      "summary": "34 · Me 个人中心：Me 标题、头像与统计、Romate Plus、Daily Bonus、菜单与文字底栏。",
+      "path": "docs/modules/profile/profile-6/index.md",
+      "url": "/modules/profile/profile-6/"
     }
   ],
   "variants": [
@@ -1073,6 +1136,188 @@
         "sha256": "59f69a55039907c2f1b153e8687e69fc186a9c75744d3fdf2c2ec3c6806910f4"
       },
       "code": "L3-C",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "profile-profile-1-variant-a",
+      "module": "profile-profile-1",
+      "variant": "A",
+      "name": "profile-1 · xuanyu/Me",
+      "summary": "xuanyu/Me：居中圆环头像与资料完成度、Daily Bonus 七日卡、Intro Premium、My Feed 三图、设置列表与底部导航。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "profile",
+        "me",
+        "ios"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/profile/profile-1/variant-a/index.md",
+      "url": "/modules/profile/profile-1/variant-a/",
+      "preview": {
+        "path": "docs/public/references/profile-profile-1-variant-a/reference.webp",
+        "url": "/references/profile-profile-1-variant-a/reference.webp",
+        "sha256": "ad2cb7430141b6991b6f7f23eebb3343644844082343810a03b45adf4a7c6b30"
+      },
+      "code": "P1-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "profile-profile-2-variant-a",
+      "module": "profile-profile-2",
+      "variant": "A",
+      "name": "profile-2 · Me · 个人中心",
+      "summary": "Me · 个人中心：暖暗色渐变头部、资料统计、28% 完成度、Daily Bonus、Wallet、Premium、Privacy & safety 与五项文字底栏。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "profile",
+        "me",
+        "dark"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/profile/profile-2/variant-a/index.md",
+      "url": "/modules/profile/profile-2/variant-a/",
+      "preview": {
+        "path": "docs/public/references/profile-profile-2-variant-a/reference.webp",
+        "url": "/references/profile-profile-2-variant-a/reference.webp",
+        "sha256": "06f633748220f875c6a987fb1df23d6a26c6ff0169ce27dfe9f4e8da73b6b586"
+      },
+      "code": "P2-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "profile-profile-3-variant-a",
+      "module": "profile-profile-3",
+      "variant": "A",
+      "name": "profile-3 · 我的",
+      "summary": "我的：黑底 Profile、头像与个人统计、Daily Bonus 七日卡、Premium、Your Feed 信息流与深色底栏。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "profile",
+        "me",
+        "dark",
+        "feed"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/profile/profile-3/variant-a/index.md",
+      "url": "/modules/profile/profile-3/variant-a/",
+      "preview": {
+        "path": "docs/public/references/profile-profile-3-variant-a/reference.webp",
+        "url": "/references/profile-profile-3-variant-a/reference.webp",
+        "sha256": "66070210b9dc7846aebdb1c503e4e152e0b471dbd5fb27dec002dc89d1735993"
+      },
+      "code": "P3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "profile-profile-4-variant-a",
+      "module": "profile-profile-4",
+      "variant": "A",
+      "name": "profile-4 · 我的-未签到",
+      "summary": "我的-未签到：浅色 Profile、资料完成度、Get more / My feeds、奖励三卡、Daily Bonus 七日卡与深色图标底栏。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "profile",
+        "me",
+        "light",
+        "rewards"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/profile/profile-4/variant-a/index.md",
+      "url": "/modules/profile/profile-4/variant-a/",
+      "preview": {
+        "path": "docs/public/references/profile-profile-4-variant-a/reference.webp",
+        "url": "/references/profile-profile-4-variant-a/reference.webp",
+        "sha256": "87b8ec44c1884098eb8cbe4de36878f23b64cdecb8a6a8f47ed4b905cdc77b95"
+      },
+      "code": "P4-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "profile-profile-5-variant-a",
+      "module": "profile-profile-5",
+      "variant": "A",
+      "name": "profile-5 · Me",
+      "summary": "Me：品牌图标与圆环头像、80% 完成度、Get more / My feeds、1200 Balance 余额卡、Premium 与无文字图标底栏。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "profile",
+        "me",
+        "balance"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/profile/profile-5/variant-a/index.md",
+      "url": "/modules/profile/profile-5/variant-a/",
+      "preview": {
+        "path": "docs/public/references/profile-profile-5-variant-a/reference.webp",
+        "url": "/references/profile-profile-5-variant-a/reference.webp",
+        "sha256": "230c4f82d50052cb6c961ea7b7aaf1db379710236815f54821d6d25d60cb7861"
+      },
+      "code": "P5-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "profile-profile-6-variant-a",
+      "module": "profile-profile-6",
+      "variant": "A",
+      "name": "profile-6 · 34 · Me 个人中心",
+      "summary": "34 · Me 个人中心：Me 标题与设置、头像/姓名、Games/Wins/Friends 统计、Romate Plus、Daily Bonus、菜单列表与五项文字底栏。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "profile",
+        "me",
+        "dm-sans"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/profile/profile-6/variant-a/index.md",
+      "url": "/modules/profile/profile-6/variant-a/",
+      "preview": {
+        "path": "docs/public/references/profile-profile-6-variant-a/reference.webp",
+        "url": "/references/profile-profile-6-variant-a/reference.webp",
+        "sha256": "9856c9fcfab9d6fe1d3d7a96a17d8d2f333c7901615f4c2fbf2b399b26689550"
+      },
+      "code": "P6-A",
       "parentVariant": null,
       "childVariants": []
     }

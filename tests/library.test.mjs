@@ -165,7 +165,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'F1-A', 'F2-A', 'F3-A', 'F4-A', 'F5-A', 'F6-A', 'F7-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L3-A', 'L3-B', 'L3-C']);
+  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'F1-A', 'F2-A', 'F3-A', 'F4-A', 'F5-A', 'F6-A', 'F7-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L3-A', 'L3-B', 'L3-C', 'P1-A', 'P2-A', 'P3-A', 'P4-A', 'P5-A', 'P6-A']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -209,13 +209,39 @@ test('Feed页面 exposes seven numbered second-level pages with one labelled var
   assert.ok(feedVariants.every(v => v.variant === 'A' && v.status === 'draft' && !v.example && v.parentVariant === null && v.childVariants.length === 0));
   assert.ok(feedVariants.every(v => v.preview.path.endsWith('/reference.webp')));
 });
+test('Profile页面 exposes six numbered second-level pages with one labelled variant each', () => {
+  const { modules, variants } = buildCatalog();
+  const top = modules.find(m => m.id === 'profile');
+  assert.deepEqual({ code: top.code, name: top.name, parent: top.parent }, { code: 'P', name: 'Profile页面', parent: null });
+  const children = modules.filter(m => m.parent === 'profile').sort((a, b) => a.code.localeCompare(b.code));
+  assert.deepEqual(children.map(m => [m.code, m.name, m.id, m.url]), [
+    ['P1', 'profile-1', 'profile-profile-1', '/modules/profile/profile-1/'],
+    ['P2', 'profile-2', 'profile-profile-2', '/modules/profile/profile-2/'],
+    ['P3', 'profile-3', 'profile-profile-3', '/modules/profile/profile-3/'],
+    ['P4', 'profile-4', 'profile-profile-4', '/modules/profile/profile-4/'],
+    ['P5', 'profile-5', 'profile-profile-5', '/modules/profile/profile-5/'],
+    ['P6', 'profile-6', 'profile-profile-6', '/modules/profile/profile-6/']
+  ]);
+  const profileVariants = variants.filter(v => children.some(m => m.id === v.module)).sort((a, b) => a.code.localeCompare(b.code));
+  assert.deepEqual(profileVariants.map(v => [v.code, v.name, v.id]), [
+    ['P1-A', 'profile-1 · xuanyu/Me', 'profile-profile-1-variant-a'],
+    ['P2-A', 'profile-2 · Me · 个人中心', 'profile-profile-2-variant-a'],
+    ['P3-A', 'profile-3 · 我的', 'profile-profile-3-variant-a'],
+    ['P4-A', 'profile-4 · 我的-未签到', 'profile-profile-4-variant-a'],
+    ['P5-A', 'profile-5 · Me', 'profile-profile-5-variant-a'],
+    ['P6-A', 'profile-6 · 34 · Me 个人中心', 'profile-profile-6-variant-a']
+  ]);
+  assert.ok(children.every(m => variants.filter(v => v.module === m.id).length === 1));
+  assert.ok(profileVariants.every(v => v.variant === 'A' && v.status === 'draft' && !v.example && v.parentVariant === null && v.childVariants.length === 0));
+  assert.ok(profileVariants.every(v => v.preview.path.endsWith('/reference.webp')));
+});
 test('L3 setting states are one new top-level module and one submodule, ordered after onboarding', () => {
   const { modules, variants } = buildCatalog();
   const top = modules.find(m => m.id === 'open-red-l3');
   assert.deepEqual({ code: top.code, name: top.name, parent: top.parent }, { code: 'L', name: 'L3开红界面', parent: null });
   const sub = modules.find(m => m.id === 'open-red-l3-settings');
   assert.deepEqual({ code: sub.code, name: sub.name, parent: sub.parent }, { code: 'L3', name: '设置', parent: 'open-red-l3' });
-  assert.deepEqual(modules.filter(m => m.parent === null).map(m => m.code), ['CP', 'F', 'M', 'O', 'L']);
+  assert.deepEqual(modules.filter(m => m.parent === null).map(m => m.code), ['CP', 'F', 'M', 'O', 'L', 'P']);
   const states = variants.filter(v => v.module === 'open-red-l3-settings');
   assert.deepEqual(states.map(v => [v.code, v.variant, v.name]), [
     ['L3-A', 'A', 'People · 性别与可见项'],
@@ -238,7 +264,9 @@ test('standard codes resolve uniquely and stay stable across names, versions and
     ['M5-A', 'membership-price-details-variant-a'], ['M5-B', 'membership-price-details-variant-b'],
     ['M1-A', 'membership-subscription-variant-a'], ['M1-B', 'membership-subscription-variant-b'],
     ['O1-A', 'onboarding-login-variant-a'], ['O1-B', 'onboarding-login-variant-b'], ['O2-A', 'onboarding-name-variant-a'], ['O3-A', 'onboarding-photo-variant-a'],
-    ['L3-A', 'open-red-l3-settings-variant-a'], ['L3-B', 'open-red-l3-settings-variant-b'], ['L3-C', 'open-red-l3-settings-variant-c']
+    ['L3-A', 'open-red-l3-settings-variant-a'], ['L3-B', 'open-red-l3-settings-variant-b'], ['L3-C', 'open-red-l3-settings-variant-c'],
+    ['P1-A', 'profile-profile-1-variant-a'], ['P2-A', 'profile-profile-2-variant-a'], ['P3-A', 'profile-profile-3-variant-a'],
+    ['P4-A', 'profile-profile-4-variant-a'], ['P5-A', 'profile-profile-5-variant-a'], ['P6-A', 'profile-profile-6-variant-a']
   ]);
   const dir = fixture(t);
   edit(dir, variant, '欢迎与认证', '新版欢迎');
