@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "914e5ae0cf622780ce9a0d1832ee78e0bada0fa87b8f07cd5acae907901e8361",
+  "contentRevision": "0638032b2428642c0f0b83c7f027329a43ed622e6bc4605bcad4da6b07890b7e",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -152,6 +152,312 @@
       "url": "/modules/coin-purchase/retention/"
     },
     {
+      "id": "competitor-ui-colors-azar",
+      "code": "CUI4",
+      "parent": "competitor-ui-colors",
+      "name": "Azar",
+      "summary": "App social · 霓虹卡片；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/azar/index.md",
+      "url": "/modules/competitor-ui-colors/azar/"
+    },
+    {
+      "id": "competitor-ui-colors-badoo",
+      "code": "CUI6",
+      "parent": "competitor-ui-colors",
+      "name": "Badoo",
+      "summary": "App dating · 浅色友好；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/badoo/index.md",
+      "url": "/modules/competitor-ui-colors/badoo/"
+    },
+    {
+      "id": "competitor-ui-colors-bigo-live",
+      "code": "CUI7",
+      "parent": "competitor-ui-colors",
+      "name": "BIGO Live",
+      "summary": "Live social · 全屏直播；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/bigo-live/index.md",
+      "url": "/modules/competitor-ui-colors/bigo-live/"
+    },
+    {
+      "id": "competitor-ui-colors-bluesky",
+      "code": "CUI29",
+      "parent": "competitor-ui-colors",
+      "name": "Bluesky",
+      "summary": "去中心化社交 · US 社交 #28；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/bluesky/index.md",
+      "url": "/modules/competitor-ui-colors/bluesky/"
+    },
+    {
+      "id": "competitor-ui-colors-bumble",
+      "code": "CUI33",
+      "parent": "competitor-ui-colors",
+      "name": "Bumble",
+      "summary": "约会社交 · US Lifestyle #30；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/bumble/index.md",
+      "url": "/modules/competitor-ui-colors/bumble/"
+    },
+    {
+      "id": "competitor-ui-colors-camfrog",
+      "code": "CUI9",
+      "parent": "competitor-ui-colors",
+      "name": "Camfrog",
+      "summary": "Live social · 群组视频房；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/camfrog/index.md",
+      "url": "/modules/competitor-ui-colors/camfrog/"
+    },
+    {
+      "id": "competitor-ui-colors-chatroulette",
+      "code": "CUI2",
+      "parent": "competitor-ui-colors",
+      "name": "Chatroulette",
+      "summary": "Web random video · 极简/信任；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/chatroulette/index.md",
+      "url": "/modules/competitor-ui-colors/chatroulette/"
+    },
+    {
+      "id": "competitor-ui-colors-chaturbate",
+      "code": "CUI11",
+      "parent": "competitor-ui-colors",
+      "name": "Chaturbate",
+      "summary": "Adult streaming · 白底目录；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/chaturbate/index.md",
+      "url": "/modules/competitor-ui-colors/chaturbate/"
+    },
+    {
+      "id": "competitor-ui-colors-discord",
+      "code": "CUI18",
+      "parent": "competitor-ui-colors",
+      "name": "Discord",
+      "summary": "社区/语音 · US 社交 #6；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/discord/index.md",
+      "url": "/modules/competitor-ui-colors/discord/"
+    },
+    {
+      "id": "competitor-ui-colors-facebook",
+      "code": "CUI15",
+      "parent": "competitor-ui-colors",
+      "name": "Facebook",
+      "summary": "社交图谱 · US 社交 #2；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/facebook/index.md",
+      "url": "/modules/competitor-ui-colors/facebook/"
+    },
+    {
+      "id": "competitor-ui-colors-flirt4free",
+      "code": "CUI12",
+      "parent": "competitor-ui-colors",
+      "name": "Flirt4Free",
+      "summary": "Adult streaming · 深蓝目录；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/flirt4free/index.md",
+      "url": "/modules/competitor-ui-colors/flirt4free/"
+    },
+    {
+      "id": "competitor-ui-colors-hinge",
+      "code": "CUI32",
+      "parent": "competitor-ui-colors",
+      "name": "Hinge",
+      "summary": "认真约会 · US Lifestyle #12；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/hinge/index.md",
+      "url": "/modules/competitor-ui-colors/hinge/"
+    },
+    {
+      "id": "competitor-ui-colors",
+      "code": "CUI",
+      "parent": null,
+      "name": "竞品ui色彩搭配组件",
+      "summary": "33 个竞品社交产品的配色参考：13 个社交产品 + 20 个美国社交 App，按产品名称二级分类；采样近似值，非官方 token。",
+      "path": "docs/modules/competitor-ui-colors/index.md",
+      "url": "/modules/competitor-ui-colors/"
+    },
+    {
+      "id": "competitor-ui-colors-instagram",
+      "code": "CUI21",
+      "parent": "competitor-ui-colors",
+      "name": "Instagram",
+      "summary": "图片社交 · US Photo & Video #4；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/instagram/index.md",
+      "url": "/modules/competitor-ui-colors/instagram/"
+    },
+    {
+      "id": "competitor-ui-colors-linkedin",
+      "code": "CUI28",
+      "parent": "competitor-ui-colors",
+      "name": "LinkedIn",
+      "summary": "职场社交 · US Business #9；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/linkedin/index.md",
+      "url": "/modules/competitor-ui-colors/linkedin/"
+    },
+    {
+      "id": "competitor-ui-colors-livejasmin",
+      "code": "CUI10",
+      "parent": "competitor-ui-colors",
+      "name": "LiveJasmin",
+      "summary": "Adult premium · 夜色高级；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/livejasmin/index.md",
+      "url": "/modules/competitor-ui-colors/livejasmin/"
+    },
+    {
+      "id": "competitor-ui-colors-messenger",
+      "code": "CUI19",
+      "parent": "competitor-ui-colors",
+      "name": "Messenger",
+      "summary": "即时通讯 · US 社交 #7；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/messenger/index.md",
+      "url": "/modules/competitor-ui-colors/messenger/"
+    },
+    {
+      "id": "competitor-ui-colors-monkey",
+      "code": "CUI3",
+      "parent": "competitor-ui-colors",
+      "name": "Monkey",
+      "summary": "Web random video · 3D 游戏化；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/monkey/index.md",
+      "url": "/modules/competitor-ui-colors/monkey/"
+    },
+    {
+      "id": "competitor-ui-colors-ometv",
+      "code": "CUI1",
+      "parent": "competitor-ui-colors",
+      "name": "OmeTV",
+      "summary": "Web random video · 工具型；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/ometv/index.md",
+      "url": "/modules/competitor-ui-colors/ometv/"
+    },
+    {
+      "id": "competitor-ui-colors-onlyfans",
+      "code": "CUI13",
+      "parent": "competitor-ui-colors",
+      "name": "OnlyFans",
+      "summary": "Creator subscription · 轻内容流；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/onlyfans/index.md",
+      "url": "/modules/competitor-ui-colors/onlyfans/"
+    },
+    {
+      "id": "competitor-ui-colors-pinterest",
+      "code": "CUI26",
+      "parent": "competitor-ui-colors",
+      "name": "Pinterest",
+      "summary": "灵感发现 · US Lifestyle #1；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/pinterest/index.md",
+      "url": "/modules/competitor-ui-colors/pinterest/"
+    },
+    {
+      "id": "competitor-ui-colors-poppo-live",
+      "code": "CUI8",
+      "parent": "competitor-ui-colors",
+      "name": "Poppo Live",
+      "summary": "Live social · 紫粉派对；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/poppo-live/index.md",
+      "url": "/modules/competitor-ui-colors/poppo-live/"
+    },
+    {
+      "id": "competitor-ui-colors-reddit",
+      "code": "CUI24",
+      "parent": "competitor-ui-colors",
+      "name": "Reddit",
+      "summary": "社区论坛 · US News #2；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/reddit/index.md",
+      "url": "/modules/competitor-ui-colors/reddit/"
+    },
+    {
+      "id": "competitor-ui-colors-signal",
+      "code": "CUI20",
+      "parent": "competitor-ui-colors",
+      "name": "Signal",
+      "summary": "隐私通讯 · US 社交 #14；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/signal/index.md",
+      "url": "/modules/competitor-ui-colors/signal/"
+    },
+    {
+      "id": "competitor-ui-colors-snapchat",
+      "code": "CUI23",
+      "parent": "competitor-ui-colors",
+      "name": "Snapchat",
+      "summary": "相机社交 · US Photo & Video #6；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/snapchat/index.md",
+      "url": "/modules/competitor-ui-colors/snapchat/"
+    },
+    {
+      "id": "competitor-ui-colors-telegram",
+      "code": "CUI17",
+      "parent": "competitor-ui-colors",
+      "name": "Telegram",
+      "summary": "即时通讯 · US 社交 #5；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/telegram/index.md",
+      "url": "/modules/competitor-ui-colors/telegram/"
+    },
+    {
+      "id": "competitor-ui-colors-threads",
+      "code": "CUI16",
+      "parent": "competitor-ui-colors",
+      "name": "Threads",
+      "summary": "对话社交 · US 社交 #3；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/threads/index.md",
+      "url": "/modules/competitor-ui-colors/threads/"
+    },
+    {
+      "id": "competitor-ui-colors-tiktok",
+      "code": "CUI22",
+      "parent": "competitor-ui-colors",
+      "name": "TikTok",
+      "summary": "短视频/直播 · US Entertainment #5；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/tiktok/index.md",
+      "url": "/modules/competitor-ui-colors/tiktok/"
+    },
+    {
+      "id": "competitor-ui-colors-tinder",
+      "code": "CUI31",
+      "parent": "competitor-ui-colors",
+      "name": "Tinder",
+      "summary": "约会社交 · US Lifestyle #10；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/tinder/index.md",
+      "url": "/modules/competitor-ui-colors/tinder/"
+    },
+    {
+      "id": "competitor-ui-colors-twitch",
+      "code": "CUI30",
+      "parent": "competitor-ui-colors",
+      "name": "Twitch",
+      "summary": "直播社交 · US Photo & Video #15；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/twitch/index.md",
+      "url": "/modules/competitor-ui-colors/twitch/"
+    },
+    {
+      "id": "competitor-ui-colors-whatsapp",
+      "code": "CUI14",
+      "parent": "competitor-ui-colors",
+      "name": "WhatsApp",
+      "summary": "即时通讯 · US 社交 #1；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/whatsapp/index.md",
+      "url": "/modules/competitor-ui-colors/whatsapp/"
+    },
+    {
+      "id": "competitor-ui-colors-x",
+      "code": "CUI25",
+      "parent": "competitor-ui-colors",
+      "name": "X",
+      "summary": "实时社交/新闻 · US News #1；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/x/index.md",
+      "url": "/modules/competitor-ui-colors/x/"
+    },
+    {
+      "id": "competitor-ui-colors-youtube",
+      "code": "CUI27",
+      "parent": "competitor-ui-colors",
+      "name": "YouTube",
+      "summary": "视频社交 · US Photo & Video #3；US SOCIAL APP COLOR SYSTEMS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/youtube/index.md",
+      "url": "/modules/competitor-ui-colors/youtube/"
+    },
+    {
+      "id": "competitor-ui-colors-yubo",
+      "code": "CUI5",
+      "parent": "competitor-ui-colors",
+      "name": "Yubo",
+      "summary": "App social · Gen Z；13 SOCIAL PRODUCTS 五色配色卡，采样近似值。",
+      "path": "docs/modules/competitor-ui-colors/yubo/index.md",
+      "url": "/modules/competitor-ui-colors/yubo/"
+    },
+    {
       "id": "feed-feed-1",
       "code": "F1",
       "parent": "feed",
@@ -222,6 +528,114 @@
       "summary": "Feed 的 7 个界面样本：Notes、Perspectives、Feed 动态、Me、feeds、Feed result、Feed · Done。",
       "path": "docs/modules/feed/index.md",
       "url": "/modules/feed/"
+    },
+    {
+      "id": "membership-b-active-sheet",
+      "code": "MB7",
+      "parent": "membership-b",
+      "name": "已订阅会员底部弹窗",
+      "summary": "聊天页上的已订阅会员底部弹窗：Premium 激活 tab、四项权益摘要、YOUR SUBSCRIPTION 卡（Premium、6 Months pass、Active、每日 100 coins）与 Get Premium。",
+      "path": "docs/modules/membership-b/active-sheet/index.md",
+      "url": "/modules/membership-b/active-sheet/"
+    },
+    {
+      "id": "membership-b-active",
+      "code": "MB2",
+      "parent": "membership-b",
+      "name": "已订阅的会员界面",
+      "summary": "已订阅会员页：订阅状态卡、YOUR DAILY VIP COINS 卡、可用余额、权益网格、Price & coin value details 与“Today's coins added”主按钮。",
+      "path": "docs/modules/membership-b/active/index.md",
+      "url": "/modules/membership-b/active/"
+    },
+    {
+      "id": "membership-b-benefits",
+      "code": "MB6",
+      "parent": "membership-b",
+      "name": "会员权益",
+      "summary": "会员权益底部弹窗：Your Premium 标题与副标题、7 项权益（白色图标块、标题、说明）、分隔线与 Got it。",
+      "path": "docs/modules/membership-b/benefits/index.md",
+      "url": "/modules/membership-b/benefits/"
+    },
+    {
+      "id": "membership-b-coin-details-2",
+      "code": "MB11",
+      "parent": "membership-b",
+      "name": "金币价值详情-2",
+      "summary": "Weekly 价格与金币价值明细弹窗：$18.99、450 + 7×100 = 1,150 coins、$23.00、17% OFF*、7 天周期说明与 Got it。",
+      "path": "docs/modules/membership-b/coin-details-2/index.md",
+      "url": "/modules/membership-b/coin-details-2/"
+    },
+    {
+      "id": "membership-b-coin-details",
+      "code": "MB10",
+      "parent": "membership-b",
+      "name": "金币价值详情",
+      "summary": "6 Months 价格与金币价值明细弹窗：$139.99、19,000 coins 与 $380.00 明细、订阅价格折扣卡、180 天法务说明与 Got it。",
+      "path": "docs/modules/membership-b/coin-details/index.md",
+      "url": "/modules/membership-b/coin-details/"
+    },
+    {
+      "id": "membership-b-daily",
+      "code": "MB9",
+      "parent": "membership-b",
+      "name": "每日金币弹窗",
+      "summary": "每日金币弹窗：爱心金币图与星点、+100 coins、每日奖励标题与两行说明、Available balance 1,100 coins、Got it 与明日提示；背景为被暗层覆盖的 Leno 资料页。",
+      "path": "docs/modules/membership-b/daily/index.md",
+      "url": "/modules/membership-b/daily/"
+    },
+    {
+      "id": "membership-b",
+      "code": "MB",
+      "parent": null,
+      "name": "会员订阅B",
+      "summary": "会员订阅B 的 11 个界面样本：会员订阅、已订阅会员、挽留弹窗、金币充值、会员订阅/已订阅/金币充值底部弹窗、会员权益、每日金币弹窗与金币价值详情（6 Months / Weekly）。",
+      "path": "docs/modules/membership-b/index.md",
+      "url": "/modules/membership-b/"
+    },
+    {
+      "id": "membership-b-recharge-sheet",
+      "code": "MB8",
+      "parent": "membership-b",
+      "name": "金币充值底部弹窗",
+      "summary": "聊天页上的金币充值底部弹窗：Coins 激活 tab、金币装饰与 0 COINS、6 个加赠金币包（200+120 等）、Recharge · $0.99 与客服说明。",
+      "path": "docs/modules/membership-b/recharge-sheet/index.md",
+      "url": "/modules/membership-b/recharge-sheet/"
+    },
+    {
+      "id": "membership-b-recharge",
+      "code": "MB4",
+      "parent": "membership-b",
+      "name": "金币充值",
+      "summary": "金币充值整页：Balance 179、6 个金币包（选中 200 / $3.99）、Continue · $3.99、+10% Coins 徽标、Record 与 Continue with IAP。",
+      "path": "docs/modules/membership-b/recharge/index.md",
+      "url": "/modules/membership-b/recharge/"
+    },
+    {
+      "id": "membership-b-retention",
+      "code": "MB3",
+      "parent": "membership-b",
+      "name": "挽留弹窗",
+      "summary": "挽留弹窗：全屏暗层上的 Please wait 模态框，含 24% OFF COIN VALUE 徽标、Weekly $18.99 挽留报价、1,250 coins / $25.00 明细、Subscribe 与 Exit anyway。",
+      "path": "docs/modules/membership-b/retention/index.md",
+      "url": "/modules/membership-b/retention/"
+    },
+    {
+      "id": "membership-b-subscription-sheet",
+      "code": "MB5",
+      "parent": "membership-b",
+      "name": "会员订阅底部弹窗",
+      "summary": "聊天页上的会员订阅底部弹窗：Premium 激活 tab、500 GET NOW / 100 ADDED DAILY 与 3,500 coins 价值卡、四项权益、6 Months/Weekly/Monthly 三列套餐与 Get Premium。",
+      "path": "docs/modules/membership-b/subscription-sheet/index.md",
+      "url": "/modules/membership-b/subscription-sheet/"
+    },
+    {
+      "id": "membership-b-subscription",
+      "code": "MB1",
+      "parent": "membership-b",
+      "name": "会员订阅",
+      "summary": "会员订阅整页：权益网格、GET NOW/ADDED DAILY 与金币价值卡、Weekly/Monthly/6 Months 三档套餐、折扣、价格明细链接与 Get Premium。",
+      "path": "docs/modules/membership-b/subscription/index.md",
+      "url": "/modules/membership-b/subscription/"
     },
     {
       "id": "membership-active",
@@ -487,6 +901,1062 @@
       "childVariants": []
     },
     {
+      "id": "competitor-ui-colors-azar-variant-a",
+      "module": "competitor-ui-colors-azar",
+      "variant": "A",
+      "name": "Azar · 配色规范",
+      "summary": "App social · 霓虹卡片；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "azar"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/azar/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/azar/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-azar-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-azar-variant-a/reference.webp",
+        "sha256": "ba14ee70a50378a0b97c283690c687b625c0cbe65af5f26be1203c7205cbb3b5"
+      },
+      "code": "CUI4-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-badoo-variant-a",
+      "module": "competitor-ui-colors-badoo",
+      "variant": "A",
+      "name": "Badoo · 配色规范",
+      "summary": "App dating · 浅色友好；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "badoo"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/badoo/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/badoo/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-badoo-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-badoo-variant-a/reference.webp",
+        "sha256": "e60c0768e6388d8be54a645302d8dd9317ec606f6d725243e368011b279ba4a5"
+      },
+      "code": "CUI6-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-bigo-live-variant-a",
+      "module": "competitor-ui-colors-bigo-live",
+      "variant": "A",
+      "name": "BIGO Live · 配色规范",
+      "summary": "Live social · 全屏直播；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "bigo-live"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/bigo-live/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/bigo-live/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-bigo-live-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-bigo-live-variant-a/reference.webp",
+        "sha256": "9495eb7adaa3c856f325ddbcb4d9fac0cf931e6444f6b746a27cd0f797520c31"
+      },
+      "code": "CUI7-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-bluesky-variant-a",
+      "module": "competitor-ui-colors-bluesky",
+      "variant": "A",
+      "name": "Bluesky · 配色规范",
+      "summary": "去中心化社交 · US 社交 #28；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "bluesky"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/bluesky/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/bluesky/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-bluesky-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-bluesky-variant-a/reference.webp",
+        "sha256": "68fab64db16018962ea12dc0f2273b7f9ef94da21c0ef272b2fe3be62be6c6eb"
+      },
+      "code": "CUI29-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-bumble-variant-a",
+      "module": "competitor-ui-colors-bumble",
+      "variant": "A",
+      "name": "Bumble · 配色规范",
+      "summary": "约会社交 · US Lifestyle #30；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "bumble"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/bumble/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/bumble/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-bumble-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-bumble-variant-a/reference.webp",
+        "sha256": "3ca4813025da25e1d4ced335c6fc90eb3fa39d1d34681051f69e372ef10887c5"
+      },
+      "code": "CUI33-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-camfrog-variant-a",
+      "module": "competitor-ui-colors-camfrog",
+      "variant": "A",
+      "name": "Camfrog · 配色规范",
+      "summary": "Live social · 群组视频房；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "camfrog"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/camfrog/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/camfrog/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-camfrog-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-camfrog-variant-a/reference.webp",
+        "sha256": "d1b690e47d8919e8159676eb618738e96d8de89092ad2c6c01efab1f13ce85c6"
+      },
+      "code": "CUI9-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-chatroulette-variant-a",
+      "module": "competitor-ui-colors-chatroulette",
+      "variant": "A",
+      "name": "Chatroulette · 配色规范",
+      "summary": "Web random video · 极简/信任；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "chatroulette"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/chatroulette/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/chatroulette/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-chatroulette-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-chatroulette-variant-a/reference.webp",
+        "sha256": "50a52e12f6a353f2cbf537d9b57a6c67e2711152c1b3ee9b3fcc43c5980b4407"
+      },
+      "code": "CUI2-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-chaturbate-variant-a",
+      "module": "competitor-ui-colors-chaturbate",
+      "variant": "A",
+      "name": "Chaturbate · 配色规范",
+      "summary": "Adult streaming · 白底目录；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "chaturbate"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/chaturbate/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/chaturbate/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-chaturbate-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-chaturbate-variant-a/reference.webp",
+        "sha256": "2d3db35e131ceaa48b5bf5fd4f4cdd3702ee905bbcde8aa9441ce062d8a68b79"
+      },
+      "code": "CUI11-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-discord-variant-a",
+      "module": "competitor-ui-colors-discord",
+      "variant": "A",
+      "name": "Discord · 配色规范",
+      "summary": "社区/语音 · US 社交 #6；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "discord"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/discord/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/discord/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-discord-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-discord-variant-a/reference.webp",
+        "sha256": "5946e493eb86ec69120c98a31bde758c383504c89d3537f1ae8acc7a8770cda0"
+      },
+      "code": "CUI18-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-facebook-variant-a",
+      "module": "competitor-ui-colors-facebook",
+      "variant": "A",
+      "name": "Facebook · 配色规范",
+      "summary": "社交图谱 · US 社交 #2；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "facebook"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/facebook/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/facebook/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-facebook-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-facebook-variant-a/reference.webp",
+        "sha256": "85b929c7ebef0809f47641fd2713473de98c853a991a22f27d16d860348a86a6"
+      },
+      "code": "CUI15-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-flirt4free-variant-a",
+      "module": "competitor-ui-colors-flirt4free",
+      "variant": "A",
+      "name": "Flirt4Free · 配色规范",
+      "summary": "Adult streaming · 深蓝目录；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "flirt4free"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/flirt4free/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/flirt4free/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-flirt4free-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-flirt4free-variant-a/reference.webp",
+        "sha256": "b1068f1f2fbb7c926fa3f31ca2fb5d2b99167b7f8aa4f3d2bef11075793d80b7"
+      },
+      "code": "CUI12-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-hinge-variant-a",
+      "module": "competitor-ui-colors-hinge",
+      "variant": "A",
+      "name": "Hinge · 配色规范",
+      "summary": "认真约会 · US Lifestyle #12；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "hinge"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/hinge/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/hinge/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-hinge-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-hinge-variant-a/reference.webp",
+        "sha256": "baa3976f021f3e072da2022991ecaa2bfae5962482ec12b44b36fe8e095990a3"
+      },
+      "code": "CUI32-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-instagram-variant-a",
+      "module": "competitor-ui-colors-instagram",
+      "variant": "A",
+      "name": "Instagram · 配色规范",
+      "summary": "图片社交 · US Photo & Video #4；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "instagram"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/instagram/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/instagram/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-instagram-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-instagram-variant-a/reference.webp",
+        "sha256": "afd06cf8269030ced88d87d45ae3a7bf09d5f6ca21a5aee0fba7b65f846baaf3"
+      },
+      "code": "CUI21-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-linkedin-variant-a",
+      "module": "competitor-ui-colors-linkedin",
+      "variant": "A",
+      "name": "LinkedIn · 配色规范",
+      "summary": "职场社交 · US Business #9；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "linkedin"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/linkedin/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/linkedin/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-linkedin-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-linkedin-variant-a/reference.webp",
+        "sha256": "e27e36dfa17fa8cb60dfa0c619827c6589984aa8d6b1a51bcf3c15e475f0d6b7"
+      },
+      "code": "CUI28-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-livejasmin-variant-a",
+      "module": "competitor-ui-colors-livejasmin",
+      "variant": "A",
+      "name": "LiveJasmin · 配色规范",
+      "summary": "Adult premium · 夜色高级；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "livejasmin"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/livejasmin/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/livejasmin/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-livejasmin-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-livejasmin-variant-a/reference.webp",
+        "sha256": "37858b7af16a1af3bfbaf7fd0c80d29458df7edd583c687a87003bd90da24867"
+      },
+      "code": "CUI10-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-messenger-variant-a",
+      "module": "competitor-ui-colors-messenger",
+      "variant": "A",
+      "name": "Messenger · 配色规范",
+      "summary": "即时通讯 · US 社交 #7；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "messenger"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/messenger/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/messenger/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-messenger-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-messenger-variant-a/reference.webp",
+        "sha256": "0eccf787d542b4ce269c7efac0dfb245ff478992d15123b0d1e35688f7bf8851"
+      },
+      "code": "CUI19-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-monkey-variant-a",
+      "module": "competitor-ui-colors-monkey",
+      "variant": "A",
+      "name": "Monkey · 配色规范",
+      "summary": "Web random video · 3D 游戏化；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "monkey"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/monkey/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/monkey/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-monkey-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-monkey-variant-a/reference.webp",
+        "sha256": "2591364e939bdd7f62959cab65b71ab191548cf4e2d653114306272c89772a75"
+      },
+      "code": "CUI3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-ometv-variant-a",
+      "module": "competitor-ui-colors-ometv",
+      "variant": "A",
+      "name": "OmeTV · 配色规范",
+      "summary": "Web random video · 工具型；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "ometv"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/ometv/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/ometv/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-ometv-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-ometv-variant-a/reference.webp",
+        "sha256": "5c87128ba5811e855b418f2715126e808595e09af4caae30920bd68921bc61ba"
+      },
+      "code": "CUI1-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-onlyfans-variant-a",
+      "module": "competitor-ui-colors-onlyfans",
+      "variant": "A",
+      "name": "OnlyFans · 配色规范",
+      "summary": "Creator subscription · 轻内容流；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "onlyfans"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/onlyfans/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/onlyfans/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-onlyfans-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-onlyfans-variant-a/reference.webp",
+        "sha256": "dc5ba767bb32b0ffe26d1fac2f3fe6426a977e8630a93d843f0a1fcffb2102bf"
+      },
+      "code": "CUI13-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-pinterest-variant-a",
+      "module": "competitor-ui-colors-pinterest",
+      "variant": "A",
+      "name": "Pinterest · 配色规范",
+      "summary": "灵感发现 · US Lifestyle #1；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "pinterest"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/pinterest/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/pinterest/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-pinterest-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-pinterest-variant-a/reference.webp",
+        "sha256": "1f3083642eb5dc14ba320ed447d67d7f6090d8f87ca21cda2348b6b704b82963"
+      },
+      "code": "CUI26-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-poppo-live-variant-a",
+      "module": "competitor-ui-colors-poppo-live",
+      "variant": "A",
+      "name": "Poppo Live · 配色规范",
+      "summary": "Live social · 紫粉派对；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "poppo-live"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/poppo-live/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/poppo-live/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-poppo-live-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-poppo-live-variant-a/reference.webp",
+        "sha256": "59660d27451636a71b3f9b027f90037786c5178141c08b59282b920e251806a2"
+      },
+      "code": "CUI8-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-reddit-variant-a",
+      "module": "competitor-ui-colors-reddit",
+      "variant": "A",
+      "name": "Reddit · 配色规范",
+      "summary": "社区论坛 · US News #2；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "reddit"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/reddit/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/reddit/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-reddit-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-reddit-variant-a/reference.webp",
+        "sha256": "41c93ccbf8f51a69c83cd3f1dcece0080c6b3d62fd6e5e7eed876d783a8c73ac"
+      },
+      "code": "CUI24-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-signal-variant-a",
+      "module": "competitor-ui-colors-signal",
+      "variant": "A",
+      "name": "Signal · 配色规范",
+      "summary": "隐私通讯 · US 社交 #14；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "signal"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/signal/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/signal/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-signal-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-signal-variant-a/reference.webp",
+        "sha256": "1ecb570a5473d7d6e63ab679957f18464c819c5ba584b3c5ed7ccecaa76bfece"
+      },
+      "code": "CUI20-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-snapchat-variant-a",
+      "module": "competitor-ui-colors-snapchat",
+      "variant": "A",
+      "name": "Snapchat · 配色规范",
+      "summary": "相机社交 · US Photo & Video #6；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "snapchat"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/snapchat/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/snapchat/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-snapchat-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-snapchat-variant-a/reference.webp",
+        "sha256": "ae61d06504c6b92aece6b70db5eee71ebad1f0ad0277c723ea9e3aa18199f33c"
+      },
+      "code": "CUI23-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-telegram-variant-a",
+      "module": "competitor-ui-colors-telegram",
+      "variant": "A",
+      "name": "Telegram · 配色规范",
+      "summary": "即时通讯 · US 社交 #5；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "telegram"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/telegram/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/telegram/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-telegram-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-telegram-variant-a/reference.webp",
+        "sha256": "a0bcd44a79f831853eec5e85821d41ad86df167ba877c2a3c4ca94b153aecea8"
+      },
+      "code": "CUI17-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-threads-variant-a",
+      "module": "competitor-ui-colors-threads",
+      "variant": "A",
+      "name": "Threads · 配色规范",
+      "summary": "对话社交 · US 社交 #3；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "threads"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/threads/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/threads/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-threads-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-threads-variant-a/reference.webp",
+        "sha256": "ddfe024591c2eb48c31ddfe919fb3a27f5aabd6a5055bb0280eafef20bcc4182"
+      },
+      "code": "CUI16-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-tiktok-variant-a",
+      "module": "competitor-ui-colors-tiktok",
+      "variant": "A",
+      "name": "TikTok · 配色规范",
+      "summary": "短视频/直播 · US Entertainment #5；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "tiktok"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/tiktok/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/tiktok/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-tiktok-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-tiktok-variant-a/reference.webp",
+        "sha256": "c2aa31f059a04d8cfc7491ea221c07434f13b8b8291cbe3adeddb3a337d72194"
+      },
+      "code": "CUI22-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-tinder-variant-a",
+      "module": "competitor-ui-colors-tinder",
+      "variant": "A",
+      "name": "Tinder · 配色规范",
+      "summary": "约会社交 · US Lifestyle #10；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "tinder"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/tinder/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/tinder/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-tinder-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-tinder-variant-a/reference.webp",
+        "sha256": "7453de9ad12dba18f0e7fbc2ac12b70378b8308a5743c4142fb58a4acaa9b222"
+      },
+      "code": "CUI31-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-twitch-variant-a",
+      "module": "competitor-ui-colors-twitch",
+      "variant": "A",
+      "name": "Twitch · 配色规范",
+      "summary": "直播社交 · US Photo & Video #15；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "twitch"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/twitch/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/twitch/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-twitch-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-twitch-variant-a/reference.webp",
+        "sha256": "d727f8c51e4937095d29d2191ef8a9d52a05601dfd8ee35ebd7c9307b524a9ab"
+      },
+      "code": "CUI30-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-whatsapp-variant-a",
+      "module": "competitor-ui-colors-whatsapp",
+      "variant": "A",
+      "name": "WhatsApp · 配色规范",
+      "summary": "即时通讯 · US 社交 #1；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "whatsapp"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/whatsapp/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/whatsapp/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-whatsapp-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-whatsapp-variant-a/reference.webp",
+        "sha256": "305aead81be025bf891f6af2471e795aa06e4c1ca173316e0607c2363a1d3949"
+      },
+      "code": "CUI14-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-x-variant-a",
+      "module": "competitor-ui-colors-x",
+      "variant": "A",
+      "name": "X · 配色规范",
+      "summary": "实时社交/新闻 · US News #1；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "x"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/x/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/x/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-x-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-x-variant-a/reference.webp",
+        "sha256": "98c516c2dd3e4f61a4766f0be6da01e3fb227714c9abc1f1451c66dafa375f8b"
+      },
+      "code": "CUI25-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-youtube-variant-a",
+      "module": "competitor-ui-colors-youtube",
+      "variant": "A",
+      "name": "YouTube · 配色规范",
+      "summary": "视频社交 · US Photo & Video #3；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-2",
+        "youtube"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/youtube/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/youtube/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-youtube-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-youtube-variant-a/reference.webp",
+        "sha256": "26cf1c4016b592cbaab312d218506129314c343318304bf4fe9ac154fe8facda"
+      },
+      "code": "CUI27-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "competitor-ui-colors-yubo-variant-a",
+      "module": "competitor-ui-colors-yubo",
+      "variant": "A",
+      "name": "Yubo · 配色规范",
+      "summary": "App social · Gen Z；五色配色卡与使用比例，采样近似值。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "color",
+        "palette",
+        "competitor",
+        "board-1",
+        "yubo"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/competitor-ui-colors/yubo/variant-a/index.md",
+      "url": "/modules/competitor-ui-colors/yubo/variant-a/",
+      "preview": {
+        "path": "docs/public/references/competitor-ui-colors-yubo-variant-a/reference.webp",
+        "url": "/references/competitor-ui-colors-yubo-variant-a/reference.webp",
+        "sha256": "d5cb2874875269ae851d6e2938bc5079d4ea40e50d3f6560119de64fb5ccfcdc"
+      },
+      "code": "CUI5-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
       "id": "feed-feed-1-variant-a",
       "module": "feed-feed-1",
       "variant": "A",
@@ -694,6 +2164,346 @@
         "sha256": "0294c79ef5b2418269886cdcd2b0016d80ce2bcbe928a44ea89924a3553a3006"
       },
       "code": "F7-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-active-sheet-variant-a",
+      "module": "membership-b-active-sheet",
+      "variant": "A",
+      "name": "已订阅会员底部弹窗 A · 订阅状态",
+      "summary": "聊天页上的已订阅会员底部弹窗：Premium 激活 tab、四项权益摘要、YOUR SUBSCRIPTION 卡（Premium、6 Months pass、Active、每日 100 coins 说明）、价格链接与 Get Premium。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "active",
+        "bottom-sheet",
+        "chat"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/active-sheet/variant-a/index.md",
+      "url": "/modules/membership-b/active-sheet/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-active-sheet-variant-a/preview.png",
+        "url": "/references/membership-b-active-sheet-variant-a/preview.png",
+        "sha256": "e54ba0b0389f96efd2f1d9bae0daeb14d05b0a36851c7fd8ea31ee99766f2630"
+      },
+      "code": "MB7-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-active-variant-a",
+      "module": "membership-b-active",
+      "variant": "A",
+      "name": "已订阅会员 A · 状态与每日金币",
+      "summary": "深黑底已订阅会员页：订阅状态卡、YOUR DAILY VIP COINS 卡、可用余额、权益网格、价格明细链接与今日金币已加入主按钮。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "active",
+        "daily-coins",
+        "benefits"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/active/variant-a/index.md",
+      "url": "/modules/membership-b/active/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-active-variant-a/preview.png",
+        "url": "/references/membership-b-active-variant-a/preview.png",
+        "sha256": "1c038531de46eb57dc9db3d878deb208ff8d4398056d2958d0384a9bc9db94f1"
+      },
+      "code": "MB2-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-benefits-variant-a",
+      "module": "membership-b-benefits",
+      "variant": "A",
+      "name": "会员权益 A · Your Premium",
+      "summary": "聊天页上的会员权益底部弹窗：Your Premium 标题与副标题、7 项权益（白色图标块、标题、说明、分隔线）与 Got it。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "benefits",
+        "bottom-sheet",
+        "chat"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/benefits/variant-a/index.md",
+      "url": "/modules/membership-b/benefits/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-benefits-variant-a/preview.png",
+        "url": "/references/membership-b-benefits-variant-a/preview.png",
+        "sha256": "78f6127a491ba7c77a2354233030c72b6efe6855e66fe7418ef283bd3e2e6b91"
+      },
+      "code": "MB6-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-coin-details-2-variant-a",
+      "module": "membership-b-coin-details-2",
+      "variant": "A",
+      "name": "金币价值详情 A · Weekly",
+      "summary": "Weekly 价格与金币价值明细弹窗：$18.99、450 + 7×100 = 1,150 coins、$23.00、17% OFF*、7 天周期说明与 Got it；暖白短模态覆盖在 Leno 资料页上。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "coin-value",
+        "pricing",
+        "modal"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/coin-details-2/variant-a/index.md",
+      "url": "/modules/membership-b/coin-details-2/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-coin-details-2-variant-a/preview.png",
+        "url": "/references/membership-b-coin-details-2-variant-a/preview.png",
+        "sha256": "d50b1b08f2eaf07aaa8633af5cc0030c9b9eea2f7e063be718befa8c0bacdd03"
+      },
+      "code": "MB11-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-coin-details-variant-a",
+      "module": "membership-b-coin-details",
+      "variant": "A",
+      "name": "金币价值详情 A · 6 Months",
+      "summary": "6 Months 价格与金币价值明细弹窗：$139.99、19,000 coins 与 $380.00 明细、63% OFF、180 天订阅价格折扣、180 天法务说明与 Got it。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "coin-value",
+        "pricing",
+        "modal"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/coin-details/variant-a/index.md",
+      "url": "/modules/membership-b/coin-details/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-coin-details-variant-a/preview.png",
+        "url": "/references/membership-b-coin-details-variant-a/preview.png",
+        "sha256": "3bbd669ea59e91b8a28e851de87eed18408a3768cba77c03322a9625dc48f6af"
+      },
+      "code": "MB10-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-daily-variant-a",
+      "module": "membership-b-daily",
+      "variant": "A",
+      "name": "每日金币弹窗 A · +100 每日奖励",
+      "summary": "Leno 资料页与 70% 暗层上的每日金币弹窗：爱心金币图与星点、+100 coins、每日奖励标题与两行说明、Available balance 1,100 coins、Got it 与明日提示。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "coins",
+        "daily-reward",
+        "modal"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/daily/variant-a/index.md",
+      "url": "/modules/membership-b/daily/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-daily-variant-a/preview.png",
+        "url": "/references/membership-b-daily-variant-a/preview.png",
+        "sha256": "f3da35875b83cffc65e5e73b4458c60596cba8b8f6bb85b70fc5176a34859509"
+      },
+      "code": "MB9-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-recharge-sheet-variant-a",
+      "module": "membership-b-recharge-sheet",
+      "variant": "A",
+      "name": "金币充值底部弹窗 A · Coins 金币包",
+      "summary": "聊天页上的金币充值底部弹窗：Coins 激活 tab、金币装饰与 0 COINS、6 个加赠金币包（200+120 等，500+300 高亮 $9.99）、Recharge · $0.99 与客服说明。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "coins",
+        "recharge",
+        "bottom-sheet",
+        "chat"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/recharge-sheet/variant-a/index.md",
+      "url": "/modules/membership-b/recharge-sheet/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-recharge-sheet-variant-a/preview.png",
+        "url": "/references/membership-b-recharge-sheet-variant-a/preview.png",
+        "sha256": "2353c61fa657688d1cf63e78474a1f2d4e4dd29ed9a356a90b24cb3192c999b9"
+      },
+      "code": "MB8-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-recharge-variant-a",
+      "module": "membership-b-recharge",
+      "variant": "A",
+      "name": "金币充值 A · Refill",
+      "summary": "深黑底金币充值整页：Balance 179、6 个金币包（选中 200 / $3.99）、Continue · $3.99、+10% Coins 徽标、Record 与 Continue with IAP。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "coins",
+        "recharge",
+        "iap",
+        "pricing"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/recharge/variant-a/index.md",
+      "url": "/modules/membership-b/recharge/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-recharge-variant-a/preview.png",
+        "url": "/references/membership-b-recharge-variant-a/preview.png",
+        "sha256": "432e305b34e44afea97e152dff809f3db99687acbc81004d77f3b80b9afd5f02"
+      },
+      "code": "MB4-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-retention-variant-a",
+      "module": "membership-b-retention",
+      "variant": "A",
+      "name": "挽留弹窗 A · Weekly 挽留",
+      "summary": "全屏暗层上的居中挽留弹窗：Please wait、24% OFF COIN VALUE、Weekly $18.99 挽留报价、1,250 coins / $25.00 明细、Subscribe 与 Exit anyway。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "retention",
+        "modal",
+        "coins"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/retention/variant-a/index.md",
+      "url": "/modules/membership-b/retention/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-retention-variant-a/preview.png",
+        "url": "/references/membership-b-retention-variant-a/preview.png",
+        "sha256": "70577e89d0087b7d8434523639188609e2c920ae60f587c98cb585677415827b"
+      },
+      "code": "MB3-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-subscription-sheet-variant-a",
+      "module": "membership-b-subscription-sheet",
+      "variant": "A",
+      "name": "会员订阅底部弹窗 A · Premium 套餐",
+      "summary": "聊天页上的会员订阅底部弹窗：Premium 激活 tab、500 GET NOW / 100 ADDED DAILY 与 3,500 coins 价值卡、四项权益、6 Months/Weekly/Monthly 三列套餐、价格链接与 Get Premium。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "subscription",
+        "bottom-sheet",
+        "chat"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/subscription-sheet/variant-a/index.md",
+      "url": "/modules/membership-b/subscription-sheet/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-subscription-sheet-variant-a/preview.png",
+        "url": "/references/membership-b-subscription-sheet-variant-a/preview.png",
+        "sha256": "4e49efe37af8976ff1a62fd153ee54baff23a3db8fe8dca6bc5e544480ea7523"
+      },
+      "code": "MB5-A",
+      "parentVariant": null,
+      "childVariants": []
+    },
+    {
+      "id": "membership-b-subscription-variant-a",
+      "module": "membership-b-subscription",
+      "variant": "A",
+      "name": "会员订阅 A · 三档套餐整页",
+      "summary": "深黑底整页会员订阅：PREMIUM PASS 标题、双列权益、GET NOW 与 ADDED DAILY 金币价值卡、Weekly/Monthly/6 Months 三档套餐、折扣与底部 Get Premium。",
+      "version": "0.1.0",
+      "status": "draft",
+      "example": false,
+      "tags": [
+        "membership",
+        "subscription",
+        "paywall",
+        "pricing"
+      ],
+      "modes": [
+        "Enforce",
+        "Inherit",
+        "Adaptive"
+      ],
+      "path": "docs/modules/membership-b/subscription/variant-a/index.md",
+      "url": "/modules/membership-b/subscription/variant-a/",
+      "preview": {
+        "path": "docs/public/references/membership-b-subscription-variant-a/preview.png",
+        "url": "/references/membership-b-subscription-variant-a/preview.png",
+        "sha256": "ad126368a76a7ca739d1a05af91246b43b54576106fc62885d558a80c2253a55"
+      },
+      "code": "MB1-A",
       "parentVariant": null,
       "childVariants": []
     },

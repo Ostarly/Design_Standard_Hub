@@ -173,7 +173,7 @@ try {
   results.push({ onboarding: 'Four onboarding references render; parent flow, name entry and photo step inconsistencies remain explicit' });
   await navigate('/modules/');
   await wait(allCards);
-  assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'F · Feed页面', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面', 'P · Profile页面']);
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'CUI · 竞品ui色彩搭配组件', 'F · Feed页面', 'MB · 会员订阅B', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面', 'P · Profile页面']);
   await navigate('/modules/open-red-l3/');
   await wait('document.querySelectorAll(".variant-card").length === 3');
   assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("L3开红界面")'));
@@ -257,6 +257,44 @@ try {
     if (n === '1') await screenshot('work/qa/profile-1-375.png');
   }
   results.push({ profile: 'Profile页面 groups six labelled second-level pages; P1-A…P6-A render their native 2x reference sizes without overflow' });
+  await navigate('/modules/competitor-ui-colors/');
+  await wait('document.querySelectorAll(".variant-card").length === 33');
+  assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("竞品ui色彩搭配组件")'));
+  assert.equal(await evaluate('document.querySelectorAll(".variant-card .card-kicker > span:first-child").length'), 33);
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("COLOR SYSTEMS / 13 SOCIAL PRODUCTS")'));
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  for (const [slug, code, name] of [['ometv', 'CUI1-A', 'OmeTV · 配色规范'], ['whatsapp', 'CUI14-A', 'WhatsApp · 配色规范']]) {
+    await navigate(`/modules/competitor-ui-colors/${slug}/`);
+    await wait('document.querySelectorAll(".variant-card").length === 1');
+    assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `/modules/competitor-ui-colors/${slug}/variant-a/`);
+    await navigate(`/modules/competitor-ui-colors/${slug}/variant-a/`);
+    await wait('!!document.querySelector(".variant-meta")');
+    assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), code);
+    assert.ok(await evaluate(`document.querySelector(".vp-doc").textContent.includes(${JSON.stringify(name)})`));
+    assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("USAGE RATIO")'));
+    assert.ok(await evaluate('(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth>0&&img.naturalHeight>0})()'));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    if (slug === 'ometv') await screenshot('work/qa/competitor-color-ometv-375.png');
+  }
+  results.push({ competitorColors: 'CUI group shows 33 product modules with one palette variant each; OmeTV and WhatsApp detail pages render source cards' });
+  await navigate('/modules/membership-b/');
+  await wait('document.querySelectorAll(".variant-card").length === 11');
+  assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("会员订阅B")'));
+  assert.equal(await evaluate('document.querySelectorAll(".variant-card .card-kicker > span:first-child").length'), 11);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  for (const [slug, code, name] of [['subscription', 'MB1-A', '会员订阅'], ['coin-details-2', 'MB11-A', '金币价值详情-2']]) {
+    await navigate(`/modules/membership-b/${slug}/`);
+    await wait('document.querySelectorAll(".variant-card").length === 1');
+    assert.equal(await evaluate('document.querySelector(".variant-card").pathname'), `/modules/membership-b/${slug}/variant-a/`);
+    await navigate(`/modules/membership-b/${slug}/variant-a/`);
+    await wait('!!document.querySelector(".variant-meta")');
+    assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), code);
+    assert.ok(await evaluate(`document.querySelector(".vp-doc").textContent.includes(${JSON.stringify(name)})`));
+    assert.ok(await evaluate('(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===780&&img.naturalHeight===1688})()'));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    if (slug === 'subscription') await screenshot('work/qa/membership-b-subscription-375.png');
+  }
+  results.push({ membershipB: '会员订阅B group shows 11 second-level screens; MB1-A and MB11-A render 780x1688 references without overflow' });
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');
