@@ -175,7 +175,7 @@ try {
   await wait(allCards);
   assert.deepEqual(await evaluate('[...document.querySelectorAll(".module-disclosure summary strong")].map(e=>e.textContent)'), ['CP · 金币购买', 'CUI · 竞品ui色彩搭配组件', 'F · Feed页面', 'MB · 会员订阅B', 'M · 会员订阅', 'O · Onboarding', 'L · L3开红界面', 'P · Profile页面']);
   await navigate('/modules/open-red-l3/');
-  await wait('document.querySelectorAll(".variant-card").length === 3');
+  await wait('document.querySelectorAll(".variant-card").length === 5');
   assert.ok(await evaluate('document.querySelector(".module-disclosure strong").textContent.includes("L3开红界面")'));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await navigate('/modules/open-red-l3/settings/');
@@ -192,7 +192,23 @@ try {
     assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
     if (letter === 'c') await screenshot('work/qa/variant-l3-c-375.png');
   }
-  results.push({ l3: 'L3 module appears after O; three Setting state variants render 780x1688 references without overflow' });
+  results.push({ l3: 'L3 module appears after O; three Setting states render 780x1688 references without overflow' });
+  await navigate('/modules/open-red-l3/red-face/');
+  await wait('document.querySelectorAll(".variant-card").length === 2');
+  assert.deepEqual(await evaluate('[...document.querySelectorAll(".variant-card")].map(a=>a.pathname)'), [
+    '/modules/open-red-l3/red-face/variant-a/', '/modules/open-red-l3/red-face/variant-b/'
+  ]);
+  for (const [letter, code, label] of [['a', 'L4-A', 'People · Discover · Variant A（青柠卡片）'], ['b', 'L4-B', 'People · Discover · Variant B（紫罗兰）']]) {
+    await navigate(`/modules/open-red-l3/red-face/variant-${letter}/`);
+    await wait('!!document.querySelector(".variant-meta")');
+    assert.equal(await evaluate('document.querySelector(".standard-code").textContent'), code);
+    assert.ok(await evaluate(`document.querySelector(".vp-doc").textContent.includes(${JSON.stringify(label)})`));
+    assert.ok(await evaluate('(async()=>{const img=document.querySelector(".reference-open img");await img.decode();return img.naturalWidth===1392&&img.naturalHeight===3012})()'));
+    assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Business Preservation")'));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    if (letter === 'a') await screenshot('work/qa/red-face-a-375.png');
+  }
+  results.push({ redFace: '红面 group renders two People · Discover variants at 1392x3012 with their own design-spec pages' });
   await navigate('/modules/feed/');
   await wait('document.querySelectorAll(".variant-card").length === 7');
   assert.equal(await evaluate('document.querySelectorAll(".module-disclosure").length'), 1);

@@ -165,7 +165,7 @@ test('design standards index all nine parameter sections independently of varian
   assert.equal(added.preview.path, 'docs/public/references/access-canary.png');
   assert.equal(added.preview.sha256.length, 64);
   assert.equal(a.designStandards.find(standard => standard.id === 'flicker').name, 'Flicker');
-  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'CUI4-A', 'CUI6-A', 'CUI7-A', 'CUI29-A', 'CUI33-A', 'CUI9-A', 'CUI2-A', 'CUI11-A', 'CUI18-A', 'CUI15-A', 'CUI12-A', 'CUI32-A', 'CUI21-A', 'CUI28-A', 'CUI10-A', 'CUI19-A', 'CUI3-A', 'CUI1-A', 'CUI13-A', 'CUI26-A', 'CUI8-A', 'CUI24-A', 'CUI20-A', 'CUI23-A', 'CUI17-A', 'CUI16-A', 'CUI22-A', 'CUI31-A', 'CUI30-A', 'CUI14-A', 'CUI25-A', 'CUI27-A', 'CUI5-A', 'F1-A', 'F2-A', 'F3-A', 'F4-A', 'F5-A', 'F6-A', 'F7-A', 'MB7-A', 'MB2-A', 'MB6-A', 'MB11-A', 'MB10-A', 'MB9-A', 'MB8-A', 'MB4-A', 'MB3-A', 'MB5-A', 'MB1-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L3-A', 'L3-B', 'L3-C', 'P1-A', 'P2-A', 'P3-A', 'P4-A', 'P5-A', 'P6-A']);
+  assert.deepEqual(a.variants.map(v => v.code), ['CP1-A', 'CP1-B', 'CP2-A', 'CUI4-A', 'CUI6-A', 'CUI7-A', 'CUI29-A', 'CUI33-A', 'CUI9-A', 'CUI2-A', 'CUI11-A', 'CUI18-A', 'CUI15-A', 'CUI12-A', 'CUI32-A', 'CUI21-A', 'CUI28-A', 'CUI10-A', 'CUI19-A', 'CUI3-A', 'CUI1-A', 'CUI13-A', 'CUI26-A', 'CUI8-A', 'CUI24-A', 'CUI20-A', 'CUI23-A', 'CUI17-A', 'CUI16-A', 'CUI22-A', 'CUI31-A', 'CUI30-A', 'CUI14-A', 'CUI25-A', 'CUI27-A', 'CUI5-A', 'F1-A', 'F2-A', 'F3-A', 'F4-A', 'F5-A', 'F6-A', 'F7-A', 'MB7-A', 'MB2-A', 'MB6-A', 'MB11-A', 'MB10-A', 'MB9-A', 'MB8-A', 'MB4-A', 'MB3-A', 'MB5-A', 'MB1-A', 'M2-A', 'M2-B', 'M3-A', 'M4-A', 'M5-A', 'M5-B', 'M1-A', 'M1-B', 'O1-A', 'O1-B', 'O2-A', 'O3-A', 'L4-A', 'L4-B', 'L3-A', 'L3-B', 'L3-C', 'P1-A', 'P2-A', 'P3-A', 'P4-A', 'P5-A', 'P6-A']);
   edit(dir, path, 'preview: /references/access-canary.png', 'preview: /references/missing.png');
   assert.throws(() => buildCatalog(dir), /Missing\/unsafe design preview/);
   edit(dir, path, 'preview: /references/missing.png', 'preview: /references/access-canary.png');
@@ -290,6 +290,19 @@ test('L3 setting states are one new top-level module and one submodule, ordered 
   ]);
   assert.ok(states.every(v => v.status === 'draft' && !v.example && v.parentVariant === null && v.childVariants.length === 0));
 });
+test('红面 adds two People · Discover variants under L3开红界面', () => {
+  const { modules, variants } = buildCatalog();
+  const top = modules.find(m => m.id === 'open-red-l3');
+  const face = modules.find(m => m.id === 'open-red-l3-red-face');
+  assert.deepEqual({ code: face.code, name: face.name, parent: face.parent }, { code: 'L4', name: '红面', parent: top.id });
+  const faceVariants = variants.filter(v => v.module === face.id).sort((a, b) => a.code.localeCompare(b.code));
+  assert.deepEqual(faceVariants.map(v => [v.code, v.variant, v.name]), [
+    ['L4-A', 'A', 'People · Discover · 青柠卡片'],
+    ['L4-B', 'B', 'People · Discover · 紫罗兰']
+  ]);
+  assert.ok(faceVariants.every(v => v.status === 'draft' && !v.example && v.preview.path.endsWith('/reference.webp')));
+  assert.equal(top.name, 'L3开红界面');
+});
 test('standard codes resolve uniquely and stay stable across names, versions and new variants', t => {
   const { variants } = buildCatalog();
   assert.deepEqual(variants.map(v => [v.code, v.id]), [
@@ -359,6 +372,8 @@ test('standard codes resolve uniquely and stay stable across names, versions and
     ['O1-B', 'onboarding-login-variant-b'],
     ['O2-A', 'onboarding-name-variant-a'],
     ['O3-A', 'onboarding-photo-variant-a'],
+    ['L4-A', 'open-red-l3-red-face-variant-a'],
+    ['L4-B', 'open-red-l3-red-face-variant-b'],
     ['L3-A', 'open-red-l3-settings-variant-a'],
     ['L3-B', 'open-red-l3-settings-variant-b'],
     ['L3-C', 'open-red-l3-settings-variant-c'],
@@ -367,7 +382,7 @@ test('standard codes resolve uniquely and stay stable across names, versions and
     ['P3-A', 'profile-profile-3-variant-a'],
     ['P4-A', 'profile-profile-4-variant-a'],
     ['P5-A', 'profile-profile-5-variant-a'],
-    ['P6-A', 'profile-profile-6-variant-a'],
+    ['P6-A', 'profile-profile-6-variant-a']
   ]);
   const dir = fixture(t);
   edit(dir, variant, '欢迎与认证', '新版欢迎');
