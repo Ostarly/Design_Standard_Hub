@@ -126,7 +126,7 @@ test('Chinese section names and existing English section names are both supporte
 });
 test('design standards index all nine parameter sections independently of variants', t => {
   const dir = fixture(t);
-  assert.deepEqual(buildCatalog(dir).designStandards.map(standard => standard.id), ['buzzme', 'dora', 'flicker', 'leno']);
+  assert.deepEqual(buildCatalog(dir).designStandards.map(standard => standard.id), ['buzzme', 'dora', 'flicker', 'leno', 'romi']);
   const flicker = readFileSync(resolve(root, 'docs/designs/flicker/index.md'), 'utf8');
   assert.match(flicker, /status: draft/);
   assert.match(flicker, /#FF7039/);
@@ -174,6 +174,14 @@ test('design standards index all nine parameter sections independently of varian
   edit(dir, path, '## Unknown', '## 色彩调色板与角色');
   edit(dir, path, 'status: draft', 'status: published');
   assert.throws(() => buildCatalog(dir), /real designer approval/);
+});
+test('ROMI imports the v2.0 evidence board as a draft with its source caveats', () => {
+  const { designStandards } = buildCatalog();
+  const romi = designStandards.find(standard => standard.id === 'romi');
+  assert.deepEqual({ name: romi.name, version: romi.version, status: romi.status }, { name: 'ROMI', version: '2.0.0', status: 'draft' });
+  assert.match(romi.source, /13251:15/);
+  const content = readFileSync(resolve(root, 'docs/designs/romi/index.md'), 'utf8');
+  for (const marker of ['无独立设计审核记录', '#8CE7FF', 'Neue Reman Gt', 'Euclid Circular A', 'Color/Basic/Accent Color', '#DBFC3B', '没有响应式规范']) assert.ok(content.includes(marker), marker);
 });
 test('imported onboarding references are catalogued without a fabricated parent flow', () => {
   const { variants } = buildCatalog();
