@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "libraryVersion": "0.5.0",
   "repository": "https://github.com/Ostarly/Design_Standard_Hub",
-  "contentRevision": "2cb46ab85e71cd647d069ac86eb67391e2737cf78fe79313dd9a78cd24cbc38e",
+  "contentRevision": "482e3942a7968f4c5dc3c6f66993d7194040a8e99e286d0c5cc9f60c8dbc9450",
   "agentWorkflow": {
     "path": "docs/guides/agent-router.md",
     "sha256": "3fa86186ce55e8a3138d4aedd6b73ae729453f4870096ab22d2b79f0c9ae5b6e",
@@ -47,6 +47,36 @@
     }
   ],
   "designStandards": [
+    {
+      "id": "buzzme",
+      "name": "Kiki Buzzme",
+      "summary": "暖白画布、单一 iOS Blue、SF Pro 字体与全幅人物照片构成的 photo-first 社交聊天设计系统。",
+      "source": "Figma 文件「设计规范整理」Page 1，Section「buzzme 设计规范」（节点 1:1005）内的 Spec 画板「kiki buzzme · Design Spec」（节点 1:421），由用户于 2026-12-25 提供；源 Section 另含 3 个 390 × 844 应用画面。",
+      "version": "0.1.0",
+      "status": "draft",
+      "path": "docs/designs/buzzme/index.md",
+      "url": "/designs/buzzme/",
+      "preview": {
+        "path": "docs/public/references/buzzme-design-system/reference.png",
+        "url": "/references/buzzme-design-system/reference.png",
+        "sha256": "2d7976ec38cface83b7f8920044b709de7911e07e077ec93f47391c09d181b83"
+      }
+    },
+    {
+      "id": "dora",
+      "name": "Dora",
+      "summary": "深色近黑紫画布上的紫色品牌与渐变系统：金币黄、语义红蓝、Poppins 字体、胶囊控件、圆角卡片与柔光毛玻璃。",
+      "source": "Figma 文件「设计规范整理」Page 1，Section「Dora 设计规范」（节点 3:598），由用户于 2026-12-25 提供；源板含 3 个 390 × 844 应用画面（首页 / 喜欢 / feeds）作为上下文。",
+      "version": "0.1.0",
+      "status": "draft",
+      "path": "docs/designs/dora/index.md",
+      "url": "/designs/dora/",
+      "preview": {
+        "path": "docs/public/references/dora-design-system/reference.png",
+        "url": "/references/dora-design-system/reference.png",
+        "sha256": "248c88d161d1d7603c0dd27831525318a59aae942c968144be4af0996b0dd04f"
+      }
+    },
     {
       "id": "flicker",
       "name": "Flicker",

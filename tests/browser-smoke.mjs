@@ -196,11 +196,30 @@ try {
   await call('Emulation.setDeviceMetricsOverride', { width: 375, height: 1000, deviceScaleFactor: 1, mobile: true });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');
-  assert.equal(await evaluate('document.querySelectorAll(".design-card").length'), 1);
+  assert.equal(await evaluate('document.querySelectorAll(".design-card").length'), 3);
   assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("AI 助手提示指南")'));
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Kiki Buzzme")'));
+  assert.ok(await evaluate('document.querySelector(".vp-doc").textContent.includes("Dora")'));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await screenshot('work/qa/designs-375.png');
-  results.push({ designStandards: 'Flicker and all nine parameter categories are visible' });
+  for (const [slug, imageWidth, imageHeight, terms] of [
+    ['buzzme', 1280, 5412, ['Kiki Buzzme', '#007AFF', 'SF Pro', 'AI 助手提示指南']],
+    ['dora', 1600, 4080, ['Dora', '#8B5AFF', 'Poppins', 'AI 助手提示指南']]
+  ]) {
+    await navigate(`/designs/${slug}/`);
+    await wait('!!document.querySelector(".design-reference-cover img")');
+    const detail = await evaluate(`(async () => {
+      const img = document.querySelector(".design-reference-cover img");
+      await img.decode();
+      const text = document.querySelector(".vp-doc").textContent;
+      return img.naturalWidth === ${imageWidth} && img.naturalHeight === ${imageHeight}
+        && ${JSON.stringify(terms)}.every(term => text.includes(term))
+        && document.documentElement.scrollWidth <= innerWidth;
+    })()`);
+    assert.ok(detail, slug);
+    await screenshot(`work/qa/design-${slug}-375.png`);
+  }
+  results.push({ designStandards: 'Flicker, Kiki Buzzme and Dora and all nine parameter categories are visible' });
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await navigate('/designs/');
   await wait('!!document.querySelector(".design-card")');

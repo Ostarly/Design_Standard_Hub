@@ -126,7 +126,7 @@ test('Chinese section names and existing English section names are both supporte
 });
 test('design standards index all nine parameter sections independently of variants', t => {
   const dir = fixture(t);
-  assert.deepEqual(buildCatalog(dir).designStandards.map(standard => standard.id), ['flicker']);
+  assert.deepEqual(buildCatalog(dir).designStandards.map(standard => standard.id), ['buzzme', 'dora', 'flicker']);
   const flicker = readFileSync(resolve(root, 'docs/designs/flicker/index.md'), 'utf8');
   assert.match(flicker, /status: draft/);
   assert.match(flicker, /#FF7039/);
@@ -134,6 +134,19 @@ test('design standards index all nine parameter sections independently of varian
   assert.match(flicker, /水平边距存在两组数据/);
   assert.match(flicker, /断点表/);
   assert.equal(buildCatalog(dir).designStandards.find(standard => standard.id === 'flicker').preview.sha256, 'b2cb49bf1afa99d95531fb12bdb7b3ad3b463a491a6e3a95904f72e01556e328');
+  const dora = readFileSync(resolve(root, 'docs/designs/dora/index.md'), 'utf8');
+  assert.match(dora, /status: draft/);
+  assert.match(dora, /#8B5AFF/);
+  assert.match(dora, /Poppins/);
+  assert.match(dora, /没有提供应用层的栅格/);
+  assert.equal(buildCatalog(dir).designStandards.find(standard => standard.id === 'dora').preview.sha256, '248c88d161d1d7603c0dd27831525318a59aae942c968144be4af0996b0dd04f');
+  const buzzme = readFileSync(resolve(root, 'docs/designs/buzzme/index.md'), 'utf8');
+  assert.match(buzzme, /status: draft/);
+  assert.match(buzzme, /#007AFF/);
+  assert.match(buzzme, /SF Pro/);
+  assert.match(buzzme, /Warm faces\. Blue talk\./);
+  assert.match(buzzme, /19 screens/);
+  assert.equal(buildCatalog(dir).designStandards.find(standard => standard.id === 'buzzme').preview.sha256, '2d7976ec38cface83b7f8920044b709de7911e07e077ec93f47391c09d181b83');
   const path = 'docs/designs/test-language/index.md';
   mkdirSync(resolve(dir, 'docs/designs/test-language'), { recursive: true });
   writeFileSync(resolve(dir, path), `---\nkind: design-standard\nid: test-language\nname: Test language\nsummary: Fixture only\nsource: Test fixture\nversion: 0.1.0\nstatus: draft\npreview: /references/access-canary.png\n---\n# Test language\n\n${[...designSections, '来源与待确认'].map(section => `## ${section}\n待确认\n`).join('\n')}`);
